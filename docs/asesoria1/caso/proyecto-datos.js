@@ -55,8 +55,8 @@
 
     lineaBase: {
       // días de regresión -> caso/propuesta-caso.md «Problema de calidad» («... regresión toma N días»)
-      regresionDiasManual: null, // solo si el asesor pide otra cifra y aún no está en la propuesta
-      regresionPeriodo: null, // PENDIENTE: ¿una regresión concreta o un promedio? ¿qué fechas?
+      regresionDiasManual: null, // solo si el asesor pide otra cifra y aún no está en la propuesta (hoy: 4 días, de la propuesta)
+      regresionPeriodo: 'Un ciclo de regresión completo (dato del equipo, 03/12/2026)',
       automatizacionPct: 0,
       usoIA: 'Ninguno',
     },
@@ -65,8 +65,12 @@
       minDisenoSinIA: { valor: 20, fuente: 'Excel «Esfuerzo de pruebas» C5 («Sin IA suele ser ~20»); referencia de clase' },
       horasCorridaCI: { valor: 0.5, fuente: 'SUPUESTO: duración de una corrida de los casos automatizados en GitHub Actions' },
       aceptacionIA: { valor: 0.8, fuente: 'SUPUESTO: % mínimo de casos generados por IA que pasan la revisión humana' },
-      ciclosRegresionAnio: null, // PENDIENTE: cuántas regresiones al año (para el ahorro anual)
-      costoIAMensual: null,      // PENDIENTE: costo de la IA en la nube (S/ por mes)
+      ciclosRegresionAnio: 26, // dato del equipo (03/12/2026): 26 regresiones al año
+      // SUPUESTO: 2 licencias Google AI Pro (Gemini), 1 por integrante × S/ 73,99/mes = S/ 147,98
+      // (precio en soles de https://gemini.google/subscriptions/, consultado el 03/12/2026).
+      // Referencia: Claude Pro = USD 20/mes por usuario (https://claude.com/pricing); no se usa porque falta el tipo de cambio.
+      // Decisión del equipo (03/12/2026): este costo NO se descuenta del ahorro anual de la justificación económica.
+      costoIAMensual: 147.98,
     },
 
     // Realidad problemática: niveles global y nacional (la organización se arma con la línea base)
@@ -135,7 +139,8 @@
 
     // Pendientes adicionales (los valores null de arriba se agregan solos)
     pendientesExtra: [
-      'Ventana de planificación: 4 semanas (Excel, B32) frente a 11 semanas hasta la entrega final (13/02/2027).',
+      'Reparto de los 30 casos automatizados entre API y UI.',
+      'Meta de regresión: el equipo apunta a ≤ 1 día; con 50 % de automatización el cálculo da 2,1 días (para 1 día hay que automatizar ≥ 47 de 60 casos).',
     ],
   };
 

@@ -111,7 +111,8 @@
     ];
     const lineaBase = {
       filas, metricas,
-      nota: `Un ciclo manual de ${h(C.hRegBase)} repartido en ${dias} días implica ${h(C.hPorDiaImplicito)} de regresión por día. La meta en días es proporcional, así que no depende de ese dato; pero la línea base debe decir de qué regresión(es) salen los ${dias} días (periodo).`,
+      nota: `Un ciclo manual de ${h(C.hRegBase)} repartido en ${dias} días implica ${h(C.hPorDiaImplicito)} de regresión por día. La meta en días es proporcional, así que no depende de ese dato.`
+        + (lb.regresionPeriodo ? '' : ` Falta indicar de qué regresión(es) salen los ${dias} días (periodo).`),
     };
 
     // ---------- 4. Causas y consecuencias ----------

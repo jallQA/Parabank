@@ -2,17 +2,18 @@
 
 # Revisión de fuentes · Asesoría 1
 
-> Generado el 3/12/2026, 12:21:17 p. m.. Generación anterior: 3/12/2026, 12:20:07 p. m..
+> Generado el 3/12/2026, 8:13:31 p. m.. Generación anterior: 3/12/2026, 6:18:20 p. m..
 
 ## 1. Cambios desde la última generación
 
 | Archivo | Estado | Qué revisar en la Asesoría 1 |
 | :-- | :-- | :-- |
-| Plan_Estimacion_QA.xlsx | sin cambios | 3 Métricas · 6 Justificación económica · 7 Objetivos e hipótesis |
-| plan.md | sin cambios | 3 Línea base (flujos) · controles de casos, automatización, esfuerzo, re-test y DRE (3, 6, 7) |
+| Plan_Estimacion_QA.xlsx | **modificado** | 3 Métricas · 6 Justificación económica · 7 Objetivos e hipótesis |
+| plan.md | **modificado** | 3 Línea base (flujos) · controles de casos, automatización, esfuerzo, re-test y DRE (3, 6, 7) |
+| politica-ia.md | sin cambios | Documento nuevo: todavía no alimenta ninguna sección; revisar si debe hacerlo |
 | propuesta-caso.md | sin cambios | Portada (equipo) · 2 Realidad (organización) · 3 Línea base · 4 Causas · 5 y 7 (agentes por problema) |
-| proyecto-datos.js | sin cambios | Título, citas, causas, costo por hora y supuestos (todas las secciones) |
-| riesgos.md | sin cambios | 4 Causas (Ishikawa ↔ riesgos) |
+| proyecto-datos.js | **modificado** | Título, citas, causas, costo por hora y supuestos (todas las secciones) |
+| riesgos.md | **modificado** | 4 Causas (Ishikawa ↔ riesgos) |
 | wbs.md | sin cambios | Controles de E, E + 2σ y horas de automatización (6 Justificación económica) |
 
 ## 2. Valores tomados de los documentos del caso
@@ -23,7 +24,7 @@
 | Días de regresión | propuesta-caso.md, «Problema de calidad que quiero resolver» | 4 |
 | Agentes IA | propuesta-caso.md «Agente IA que imagino» | Generador de casos · Automatizador de casos de pruebas · Analizador de defectos · Evaluador de requerimientos |
 | Riesgos | riesgos.md | 15 (10 de proyecto, 5 de producto) |
-| Actividades WBS / hitos | wbs.md | 28 filas · 5 hitos |
+| Actividades WBS / hitos | wbs.md | 31 filas · 5 hitos |
 
 ## 3. Control de consistencia (39 ✔ · 0 ⚠)
 
@@ -54,11 +55,11 @@
 | ✔ | plan.md | Estimación: esfuerzo de pruebas | 90 | 6 |
 | ✔ | plan.md | Estimación: horas de re-test | 32,4 | 6 |
 | ✔ | plan.md | Estimación: total pruebas + re-test | 122,4 | 6 |
-| ✔ | wbs.md | Actividades nivel 3 = actividades del PERT | 16 en WBS · 16 en Excel | 6 |
-| ✔ | wbs.md | Suma de E (nivel 3) = PERT E del Excel | WBS 147,25 h · Excel 147,25 h | 6 |
-| ✔ | wbs.md | Cuadre de E | 1 mención(es) = 147,25 | 6 |
-| ✔ | wbs.md | E + 2σ | 1 mención(es) = 160,33 | 6 |
-| ✔ | riesgos.md | E + 2σ citado | 1 mención(es) = 160,3 | 6 |
+| ✔ | wbs.md | Actividades nivel 3 = actividades del PERT | 18 en WBS · 18 en Excel | 6 |
+| ✔ | wbs.md | Suma de E (nivel 3) = PERT E del Excel | WBS 159,58 h · Excel 159,58 h | 6 |
+| ✔ | wbs.md | Cuadre de E | 1 mención(es) = 159,58 | 6 |
+| ✔ | wbs.md | E + 2σ | 1 mención(es) = 173,08 | 6 |
+| ✔ | riesgos.md | E + 2σ citado | 1 mención(es) = 173,1 | 6 |
 | ✔ | riesgos.md | Re-test citado | 1 mención(es) = 32,4 | 6 |
 | ✔ | riesgos.md | Riesgo RD2 relacionado con «Método» | Abierto · P×I 12 | 4 |
 | ✔ | riesgos.md | Riesgo RP7 relacionado con «Mano de obra» | Abierto · P×I 12 | 4 |

@@ -8,15 +8,15 @@ QA asistido por IA para 3 flujos críticos: registro de cliente en banca digital
 | :-- | :-- |
 | **Qué se hizo** | Asesoría 1 completa (7 puntos): [asesoria1.md](docs/asesoria1/entregables/asesoria1.md) y [presentación interactiva](docs/asesoria1/entregables/presentacion.html). Todo se genera desde las fuentes de [docs/asesoria1/caso/](docs/asesoria1/caso/). El script principal `actualizar.js` toma datos de los documentos (equipo, agentes, días de regresión, riesgos), detecta qué fuente cambió y qué secciones revisar, y comprueba la consistencia entre el Excel, `plan.md`, `wbs.md` y `riesgos.md` (39 controles). |
 | **Qué falta** | Confirmar los pendientes, verificar las citas en su fuente original y aplicar las correcciones del asesor. La Asesoría 2 ([docs/asesoria2/Asesoria2.md](docs/asesoria2/Asesoria2.md)) todavía no se inicia. |
-| **Dudas** | 1) Fuente y periodo de los «4 días» de regresión · 2) Cuántas regresiones hay al año y cuánto cuesta la IA (para el ahorro anual neto) · 3) Ventana de planificación: 4 semanas (Excel B32) u 11 · 4) La hoja «Valor ganado» usa BAC = 45 h (horas de automatización) en lugar de las 147,25 h del PERT: ¿el control de avance es solo de la automatización? |
-| **Hecho con IA** | Claude (Claude Code) hizo, con revisión del equipo: la búsqueda de citas, la redacción de los 7 puntos, las fórmulas, el lector de fuentes, el script de actualización y la presentación. Decisiones del equipo: el enfoque del título, el alcance de los 3 flujos, el costo de S/ 45 por hora, los 3 problemas específicos y los datos del Excel. Autoría de `plan.md`, `wbs.md` y `riesgos.md`: a confirmar por el equipo. |
+| **Dudas** | 1) Reparto de los 30 casos automatizados entre API y UI · 2) Meta de regresión: el equipo apunta a ≤ 1 día, pero con 50 % automatizado el cálculo da 2,1 días (para 1 día hay que automatizar ≥ 47 de 60 casos, Excel B6) · 3) Feriados 08/12, 25/12 y 01/01: sin trabajarlos, el Final pasa del 13/01 al 18/01, fuera de la ventana (15/01) · 4) Valor ganado: BAC ya es la E del PERT (159,58 h), pero PV, EV y AC son el ejemplo de clase; faltan los reales por hito · 5) Origen de valores del Excel: 40 puntos de historia y tasa de 0,6 defectos/punto («Defectos esperados»); diferencias de diseño (10 h vs 18 h) y ejecución (20 h vs 18 h) entre «Esfuerzo de pruebas» y el PERT; confirmar que se reemplazaron los valores del ejemplo de clase · 6) Experiencia del equipo en Playwright + TypeScript y GitHub Actions (riesgo RP10) |
+| **Hecho con IA** | Claude (Claude Code) hizo, con revisión del equipo: la búsqueda de citas, la redacción de los 7 puntos, las fórmulas, el lector de fuentes, el script de actualización, la presentación, el cronograma con reparto de actividades (`wbs.md`), la estimación de performance (SUPUESTO) y `politica-ia.md`. Decisiones del equipo (03/12/2026): el enfoque del título, el alcance de los 3 flujos y de performance, los perfiles de usuario, el costo de S/ 45 por hora, la ventana de 6 semanas, los 3 problemas específicos y los datos del Excel. Autoría de `plan.md`, `wbs.md` y `riesgos.md`: a confirmar por el equipo. |
 
 ## Estructura
 
 ```
 docs/asesoria1/
   caso/                        FUENTES: lo único que se corrige (equipo o asesor)
-    Plan_Estimacion_QA.xlsx · propuesta-caso.md · plan.md · riesgos.md · wbs.md (y cualquier .md nuevo)
+    Plan_Estimacion_QA.xlsx · propuesta-caso.md · plan.md · riesgos.md · wbs.md · politica-ia.md (y cualquier .md nuevo)
     proyecto-datos.js          lo que no está en los documentos: título, citas, Ishikawa, costo por hora, supuestos
   scripts/
     principal/actualizar.js    único comando que se ejecuta

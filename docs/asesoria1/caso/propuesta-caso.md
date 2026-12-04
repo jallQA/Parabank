@@ -15,4 +15,4 @@
 | Agente IA que imagino | Generador de casos / Automatizador de casos de pruebas / analizador de defectos / evaluador de requerimientos |
 | Valor esperado | Reduccion de tiempo en diseño, generacion y ejecucion de casos de prueba |
 
-**Criterios de aprobación:** relevancia, testabilidad (web o API), acceso durante todo el programa, permisos y datos resueltos, alcance realista (2-3 flujos en 12 semanas).
+**Criterios de aprobación:** relevancia, testabilidad (web o API), acceso durante todo el programa, permisos y datos resueltos, alcance realista (2-3 flujos en 6 semanas).

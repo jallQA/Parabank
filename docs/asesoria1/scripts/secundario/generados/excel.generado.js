@@ -2,9 +2,9 @@
 (function (root) {
   const EXCEL = {
     "fuente": "caso/Plan_Estimacion_QA.xlsx",
-    "leido": "2026-12-03",
+    "leido": "2026-12-04",
     "pert": {
-      "proyecto": "Proyecto Bancario - Registro banca digital / Creacion Cuenta / Transacciones",
+      "proyecto": "Proyecto bancario - Registro en banca digital / Creación de cuentas / Transacciones",
       "actividades": [
         {
           "celda": "A4",
@@ -22,28 +22,28 @@
         },
         {
           "celda": "A6",
-          "actividad": "Diseño de casos: Registro banda digital",
+          "actividad": "Diseño: Registro en banca digital",
           "o": 4,
           "m": 6,
           "p": 8
         },
         {
           "celda": "A7",
-          "actividad": "Diseño de casos: Creacion de Cuentas",
+          "actividad": "Diseño: Creación de cuentas",
           "o": 4,
           "m": 6,
           "p": 8
         },
         {
           "celda": "A8",
-          "actividad": "Diseño de casos: Transacciones",
+          "actividad": "Diseño: Transacciones",
           "o": 4,
           "m": 6,
           "p": 8
         },
         {
           "celda": "A9",
-          "actividad": "Generación de Datos",
+          "actividad": "Generación de datos",
           "o": 4,
           "m": 8,
           "p": 16
@@ -64,35 +64,35 @@
         },
         {
           "celda": "A12",
-          "actividad": "Ejecucion de Casos Pruebas: Registro banda digital",
+          "actividad": "Ejecución: Registro en banca digital",
           "o": 4,
           "m": 6,
           "p": 8
         },
         {
           "celda": "A13",
-          "actividad": "Ejecucion de Casos Pruebas: Creacion de cuentas",
+          "actividad": "Ejecución: Creación de cuentas",
           "o": 4,
           "m": 6,
           "p": 8
         },
         {
           "celda": "A14",
-          "actividad": "Ejecucion de Casos Pruebas: Transacciones",
+          "actividad": "Ejecución: Transacciones",
           "o": 4,
           "m": 6,
           "p": 8
         },
         {
           "celda": "A15",
-          "actividad": "Registro y gestion de Defetos",
+          "actividad": "Registro y gestión de defectos",
           "o": 1,
           "m": 2,
           "p": 4
         },
         {
           "celda": "A16",
-          "actividad": "Re-Test",
+          "actividad": "Re-test",
           "o": 2,
           "m": 3,
           "p": 4
@@ -113,14 +113,28 @@
         },
         {
           "celda": "A19",
-          "actividad": "Coordinacion Dev / Negocio",
+          "actividad": "Coordinación Dev / Negocio",
           "o": 0.5,
           "m": 1,
           "p": 2
+        },
+        {
+          "celda": "A20",
+          "actividad": "Performance: escenarios y scripts",
+          "o": 4,
+          "m": 8,
+          "p": 12
+        },
+        {
+          "celda": "A21",
+          "actividad": "Performance: ejecución y análisis",
+          "o": 2,
+          "m": 4,
+          "p": 8
         }
       ],
       "horasSemana": 32,
-      "semanas": 4
+      "semanas": 6
     },
     "esfuerzo": {
       "hu": 3,
@@ -139,8 +153,8 @@
       "hRetest": 1.5
     },
     "valorGanado": {
-      "nota": "dia 5 (32 Horas acumuladas)",
-      "bac": 45,
+      "nota": "BAC = E del PERT (fórmula). PV, EV y AC: ejemplo de clase, no son datos del proyecto; reemplazar con los reales en cada hito.",
+      "bac": 159.58333333333337,
       "pv": 32,
       "ev": 30,
       "ac": 32

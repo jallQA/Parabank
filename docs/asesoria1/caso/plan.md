@@ -4,14 +4,14 @@
 
 | Sección | Contenido |
 | :---- | :---- |
-| **Alcance** | **Entra:** 3 flujos críticos, en web (UI) y API: (1) Registro en banca digital, (2) Apertura / creación de cuentas, (3) Transacciones bancarias: transferencias entre cuentas del mismo banco (confirmado 03/12/2026). 3 HU · 60 casos (ver cálculo abajo). Diseño, automatización, ejecución, gestión de defectos, re-test y regresión. · **No entra:** otros módulos de ParaBank fuera de los 3 flujos; pruebas de performance, seguridad y visual (no están estimadas en el PERT) {PENDIENTE: confirmar exclusión de performance, mencionada en `riesgos.md`}; datos reales de clientes. |
-| **Riesgos (top 10)** | Ver `riesgos.md` (probabilidad × impacto). Riesgo de calidad residual del Excel: ~2,4 defectos podrían escapar (ver Métricas). |
+| **Alcance** | **Entra:** 3 flujos críticos, en web (UI) y API: (1) Registro en banca digital, (2) Apertura / creación de cuentas, (3) Transacciones bancarias: transferencias entre cuentas del mismo banco (confirmado 03/12/2026). 3 HU · 60 casos (ver cálculo abajo). Diseño, automatización, ejecución, gestión de defectos, re-test y regresión. Perfiles de usuario: cliente nuevo y cliente registrado. **Pruebas de performance** (incluidas el 03/12/2026): medición de tiempos de respuesta de la API de los 3 flujos con **baja concurrencia**, sin pruebas de carga ni de estrés porque el ambiente es público y compartido; 12,33 h en el PERT (SUPUESTO, ver `wbs.md` 4.4). · **No entra:** otros módulos de ParaBank fuera de los 3 flujos; perfil administrador; pruebas de carga/estrés, seguridad y visual (no están estimadas en el PERT); datos reales de clientes. |
+| **Riesgos** | Ver `riesgos.md` (probabilidad × impacto). Riesgo de calidad residual del Excel: ~2,4 defectos podrían escapar (ver Métricas). |
 | **Enfoque** | Ver detalle abajo: niveles **API + UI** con Playwright + TypeScript, ejecución en GitHub Actions. **30 casos automatizados (50 %) / 30 manuales (50 %)**. |
-| **Ambientes y datos** | Ambiente de pruebas de la propuesta: https://parabank.parasoft.com/parabank/openaccount.htm (página del flujo de apertura de cuentas, sin autorización). URL base web: {PENDIENTE} · URL base / documentación de la API: {PENDIENTE} · Ambiente de ejecución CI (runner, navegadores): {PENDIENTE} · Cuentas de prueba: {PENDIENTE}, se crean con datos sintéticos vía el flujo de registro. · Datos: **solo sintéticos**, generados por el equipo; sin secretos en el repositorio (usar GitHub Secrets) {PENDIENTE: herramienta de generación}. |
+| **Ambientes y datos** | Ambiente de pruebas de la propuesta: https://parabank.parasoft.com/parabank/openaccount.htm (página del flujo de apertura de cuentas, sin autorización). URL base web: https://parabank.parasoft.com/parabank/ · Documentación de la API: https://parabank.parasoft.com/parabank/api-docs/index.html (Swagger UI; responde al 03/12/2026). La ruta base de los servicios se toma del Swagger al automatizar la API (3.1.2): `/parabank/services/bank` responde 404 en su raíz · Ejecución CI: **GitHub Actions con Chromium** (runner `ubuntu-latest`, SUPUESTO) · Cuentas de prueba: **ambas modalidades**: cuentas creadas en cada ejecución (cliente nuevo) y cuentas fijas precreadas con datos sintéticos (cliente registrado; credenciales en GitHub Secrets). · Datos: **solo sintéticos**, generados por el equipo con **Faker** (`@faker-js/faker`, elección provisional, puede cambiar); sin secretos en el repositorio. |
 | **Criterios** | Entrada · Salida · Suspensión: ver tabla abajo (medibles). |
-| **Roles y calendario** | Jean Claude Ezquerra Ferruzo → {PENDIENTE: responsabilidad} · Javier Loarte Leiva → {PENDIENTE: responsabilidad}. Hitos: E1 23/11 · E2 04/12 · E3 18/12 · E4 22/01 · Final 13/02/2027. Capacidad: 32 h/sem {PENDIENTE: ¿equipo o por persona?} × {PENDIENTE: ventana 4 / 11 / 12 semanas}. |
+| **Roles y calendario** | Reparto equitativo (detalle por actividad en `wbs.md`): **Jean Claude Ezquerra Ferruzo (JCE)** → análisis y plan, diseño de Registro y de Cuentas, automatización UI, ejecución de Registro, scripts de performance, re-test y regresión (81,33 h). **Javier Loarte Leiva (JLL)** → estrategia QE, datos de prueba, diseño de Transacciones, automatización API, ejecución de Cuentas y Transacciones, gestión de defectos, ejecución de performance, coordinación e informe (78,25 h). Aprobación del test plan: ambos integrantes, después de las correcciones del asesor. Hitos (reprogramados el 03/12/2026): E1 04/12/2026 · E2 15/12/2026 · E3 29/12/2026 · E4 06/01/2027 · Final 13/01/2027. Capacidad: 32 h/sem del equipo (16 h c/u) × 6 semanas (07/12/2026 → 15/01/2027) = 192 h ≥ E + 2σ = 173,08 h → alcanza, con 18,92 h de margen. |
 | **Métricas** | 5 métricas con fórmula y decisión: ver tabla abajo. |
-| **Uso de IA** | IA en la nube (Claude / Gemini) para: generación de casos, automatización de scripts, análisis de defectos y evaluación de requerimientos. Control: todo artefacto generado por IA lo revisa un integrante antes de entrar al repositorio; a la IA solo se le pasan datos sintéticos. Detalle en `politica-ia.md` {PENDIENTE: archivo aún no existe}. |
+| **Uso de IA** | IA en la nube (Claude / Gemini) para: generación de casos, automatización de scripts, análisis de defectos y evaluación de requerimientos. Control: todo artefacto generado por IA lo revisa un integrante antes de entrar al repositorio; a la IA solo se le pasan datos sintéticos. Detalle en `politica-ia.md`. |
 
 ## Estimación base (hoja «Esfuerzo de pruebas»)
 
@@ -26,7 +26,7 @@
 | **Esfuerzo de pruebas** | 75 + 15 | **90 h** |
 | Re-test de defectos (hoja «Defectos esperados») | 21,6 defectos × 1,5 h | 32,4 h |
 | **Total pruebas + re-test** | 90 + 32,4 | **122,4 h** |
-| Contraste PERT del proyecto completo | E = 147,25 h · E + 2σ = 160,3 h | incluye plan, estrategia, informe y coordinación |
+| Contraste PERT del proyecto completo | E = 159,58 h · E + 2σ = 173,1 h | incluye plan, estrategia, performance, informe y coordinación |
 
 ## Enfoque: qué se automatiza y qué queda manual
 
@@ -38,7 +38,9 @@ Regla del Excel: se automatiza el 50 % de los casos, priorizados por **riesgo y 
 | **UI (E2E)** | Caminos felices de los 3 flujos de punta a punta: registro → login → apertura de cuenta → transacción. Validaciones negativas críticas de formularios (campos obligatorios, duplicados). Suite de **smoke** para la entrada a cada ciclo. | Casos de baja repetición o cambio frecuente, exploratorias por flujo, mensajes y usabilidad de pantallas, y la primera ejecución de casos nuevos antes de decidir automatizarlos. |
 | **Otros** | — | Verificación de defectos (re-test) cuando el caso no está automatizado; revisión humana de casos generados por IA. |
 
-Distribución exacta API vs UI dentro de los 30 automatizados: {PENDIENTE}. Meta de tiempo de regresión, hoy de 4 días: {PENDIENTE}.
+Distribución exacta API vs UI dentro de los 30 automatizados: {PENDIENTE: aún no definida por el equipo (03/12/2026)}.
+
+Meta de tiempo de regresión: **≤ 1 día** (hoy 4 días; meta del equipo, 03/12/2026). Con los parámetros actuales del Excel (50 % automatizado) el cálculo da 2,1 días: 30 manuales × 20 min ÷ 60 + 0,5 h de CI = 10,5 h, y 4 × 10,5 / 20 = 2,1. Para llegar a 1 día (4 días = 20 h → 1 día = 5 h) hay que bajar a ≤ (5 − 0,5) × 60 / 20 = 13,5 → 13 casos manuales, es decir, automatizar ≥ 47 de 60 casos (78 %). {PENDIENTE: subir el % de automatización del Excel (B6) o mantener 2,1 días como meta calculada}
 
 ## Criterios medibles
 
@@ -67,4 +69,4 @@ Distribución exacta API vs UI dentro de los 30 automatizados: {PENDIENTE}. Meta
 | Tasa de aprobación | casos aprobados / casos ejecutados × 100 | ≥ 95 % (SUPUESTO) | Por debajo → no se cumple la salida; priorizar corrección y re-test |
 | Defectos encontrados vs esperados | defectos encontrados / 21,6 | ≈ 1 | Muy por debajo → sospechar de cobertura y revisar casos (Excel) |
 | DRE | defectos antes de producción / defectos totales × 100 | ≥ 90 % (Excel: 21,6 de 24; escape esperado 2,4) | Por debajo → reforzar regresión automatizada |
-| SPI / CPI (valor ganado) | SPI = EV / PV · CPI = EV / AC | ≥ 1 | < 1 → replanificar; con EAC > BAC recortar alcance. Ejemplo del Excel: SPI = CPI = 30 / 32 = 0,94 (atrasado) |
+| SPI / CPI (valor ganado) | SPI = EV / PV · CPI = EV / AC | ≥ 1 | < 1 → replanificar; con EAC > BAC recortar alcance. **BAC = E del PERT = 159,58 h** (Excel «Valor ganado» B3). PV planificado por hito (E acumulada de `wbs.md`): E1 7,00 · E2 39,67 · E3 105,00 · E4 140,50 · Final 159,58 h. PV, EV y AC del Excel (32 / 30 / 32 h) son el ejemplo de clase, no datos del proyecto {PENDIENTE: registrar EV y AC reales en cada hito} |
