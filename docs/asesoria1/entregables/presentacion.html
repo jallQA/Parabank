@@ -297,7 +297,7 @@ code{font-family:Consolas, "Cascadia Code", monospace; font-size:.92em; backgrou
   }
   const cab = (n, kicker, titulo, sub) => `
     <div class="kicker rv">${n ? `<b>${n}</b>` : ''}${esc(kicker)}</div>
-    <h2 class="rv" style="--i:1">${rico(titulo)}</h2>
+    ${titulo ? `<h2 class="rv" style="--i:1">${rico(titulo)}</h2>` : ''}
     ${sub ? `<p class="sub rv" style="--i:2">${rico(sub)}</p>` : ''}`;
 
   // ---------- secciones ----------
@@ -330,7 +330,7 @@ code{font-family:Consolas, "Cascadia Code", monospace; font-size:.92em; backgrou
     const partes = t.partes.map((p, k) => `<span class="parte" style="--c:${ROL[p.rol] || 'var(--s-meta)'};--d:${(0.5 + k * 0.45).toFixed(2)}s">${
       p.texto.split(/\s+/).map((w) => `<span class="w" style="--i:${i++}">${esc(w)}</span>`).join(' ')}</span>`).join(' ');
     return `<div class="wrap">
-      ${cab(1, 'Título del proyecto', 'Qué se hará, con qué y dónde', `Máximo ${t.max} palabras. ${t.criterio}`)}
+      ${cab(1, 'Título del proyecto', '')}
       <div class="tit-grid">
         <div>
           <p class="tit-grande">${partes}</p>
