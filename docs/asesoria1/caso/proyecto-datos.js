@@ -18,6 +18,28 @@
     entrega: 'Asesoría 1',
     // equipo -> caso/propuesta-caso.md «Alumno»
 
+    // Portada del formato UTEC del Proyecto Final (PDF: scripts/principal/exportar-pdf.js)
+    portada: {
+      programa: 'AI Powered Quality Engineering',
+      area: 'Banca digital · ParaBank (caso de estudio)', // propuesta-caso.md «Área / empresa»
+      docenteAsesor: 'Jorge Paz', // confirmado por el equipo el 04/12/2026
+      lugar: 'Lima',
+      fecha: '2026-12-04', // entrega E1
+    },
+
+    // 1.6 Delimitación y viabilidad (fuentes: plan.md «Alcance» y CLAUDE.md; la viabilidad en horas se calcula del Excel)
+    delimitacion: {
+      espacial: 'Sistema ParaBank, ambiente público de pruebas (https://parabank.parasoft.com/parabank/), en web y API, con los perfiles cliente nuevo y cliente registrado (el perfil administrador queda fuera).',
+      temporal: {
+        lineaBase: 'situación al 03/12/2026 (un ciclo de regresión completo, dato del equipo)',
+        inicio: '07/12/2026', fin: '15/01/2027', diasLaborables: 30,
+        entregaFinal: '13/01/2027',
+      },
+      conceptualEntra: 'pruebas funcionales de UI (E2E) y de API de los flujos críticos, automatización con Playwright + TypeScript ejecutada en GitHub Actions y medición de tiempos de respuesta de la API con baja concurrencia',
+      conceptualFuera: 'pruebas de carga y estrés, de seguridad y visuales; otros módulos de ParaBank; datos reales de clientes',
+      viabilidad: 'ambiente público sin autorización requerida, datos sintéticos generados por el equipo e IA en la nube (Claude / Gemini)',
+    },
+
     sistema: {
       nombre: 'ParaBank',
       descripcion: 'banco demo de Parasoft',

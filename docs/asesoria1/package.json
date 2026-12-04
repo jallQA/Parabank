@@ -4,6 +4,7 @@
   "type": "commonjs",
   "description": "Genera los entregables del proyecto (asesoria1.md) a partir de Plan_Estimacion_QA.xlsx y caso/proyecto-datos.js",
   "scripts": {
-    "actualizar": "node scripts/principal/actualizar.js"
+    "actualizar": "node scripts/principal/actualizar.js",
+    "pdf": "node scripts/principal/exportar-pdf.js"
   }
 }

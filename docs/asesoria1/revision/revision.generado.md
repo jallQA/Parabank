@@ -2,18 +2,18 @@
 
 # Revisión de fuentes · Asesoría 1
 
-> Generado el 3/12/2026, 8:13:31 p. m.. Generación anterior: 3/12/2026, 6:18:20 p. m..
+> Generado el 4/12/2026, 10:52:41 a. m.. Generación anterior: 3/12/2026, 8:13:31 p. m..
 
 ## 1. Cambios desde la última generación
 
 | Archivo | Estado | Qué revisar en la Asesoría 1 |
 | :-- | :-- | :-- |
-| Plan_Estimacion_QA.xlsx | **modificado** | 3 Métricas · 6 Justificación económica · 7 Objetivos e hipótesis |
-| plan.md | **modificado** | 3 Línea base (flujos) · controles de casos, automatización, esfuerzo, re-test y DRE (3, 6, 7) |
+| Plan_Estimacion_QA.xlsx | sin cambios | 3 Métricas · 6 Justificación económica · 7 Objetivos e hipótesis |
+| plan.md | sin cambios | 3 Línea base (flujos) · controles de casos, automatización, esfuerzo, re-test y DRE (3, 6, 7) |
 | politica-ia.md | sin cambios | Documento nuevo: todavía no alimenta ninguna sección; revisar si debe hacerlo |
 | propuesta-caso.md | sin cambios | Portada (equipo) · 2 Realidad (organización) · 3 Línea base · 4 Causas · 5 y 7 (agentes por problema) |
 | proyecto-datos.js | **modificado** | Título, citas, causas, costo por hora y supuestos (todas las secciones) |
-| riesgos.md | **modificado** | 4 Causas (Ishikawa ↔ riesgos) |
+| riesgos.md | sin cambios | 4 Causas (Ishikawa ↔ riesgos) |
 | wbs.md | sin cambios | Controles de E, E + 2σ y horas de automatización (6 Justificación económica) |
 
 ## 2. Valores tomados de los documentos del caso
