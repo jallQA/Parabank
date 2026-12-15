@@ -1,0 +1,9 @@
+node_modules/
+.env
+database/*.db
+database/*.db-wal
+database/*.db-shm
+web/public/js/jquery.min.js
+playwright-report/
+test-results/
+coverage/

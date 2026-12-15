@@ -1,9 +1,10 @@
 /* ARCHIVO GENERADO por docs/asesoria1/scripts/principal/actualizar.js desde caso/*.md — no editar a mano. */
 (function (root) {
   const CASO = {
-    "leido": "2026-12-03",
+    "leido": "2026-12-04",
     "archivos": [
       "plan.md",
+      "politica-ia.md",
       "propuesta-caso.md",
       "riesgos.md",
       "wbs.md"
@@ -19,6 +20,19 @@
           "Métricas"
         ],
         "tablas": 5
+      },
+      "politica-ia.md": {
+        "titulo": "Política de uso de IA · ParaBank (web + API)",
+        "secciones": [
+          "Política de uso de IA · ParaBank (web + API)",
+          "1. Herramientas",
+          "2. Usos permitidos (agentes)",
+          "3. Datos: qué se puede y qué no se puede pasar a la IA",
+          "4. Revisión humana obligatoria",
+          "5. Trazabilidad (SUPUESTO)",
+          "6. Incidentes (SUPUESTO)"
+        ],
+        "tablas": 3
       },
       "propuesta-caso.md": {
         "titulo": "Propuesta del caso del proyecto final (1 página) · entrega 16/11",
@@ -84,21 +98,21 @@
         "Valor esperado": "Reduccion de tiempo en diseño, generacion y ejecucion de casos de prueba"
       },
       "planSecciones": {
-        "Alcance": "Entra: 3 flujos críticos, en web (UI) y API: (1) Registro en banca digital, (2) Apertura / creación de cuentas, (3) Transacciones bancarias: transferencias entre cuentas del mismo banco (confirmado 03/12/2026). 3 HU · 60 casos (ver cálculo abajo). Diseño, automatización, ejecución, gestión de defectos, re-test y regresión. · No entra: otros módulos de ParaBank fuera de los 3 flujos; pruebas de performance, seguridad y visual (no están estimadas en el PERT) {PENDIENTE: confirmar exclusión de performance, mencionada en riesgos.md}; datos reales de clientes.",
-        "Riesgos (top 10)": "Ver riesgos.md (probabilidad × impacto). Riesgo de calidad residual del Excel: ~2,4 defectos podrían escapar (ver Métricas).",
+        "Alcance": "Entra: 3 flujos críticos, en web (UI) y API: (1) Registro en banca digital, (2) Apertura / creación de cuentas, (3) Transacciones bancarias: transferencias entre cuentas del mismo banco (confirmado 03/12/2026). 3 HU · 60 casos (ver cálculo abajo). Diseño, automatización, ejecución, gestión de defectos, re-test y regresión. Perfiles de usuario: cliente nuevo y cliente registrado. Pruebas de performance (incluidas el 03/12/2026): medición de tiempos de respuesta de la API de los 3 flujos con baja concurrencia, sin pruebas de carga ni de estrés porque el ambiente es público y compartido; 12,33 h en el PERT (SUPUESTO, ver wbs.md 4.4). · No entra: otros módulos de ParaBank fuera de los 3 flujos; perfil administrador; pruebas de carga/estrés, seguridad y visual (no están estimadas en el PERT); datos reales de clientes.",
+        "Riesgos": "Ver riesgos.md (probabilidad × impacto). Riesgo de calidad residual del Excel: ~2,4 defectos podrían escapar (ver Métricas).",
         "Enfoque": "Ver detalle abajo: niveles API + UI con Playwright + TypeScript, ejecución en GitHub Actions. 30 casos automatizados (50 %) / 30 manuales (50 %).",
-        "Ambientes y datos": "Ambiente de pruebas de la propuesta: https://parabank.parasoft.com/parabank/openaccount.htm (página del flujo de apertura de cuentas, sin autorización). URL base web: {PENDIENTE} · URL base / documentación de la API: {PENDIENTE} · Ambiente de ejecución CI (runner, navegadores): {PENDIENTE} · Cuentas de prueba: {PENDIENTE}, se crean con datos sintéticos vía el flujo de registro. · Datos: solo sintéticos, generados por el equipo; sin secretos en el repositorio (usar GitHub Secrets) {PENDIENTE: herramienta de generación}.",
+        "Ambientes y datos": "Ambiente de pruebas de la propuesta: https://parabank.parasoft.com/parabank/openaccount.htm (página del flujo de apertura de cuentas, sin autorización). URL base web: https://parabank.parasoft.com/parabank/ · Documentación de la API: https://parabank.parasoft.com/parabank/api-docs/index.html (Swagger UI; responde al 03/12/2026). La ruta base de los servicios se toma del Swagger al automatizar la API (3.1.2): /parabank/services/bank responde 404 en su raíz · Ejecución CI: GitHub Actions con Chromium (runner ubuntu-latest, SUPUESTO) · Cuentas de prueba: ambas modalidades: cuentas creadas en cada ejecución (cliente nuevo) y cuentas fijas precreadas con datos sintéticos (cliente registrado; credenciales en GitHub Secrets). · Datos: solo sintéticos, generados por el equipo con Faker (@faker-js/faker, elección provisional, puede cambiar); sin secretos en el repositorio.",
         "Criterios": "Entrada · Salida · Suspensión: ver tabla abajo (medibles).",
-        "Roles y calendario": "Jean Claude Ezquerra Ferruzo → {PENDIENTE: responsabilidad} · Javier Loarte Leiva → {PENDIENTE: responsabilidad}. Hitos: E1 23/11 · E2 04/12 · E3 18/12 · E4 22/01 · Final 13/02/2027. Capacidad: 32 h/sem {PENDIENTE: ¿equipo o por persona?} × {PENDIENTE: ventana 4 / 11 / 12 semanas}.",
+        "Roles y calendario": "Reparto equitativo (detalle por actividad en wbs.md): Jean Claude Ezquerra Ferruzo (JCE) → análisis y plan, diseño de Registro y de Cuentas, automatización UI, ejecución de Registro, scripts de performance, re-test y regresión (81,33 h). Javier Loarte Leiva (JLL) → estrategia QE, datos de prueba, diseño de Transacciones, automatización API, ejecución de Cuentas y Transacciones, gestión de defectos, ejecución de performance, coordinación e informe (78,25 h). Aprobación del test plan: ambos integrantes, después de las correcciones del asesor. Hitos (reprogramados el 03/12/2026): E1 04/12/2026 · E2 15/12/2026 · E3 29/12/2026 · E4 06/01/2027 · Final 13/01/2027. Capacidad: 32 h/sem del equipo (16 h c/u) × 6 semanas (07/12/2026 → 15/01/2027) = 192 h ≥ E + 2σ = 173,08 h → alcanza, con 18,92 h de margen.",
         "Métricas": "5 métricas con fórmula y decisión: ver tabla abajo.",
-        "Uso de IA": "IA en la nube (Claude / Gemini) para: generación de casos, automatización de scripts, análisis de defectos y evaluación de requerimientos. Control: todo artefacto generado por IA lo revisa un integrante antes de entrar al repositorio; a la IA solo se le pasan datos sintéticos. Detalle en politica-ia.md {PENDIENTE: archivo aún no existe}."
+        "Uso de IA": "IA en la nube (Claude / Gemini) para: generación de casos, automatización de scripts, análisis de defectos y evaluación de requerimientos. Control: todo artefacto generado por IA lo revisa un integrante antes de entrar al repositorio; a la IA solo se le pasan datos sintéticos. Detalle en politica-ia.md."
       }
     },
     "riesgos": [
       {
         "id": "RP1",
         "tipo": "proyecto",
-        "descripcion": "Ambiente público de ParaBank, compartido y sin SLA → caídas, lentitud o datos alterados por otros usuarios → bloqueos y pruebas no repetibles, días perdidos. (Depende del caso: confirmar si hay otro ambiente o instancia propia.)",
+        "descripcion": "Ambiente público de ParaBank, compartido y sin SLA → caídas, lentitud o datos alterados por otros usuarios → bloqueos y pruebas no repetibles, días perdidos. (Depende del caso: no hay ambiente local ni instancia propia, confirmado por el equipo el 03/12/2026.)",
         "p": 4,
         "i": 4,
         "pxi": 16,
@@ -108,7 +122,7 @@
       {
         "id": "RP2",
         "tipo": "proyecto",
-        "descripcion": "Capacidad y ventana sin confirmar (32 h equipo vs. por persona; 4 vs. 11 vs. 12 semanas) → plan basado en una cifra equivocada → con 4 sem: 128 h < 160,3 h (E+2σ), no alcanza; con 11 sem sobran 191,7 h. (Depende del caso.)",
+        "descripcion": "Capacidad justa (confirmado 03/12: 32 h/sem del equipo × 6 semanas = 192 h) → 192 h ≥ 173,1 h (E+2σ), con solo 18,92 h de margen; si el re-test real se acerca a 32,4 h, E sube a 188,98 h y el margen casi desaparece → no se completa el alcance en la ventana. (Depende del caso.)",
         "p": 4,
         "i": 4,
         "pxi": 16,
@@ -118,7 +132,7 @@
       {
         "id": "RP3",
         "tipo": "proyecto",
-        "descripcion": "Hitos ajustados → E1 (23/11) anterior al inicio; E2 con holgura 0 d y E3 con −1 d lab. en wbs.md → entregas tardías o apuro que baja la calidad. (Depende del caso.)",
+        "descripcion": "Hitos ajustados → E1 se entrega el 04/12 (estaba al 23/11) y desplaza el resto; el cronograma termina el 13/01/2027 con solo 2,1 d lab. de holgura frente al cierre de la ventana (15/01) y no descuenta feriados (08/12, 25/12, 01/01 → +3 d lab., fin 18/01) → entregas tardías o apuro que baja la calidad. (Depende del caso.)",
         "p": 4,
         "i": 4,
         "pxi": 16,
@@ -128,7 +142,7 @@
       {
         "id": "RP5",
         "tipo": "proyecto",
-        "descripcion": "Alcance parcialmente cerrado → transacciones ya acotadas a transferencias entre cuentas del mismo banco (03/12/2026), pero performance y seguridad aparecen en el contexto pero no están en el PERT → trabajo no estimado y alcance creciente → sobrecosto o criterios incumplidos. (Depende del caso.)",
+        "descripcion": "Alcance ampliado → performance se incluyó el 03/12/2026 (12,33 h estimadas como SUPUESTO, sin histórico) y la seguridad sigue fuera → la estimación de performance puede quedarse corta o crecer hacia pruebas de carga que el ambiente público no admite → sobrecosto o criterios incumplidos. (Depende del caso.)",
         "p": 3,
         "i": 4,
         "pxi": 12,
@@ -148,7 +162,7 @@
       {
         "id": "RP4",
         "tipo": "proyecto",
-        "descripcion": "Estimación optimista → Re-test = 3 h en el PERT frente a 32,4 h en «Defectos esperados» (21,6 × 1,5 h); automatización 65,3 h PERT vs. 45 h paramétrica → E real mayor (176,65 h con 32,4 h) y la ruta crítica se alarga ≈ 9,2 d. (Depende del caso.)",
+        "descripcion": "Estimación optimista → Re-test = 3 h en el PERT frente a 32,4 h en «Defectos esperados» (21,6 × 1,5 h); automatización 65,3 h PERT vs. 45 h paramétrica → E real mayor (188,98 h con 32,4 h) y la ruta crítica se alarga ≈ 9,2 d. (Depende del caso.)",
         "p": 4,
         "i": 3,
         "pxi": 12,
@@ -158,7 +172,7 @@
       {
         "id": "RP6",
         "tipo": "proyecto",
-        "descripcion": "Datos del caso sin resolver → URL base web, URL/documentación de la API, cuentas de prueba, herramienta de datos, aprobación del test plan están {PENDIENTE} → no se puede automatizar ni ejecutar → bloqueo de 3.1 y 4.1. (Depende del caso.)",
+        "descripcion": "Datos del caso casi cerrados (03/12/2026: URL web, documentación de la API, CI con Chromium, cuentas y Faker provisional) → quedan la ruta base de la API (por tomar del Swagger), el reparto API/UI de los 30 automatizados y la aprobación del test plan (ambos integrantes, después de las correcciones del asesor) → si no se cierran antes del 15/12, se bloquean 3.1 y 4.1. (Depende del caso.)",
         "p": 4,
         "i": 3,
         "pxi": 12,
@@ -182,23 +196,23 @@
         "p": 3,
         "i": 3,
         "pxi": 9,
-        "dueno": "JCE",
+        "dueno": "JLL",
         "estado": "Abierto"
       },
       {
         "id": "RP10",
         "tipo": "proyecto",
-        "descripcion": "Curva de aprendizaje de Playwright + TypeScript y de CI en GitHub Actions → automatización más lenta que los 90 min/caso del Excel → 3.1 se alarga (65,3 h). (Depende de la experiencia del equipo: confirmar.)",
+        "descripcion": "Curva de aprendizaje de Playwright + TypeScript y de CI en GitHub Actions → automatización más lenta que los 90 min/caso del Excel → 3.1 se alarga (65,3 h). (Depende de la experiencia del equipo {PENDIENTE: nivel de experiencia de cada integrante en Playwright + TypeScript y GitHub Actions}.)",
         "p": 3,
         "i": 3,
         "pxi": 9,
-        "dueno": "JLL",
+        "dueno": "JCE",
         "estado": "Abierto"
       },
       {
         "id": "RD1",
         "tipo": "producto",
-        "descripcion": "Transacciones sin validación robusta de negocio (monto, saldo insuficiente, doble envío) → transferencia incorrecta, duplicada o con saldo inconsistente → pérdida de integridad financiera, defecto crítico. (Depende del caso: confirmar tipos de transacción.)",
+        "descripcion": "Transacciones sin validación robusta de negocio (monto, saldo insuficiente, doble envío) → transferencia incorrecta, duplicada o con saldo inconsistente → pérdida de integridad financiera, defecto crítico. (Depende del caso: transacciones acotadas a transferencias entre cuentas del mismo banco, confirmado por el equipo el 03/12/2026.)",
         "p": 3,
         "i": 5,
         "pxi": 15,
@@ -218,7 +232,7 @@
       {
         "id": "RD3",
         "tipo": "producto",
-        "descripcion": "UI y API poco estables o sin contrato documentado → pruebas intermitentes (flaky) o rotas por cambios no avisados → falsos fallos, tasa de fallos > 30 % y pérdida de confianza en la suite. (Depende del caso: API sin documentación {PENDIENTE}.)",
+        "descripcion": "UI y API poco estables o sin contrato documentado → pruebas intermitentes (flaky) o rotas por cambios no avisados → falsos fallos, tasa de fallos > 30 % y pérdida de confianza en la suite. (Depende del caso: la API tiene documentación Swagger en /parabank/api-docs, pero sin contrato versionado.)",
         "p": 4,
         "i": 3,
         "pxi": 12,
@@ -228,11 +242,11 @@
       {
         "id": "RD4",
         "tipo": "producto",
-        "descripcion": "Control de acceso y entradas no validadas (cuentas de otro cliente, inyección, XSS) → exposición de datos de clientes → riesgo de seguridad alto, hoy fuera del alcance estimado. (Depende del caso: confirmar exclusión.)",
+        "descripcion": "Control de acceso y entradas no validadas (cuentas de otro cliente, inyección, XSS) → exposición de datos de clientes → riesgo de seguridad alto, hoy fuera del alcance estimado. (Depende del caso: exclusión confirmada en plan.md, «No entra», 03/12/2026.)",
         "p": 2,
         "i": 5,
         "pxi": 10,
-        "dueno": "JCE",
+        "dueno": "JLL",
         "estado": "Abierto"
       },
       {
@@ -315,7 +329,7 @@
         },
         {
           "codigo": "2.2.1",
-          "nombre": "Generación de datos (sintéticos)",
+          "nombre": "Generación de datos (sintéticos, Faker)",
           "E": 8.67
         },
         {
@@ -340,8 +354,8 @@
         },
         {
           "codigo": "4",
-          "nombre": "Ejecución, defectos y regresión",
-          "E": 35.17
+          "nombre": "Ejecución, defectos, regresión y performance",
+          "E": 47.5
         },
         {
           "codigo": "4.1",
@@ -387,32 +401,47 @@
           "codigo": "4.3.1",
           "nombre": "Regresión",
           "E": 12
+        },
+        {
+          "codigo": "4.4",
+          "nombre": "Performance (tiempos de respuesta, baja concurrencia)",
+          "E": 12.33
+        },
+        {
+          "codigo": "4.4.1",
+          "nombre": "Performance: escenarios y scripts",
+          "E": 8
+        },
+        {
+          "codigo": "4.4.2",
+          "nombre": "Performance: ejecución y análisis",
+          "E": 4.33
         }
       ],
       "hitos": [
         {
           "hito": "E1",
-          "fecha": "23/11/2026",
+          "fecha": "04/12/2026",
           "entregable": "1.1.1"
         },
         {
           "hito": "E2",
-          "fecha": "04/12/2026",
+          "fecha": "15/12/2026",
           "entregable": "1.1 + 2"
         },
         {
           "hito": "E3",
-          "fecha": "18/12/2026",
+          "fecha": "29/12/2026",
           "entregable": "3"
         },
         {
           "hito": "E4",
-          "fecha": "22/01/2027",
-          "entregable": "4.1 + 4.2"
+          "fecha": "06/01/2027",
+          "entregable": "4.1 + 4.2 + 4.4"
         },
         {
           "hito": "Final",
-          "fecha": "13/02/2027",
+          "fecha": "13/01/2027",
           "entregable": "todo"
         }
       ]

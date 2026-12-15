@@ -1,0 +1,35 @@
+    <div id="leftPanel">
+<% if (user) { %>
+      <p class="smallText"><b>Welcome</b> <%= user.firstName %> <%= user.lastName %></p>
+      <h2>Account Services</h2>
+      <ul>
+        <li><a href="/parabank/openaccount.htm">Open New Account</a></li>
+        <li><a href="/parabank/overview.htm">Accounts Overview</a></li>
+        <li><a href="/parabank/transfer.htm">Transfer Funds</a></li>
+        <li><a href="/parabank/billpay.htm">Bill Pay</a></li>
+        <li><a href="/parabank/findtrans.htm">Find Transactions</a></li>
+        <li><a href="/parabank/updateprofile.htm">Update Contact Info</a></li>
+        <li><a href="/parabank/requestloan.htm">Request Loan</a></li>
+        <li><a href="/parabank/logout.htm">Log Out</a></li>
+      </ul>
+<% } else { %>
+      <h2>Customer Login</h2>
+      <div id="loginPanel">
+        <form name="login" method="post" action="login.htm">
+          <div class="login">
+            <p>Username</p>
+            <input type="text" class="input" name="username">
+          </div>
+          <div class="login">
+            <p>Password</p>
+            <input type="password" class="input" name="password">
+          </div>
+          <div class="login">
+            <input type="submit" class="button" value="Log In">
+          </div>
+        </form>
+        <p><a href="lookup.htm">Forgot login info?</a></p>
+        <p><a href="register.htm">Register</a></p>
+      </div>
+<% } %>
+    </div>

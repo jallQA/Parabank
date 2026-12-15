@@ -1,0 +1,78 @@
+      <div id="openAccountForm">
+        <h1 class="title">Open New Account</h1>
+        <form>
+          <p><b>What type of Account would you like to open?</b></p>
+          <select id="type" class="input">
+            <option value="0">CHECKING</option>
+            <option value="1">SAVINGS</option>
+          </select>
+          <br><br>
+          <p><b>A minimum of $100.00 must be deposited into this account at time of opening. Please choose an existing account to transfer funds into the new account.</b></p>
+          <select id="fromAccountId" class="input"></select>
+          <br><br>
+          <div><input type="button" class="button" value="Open New Account"></div>
+        </form>
+      </div>
+      <div id="openAccountResult" style="display:none">
+        <h1 class="title">Account Opened!</h1>
+        <p>Congratulations, your account is now open.</p>
+        <p><b>Your new account number:</b> <a id="newAccountId" href=""></a></p>
+      </div>
+      <div id="openAccountError" style="display:none">
+        <h1 class="title">Error!</h1>
+        <p class="error">An internal error has occurred and has been logged.</p>
+      </div>
+<% if (ui.flags.accountOpenedModal) { %><%- include('partials/modal', { modal: 'accountOpened' }) %><% } %>
+      <script>
+        var customerId = <%= Number(user.customerId) %>;
+        $(function () {
+          var $from = $('#fromAccountId');
+          var $button = $('#openAccountForm input.button');
+
+          // 1. Cargar las cuentas del cliente en #fromAccountId
+          UI.selectLoading($from);
+          $.ajax({
+            url: 'services_proxy/bank/customers/' + customerId + '/accounts',
+            type: 'GET',
+            dataType: 'json',
+            timeout: 30000
+          }).done(function (accounts) {
+            UI.fillSelect($from, $.map(accounts, function (a) { return a.id; }));
+          }).fail(function (xhr) {
+            showError(xhr);
+          });
+
+          // 2. Abrir la cuenta
+          $button.click(function () {
+            var type = $('#type').val();
+            var fromAccountId = $from.val();
+            UI.retryable(function () {
+              return $.ajax({
+                url: 'services_proxy/bank/createAccount?customerId=' + customerId + '&newAccountType=' + type + '&fromAccountId=' + fromAccountId,
+                type: 'POST',
+                contentType: 'application/json',
+                dataType: 'json',
+                timeout: 30000
+              });
+            }, $button).done(function (data) {
+              $('#openAccountForm').hide();
+              $('#newAccountId').text(data.id).attr('href', 'activity.htm?id=' + data.id);
+              UI.toast('Account #' + data.id + ' opened', 'success');
+              if (UI.flag('accountOpenedModal')) {
+                UI.showAccountOpened(data.id).then(function () { $('#openAccountResult').show(); });
+              } else {
+                $('#openAccountResult').show();
+              }
+            }).fail(function (xhr) {
+              showError(xhr);
+            });
+          });
+
+          function showError(xhr) {
+            $('#openAccountForm').hide();
+            $('#openAccountError').show();
+            UI.toast((xhr.responseJSON && xhr.responseJSON.message) || 'An internal error has occurred', 'error');
+            console.error('Server returned ' + xhr.status + ': ' + xhr.responseText);
+          }
+        });
+      </script>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reducción del tiempo de pruebas en los flujos críticos de banca digital de ParaBank mediante un agente de IA</title>
+<style>
+@page {
+  size: A4; margin: 26mm 22mm 22mm 22mm;
+  @top-left { content: "UTEC Posgrado"; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; font-weight: 700; color: #1d1d1b; vertical-align: bottom; padding-bottom: 5mm; }
+  @top-right { content: "AI Powered Quality Engineering · Proyecto Final"; font-family: Arial, Helvetica, sans-serif; font-size: 8pt; color: #7a7a7a; vertical-align: bottom; padding-bottom: 5mm; }
+  @bottom-right { content: counter(page); font-family: Arial, Helvetica, sans-serif; font-size: 8.5pt; color: #7a7a7a; }
+}
+@page :first { @top-left { content: none; } @top-right { content: none; } @bottom-right { content: none; } }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; -webkit-text-size-adjust: none; text-size-adjust: none; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.42; color: #2b2b2b; }
+p, li { text-align: justify; hyphens: auto; }
+p { margin: 0 0 6pt; }
+a { color: #127a8c; text-decoration: none; word-break: break-all; }
+strong { font-weight: 700; }
+
+/* Portada */
+.portada { height: 248mm; display: flex; flex-direction: column; break-after: page; }
+.marca { font-size: 26pt; color: #1d1d1b; letter-spacing: -.3pt; margin-top: 6mm; }
+.marca b { font-weight: 800; }
+.marca span { font-weight: 300; }
+.programa { margin-top: 42mm; color: #127a8c; font-weight: 700; font-size: 12pt; }
+.curso { font-size: 18pt; font-weight: 700; color: #4d4d4d; margin-top: 2pt; padding-bottom: 6pt; border-bottom: 3px solid #00d8f0; text-transform: uppercase; }
+.datos { margin-top: auto; margin-bottom: 40mm; font-size: 11pt; color: #4d4d4d; }
+.datos p { margin: 0 0 3pt; text-align: left; }
+.datos strong { color: #333; }
+
+/* Índice */
+.indice { break-after: page; }
+.indice .tit { font-size: 18pt; font-weight: 700; color: #4d4d4d; margin: 0 0 10pt; }
+.toc { display: flex; align-items: baseline; gap: 4pt; margin: 0 0 4pt; }
+.toc.n1 { padding-left: 14pt; }
+.toc i { flex: 1; border-bottom: 1.2px dotted #555; transform: translateY(-3pt); }
+.toc b { font-weight: 400; min-width: 12pt; text-align: right; }
+
+/* Títulos */
+h1 { font-size: 17pt; color: #4d4d4d; margin: 0 0 10pt; padding-bottom: 4pt; border-bottom: 3px solid #00d8f0; break-after: avoid; }
+
+h2 { font-size: 12.5pt; color: #127a8c; margin: 14pt 0 5pt; break-after: avoid; }
+h3 { font-size: 10.5pt; color: #2b2b2b; margin: 8pt 0 2pt; break-after: avoid; }
+.referencias { break-inside: avoid; }
+.anexo { margin-top: 16pt; }
+ul.izq li { text-align: left; }
+
+/* Listas */
+ul, ol { margin: 0 0 6pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+ol.ids { list-style: none; padding-left: 10pt; }
+
+/* Tablas (formato APA, cabecera celeste del formato UTEC) */
+.tabla-num { font-weight: 700; margin: 10pt 0 0; break-after: avoid; }
+.tabla-tit { font-style: italic; margin: 0 0 4pt; break-after: avoid; }
+table { width: 100%; border-collapse: collapse; font-size: 8.8pt; line-height: 1.3; margin: 0 0 8pt; }
+thead { display: table-header-group; }
+th { background: #00e1ff; color: #14303a; text-align: left; font-weight: 700; padding: 4pt 6pt; border: 1px solid #00c9e4; }
+td { padding: 4pt 6pt; border: 1px solid #d6d6d6; vertical-align: top; }
+td p, td li { text-align: left; }
+tr { break-inside: avoid; }
+td ul { margin: 0; padding-left: 12pt; }
+.c-lb td:nth-child(1) { width: 27%; } .c-lb td:nth-child(2) { width: 18%; }
+.c-ind td:nth-child(1) { width: 6%; } .c-ind td:nth-child(5) { width: 32%; }
+.c-arbol td { width: 33.3%; } .c-arbol td:nth-child(2) { vertical-align: middle; text-align: center; }
+.c-ishi td:nth-child(1) { width: 24%; }
+.c-eco td:nth-child(1) { width: 34%; } .c-eco td:nth-child(3) { width: 24%; }
+.c-matriz { font-size: 7.5pt; line-height: 1.22; }
+.c-matriz td, .c-matriz th { padding: 3pt 4pt; }
+.nota { font-size: 9pt; color: #555; }
+.ref { padding-left: 24pt; text-indent: -24pt; text-align: left; margin-bottom: 5pt; }
+</style>
+</head>
+<body>
+
+<section class="portada">
+  <div class="marca"><b>UTEC</b> <span>Posgrado</span></div>
+  <div class="programa">PROGRAMA</div>
+  <div class="curso">AI Powered Quality Engineering</div>
+  <div class="datos">
+    <p><strong>Título:</strong> Reducción del tiempo de pruebas en los flujos críticos de banca digital de ParaBank mediante un agente de IA</p>
+    <p><strong>Autores:</strong> Jean Claude Ezquerra Ferruzo y Javier Loarte Leiva</p>
+    <p><strong>Área y organización:</strong> Banca digital · ParaBank (caso de estudio)</p>
+    <p><strong>Sistema bajo prueba:</strong> ParaBank (banco demo de Parasoft), tipo web y API</p>
+    <p><strong>Docente asesor:</strong> Jorge Paz</p>
+    <p><strong>Lugar y fecha:</strong> Lima, 4 de diciembre de 2026</p>
+  </div>
+</section>
+
+<section class="indice">
+  <div class="tit">Contenido</div>
+<div class="toc n0"><span>Capítulo I · Realidad problemática</span><i></i><b>3</b></div>
+<div class="toc n1"><span>1.1 Descripción de la realidad problemática</span><i></i><b>3</b></div>
+<div class="toc n1"><span>1.2 Evidencias y línea base</span><i></i><b>3</b></div>
+<div class="toc n1"><span>1.3 Causas y consecuencias</span><i></i><b>5</b></div>
+<div class="toc n1"><span>1.4 Formulación del problema</span><i></i><b>5</b></div>
+<div class="toc n1"><span>1.5 Justificación</span><i></i><b>6</b></div>
+<div class="toc n1"><span>1.6 Delimitación y viabilidad</span><i></i><b>6</b></div>
+<div class="toc n1"><span>1.7 Objetivos</span><i></i><b>7</b></div>
+<div class="toc n1"><span>1.8 Hipótesis</span><i></i><b>7</b></div>
+<div class="toc n0"><span>Referencias</span><i></i><b>8</b></div>
+<div class="toc n0"><span>Anexo · Matriz de consistencia</span><i></i><b>8</b></div>
+</section>
+
+<h1>Capítulo I · Realidad problemática</h1>
+
+<h2>1.1 Descripción de la realidad problemática</h2>
+<h3>Global</h3><ul class=""><li><strong>US$ 2,41 billones</strong> costo estimado del software de mala calidad en EE. UU. en 2022 (Krasner, 2022).</li><li><strong>68 %</strong> de las organizaciones ya usa IA generativa en ingeniería de calidad o tiene hoja de ruta tras un piloto (34 % + 34 %; encuesta a 1 775 profesionales de 33 países) (Capgemini, Sogeti y OpenText, 2024).</li><li><strong>72 %</strong> reporta una automatización de pruebas más rápida gracias a la IA generativa (Capgemini, Sogeti y OpenText, 2024).</li><li><strong>57 %</strong> señala la falta de una estrategia integral de automatización como barrera (Capgemini, Sogeti y OpenText, 2024).</li></ul>
+<h3>Nacional (Perú)</h3><ul class=""><li><strong>72 %</strong> de las transacciones se hizo por banca móvil e internet en junio de 2024 (570 millones), frente al 13 % (14 millones) de enero de 2019 (SBS, 2024, con datos de ASBANC).</li><li><strong>+45,8 %</strong> creció el número de pagos digitales por adulto: de 442 en 2024 a 655 en 2025 (BCRP, 2026).</li></ul>
+<h3>Organización (ParaBank)</h3><ul class=""><li><strong>100 %</strong> de los 60 casos de prueba de los 3 flujos críticos se ejecuta manualmente (propuesta del caso del equipo).</li><li><strong>4 días</strong> dura cada ciclo de regresión (propuesta del caso del equipo).</li><li><strong>0 %</strong> de automatización y sin uso de IA en el proceso de pruebas (propuesta del caso del equipo).</li></ul>
+<p>El canal digital ya concentra la operación bancaria y la industria usa IA para acelerar sus pruebas; en ParaBank, en cambio, los 3 flujos críticos dependen de una <strong>regresión manual de 4 días</strong>, lo que retrasa las salidas y deja pasar defectos.</p>
+<p>Con este propósito se propone un agente de IA para QA que cumple 4 funciones —generador de casos, automatizador de casos de pruebas, analizador de defectos y evaluador de requerimientos— junto con la automatización de los casos en Playwright + TypeScript ejecutada en GitHub Actions. Todo lo que genera la IA pasa por revisión humana antes de usarse.</p>
+
+<h2>1.2 Evidencias y línea base</h2>
+<p>La línea base describe el proceso actual de pruebas de los 3 flujos críticos; las cifras de esfuerzo provienen del plan de estimación del equipo. Los indicadores de la Tabla 2 permiten comparar el antes (pre-test) y el después (post-test) de la intervención.</p>
+<p class="tabla-num">Tabla 1</p><p class="tabla-tit">Línea base del proceso de pruebas de ParaBank (pre-test)</p>
+<table class="c-lb"><thead><tr><th>Indicador</th><th>Valor actual</th><th>Fuente</th><th>Periodo</th></tr></thead>
+<tbody><tr><td><strong>Tiempo de regresión</strong></td><td>4 días</td><td>Propuesta del caso del equipo</td><td>Un ciclo de regresión completo (dato del equipo, 03/12/2026)</td></tr>
+<tr><td><strong>Flujos críticos</strong></td><td>3</td><td>Plan de pruebas del equipo</td><td>—</td></tr>
+<tr><td><strong>Historias de usuario (HU) en el alcance</strong></td><td>3</td><td>Plan de estimación QA, hoja «Esfuerzo de pruebas»</td><td>—</td></tr>
+<tr><td><strong>Casos de prueba</strong></td><td>3 × 20 = 60</td><td>Plan de estimación QA, hoja «Esfuerzo de pruebas»</td><td>—</td></tr>
+<tr><td><strong>% de casos automatizados</strong></td><td>0 %</td><td>Propuesta del caso del equipo</td><td>—</td></tr>
+<tr><td><strong>Diseño de casos sin IA</strong></td><td>60 × 20 min = 20 h</td><td>Plan de estimación QA, hoja «Esfuerzo de pruebas» («Sin IA suele ser ~20»); referencia de clase</td><td>—</td></tr>
+<tr><td><strong>Ejecución manual de 1 ciclo</strong></td><td>60 × 20 min = 20 h</td><td>Plan de estimación QA, hoja «Esfuerzo de pruebas»</td><td>—</td></tr>
+<tr><td><strong>Defectos esperados</strong></td><td>40 pts × 0,6 = 24</td><td>Plan de estimación QA, hoja «Defectos esperados»</td><td>—</td></tr>
+<tr><td><strong>Costo por hora</strong></td><td>S/ 45,00</td><td>Acuerdo del equipo (03/12/2026)</td><td>—</td></tr></tbody></table>
+<p class="tabla-num">Tabla 2</p><p class="tabla-tit">Indicadores de resultado: línea base, meta y cálculo</p>
+<table class="c-ind"><thead><tr><th>ID</th><th>Indicador</th><th>Línea base</th><th>Meta</th><th>Cálculo</th><th>Instrumento</th></tr></thead>
+<tbody><tr><td><strong>I1</strong></td><td>Tiempo de diseño de casos</td><td>20 h</td><td>10 h (−50 %)</td><td>60 × 10 min ÷ 60 = 10 h; reducción (20 − 10) / 20 = 50 %</td><td>Hoja de tiempos + checklist de revisión</td></tr>
+<tr><td><strong>I2</strong></td><td>Tiempo del ciclo de regresión</td><td>4 días (20 h de esfuerzo)</td><td>≤ 2,1 días (−47,5 %)</td><td>30 manuales × 20 min ÷ 60 + corrida en CI 0,5 h (SUPUESTO) = 10,5 h; reducción (20 − 10,5) / 20 = 47,5 %; en días 4 × 10,5 / 20 = 2,1</td><td>Reportes de Playwright / GitHub Actions + hoja de tiempos</td></tr>
+<tr><td><strong>I3</strong></td><td>Cobertura automatizada</td><td>0 %</td><td>50 % (30/60)</td><td>60 × 50 % = 30 casos</td><td>Reporte de Playwright</td></tr>
+<tr><td><strong>I4</strong></td><td>Eficiencia de detección (DRE)</td><td>sin dato</td><td>≥ 90 %</td><td>defectos antes de producción / defectos totales × 100; esperado 21,6 de 24 (escape 2,4)</td><td>Registro de defectos</td></tr>
+<tr><td><strong>I5</strong></td><td>Casos de IA aceptados en revisión</td><td>sin dato</td><td>≥ 80 % (SUPUESTO)</td><td>casos aceptados / casos generados por IA × 100</td><td>Checklist de revisión</td></tr></tbody></table>
+<p class="nota">Un ciclo manual de 20 h repartido en 4 días implica 5 h de regresión por día. La meta en días es proporcional, así que no depende de ese dato. SUPUESTO: valor propuesto por el equipo, a validar durante la intervención.</p>
+
+<h2>1.3 Causas y consecuencias</h2>
+<p class="tabla-num">Tabla 3</p><p class="tabla-tit">Causas, problema central y efectos (árbol de problemas)</p>
+<table class="c-arbol"><thead><tr><th>Causas</th><th>Problema central</th><th>Efectos</th></tr></thead>
+<tbody><tr><td><ul class=""><li>Ejecución 100 % manual de los 60 casos</li><li>Sin framework de automatización ni integración continua (CI)</li><li>Diseño de casos manual, sin apoyo de IA</li><li>Historias de usuario sin evaluación sistemática de requerimientos</li><li>Datos de prueba creados a mano</li></ul></td><td><strong>Proceso de pruebas manual y lento en los flujos críticos de ParaBank</strong></td><td><ul class=""><li>Regresión de 4 días por ciclo</li><li>Salidas más lentas en el canal digital</li><li>Defectos que escapan a producción</li><li>Mayor esfuerzo y costo por ciclo de pruebas</li></ul></td></tr></tbody></table>
+<p>El diagrama de Ishikawa ordena las causas por categoría (6M):</p>
+<p class="tabla-num">Tabla 4</p><p class="tabla-tit">Diagrama de Ishikawa (6M) del efecto «Regresión manual de 4 días»</p>
+<table class="c-ishi"><thead><tr><th>Categoría</th><th>Causas</th></tr></thead>
+<tbody><tr><td><strong>Método</strong></td><td>Regresión manual completa en cada ciclo · Sin priorización por riesgo · HU sin evaluación de requerimientos</td></tr>
+<tr><td><strong>Mano de obra</strong></td><td>Equipo de 2 personas · Curva de aprendizaje en Playwright + TS</td></tr>
+<tr><td><strong>Máquinas / herramientas</strong></td><td>Sin framework de automatización · Sin CI (GitHub Actions) · Sin IA en el proceso</td></tr>
+<tr><td><strong>Materiales / datos</strong></td><td>Datos de prueba manuales · Colisión de datos en ambiente compartido</td></tr>
+<tr><td><strong>Medición</strong></td><td>Sin histórico de tiempos ni defectos · Sin indicador DRE</td></tr>
+<tr><td><strong>Medio ambiente</strong></td><td>Ambiente público sin SLA · Presión por entregas rápidas</td></tr></tbody></table>
+
+<h2>1.4 Formulación del problema</h2>
+<p><strong>Problema general:</strong> ¿En qué medida la implementación de un agente de IA, con automatización en Playwright + TypeScript, reduce el tiempo de diseño y ejecución de pruebas en los flujos críticos de banca digital de ParaBank?</p>
+<p><strong>Problemas específicos:</strong></p>
+<ol class="ids"><li><strong>PE1:</strong> ¿En qué medida el agente generador de casos y evaluador de requerimientos reduce el tiempo de diseño de casos de prueba?</li><li><strong>PE2:</strong> ¿En qué medida la automatización de casos con Playwright y GitHub Actions reduce el tiempo del ciclo de regresión?</li><li><strong>PE3:</strong> ¿En qué medida el agente analizador de defectos mejora la eficiencia de detección de defectos (DRE) antes de producción?</li></ol>
+
+<h2>1.5 Justificación</h2>
+<p><strong>Práctica:</strong> Deja una suite reutilizable de <strong>60 casos</strong> (30 automatizados en CI) para los 3 flujos críticos y un agente de IA aplicable a nuevos flujos; reduce la dependencia de la ejecución manual.</p>
+<p><strong>Metodológica:</strong> Propone un proceso replicable —la IA genera, una persona revisa, Playwright automatiza y GitHub Actions ejecuta— medido con indicadores (I1–I5) y controlado con PERT y valor ganado (SPI / CPI).</p>
+<p><strong>Económica:</strong> Cada ciclo de regresión ahorra <strong>9,5 h = S/ 427,50</strong>; la inversión en automatización se recupera en <strong>7 ciclos</strong> (PERT) o 5 (paramétrica).</p>
+<p class="tabla-num">Tabla 5</p><p class="tabla-tit">Justificación económica</p>
+<table class="c-eco"><thead><tr><th>Concepto</th><th>Cálculo</th><th>Resultado</th></tr></thead>
+<tbody><tr><td>Costo por hora</td><td>Acuerdo del equipo (03/12/2026)</td><td><strong>S/ 45,00</strong></td></tr>
+<tr><td>Ahorro por ciclo de regresión</td><td>(20 − 10,5) h × S/ 45,00</td><td><strong>9,5 h = S/ 427,50</strong></td></tr>
+<tr><td>Ahorro en diseño de casos (una vez)</td><td>(20 − 10) h × S/ 45,00</td><td><strong>10 h = S/ 450,00</strong></td></tr>
+<tr><td>Inversión en automatización (PERT)</td><td>65,33 h × S/ 45,00</td><td><strong>S/ 2 940,00</strong></td></tr>
+<tr><td>Punto de equilibrio (PERT)</td><td>65,33 / 9,5 = 6,9</td><td><strong>7 ciclos de regresión</strong></td></tr>
+<tr><td>Inversión en automatización (paramétrica)</td><td>45 h × S/ 45,00</td><td><strong>S/ 2 025,00</strong></td></tr>
+<tr><td>Punto de equilibrio (paramétrica)</td><td>45 / 9,5 = 4,7</td><td><strong>5 ciclos de regresión</strong></td></tr>
+<tr><td>Costo del proyecto (PERT)</td><td>E = 159,58 h · E + 2σ = 173,08 h</td><td><strong>S/ 7 181,25 – S/ 7 788,56</strong></td></tr>
+<tr><td>Ahorro anual</td><td>9,5 h × 26 ciclos</td><td><strong>S/ 11 115,00</strong></td></tr></tbody></table>
+<p><strong>Social y ética:</strong></p>
+<ul class=""><li>Solo datos sintéticos; nunca datos reales de clientes, en línea con la Ley N.° 29733 de Protección de Datos Personales.</li><li>Ningún secreto en el repositorio ni en los prompts (se usan GitHub Secrets).</li><li>Revisión humana obligatoria de todo lo que genere la IA; el uso de IA se declara en cada entregable.</li><li>Uso responsable del ambiente público: sin pruebas de carga ni de seguridad intrusivas.</li></ul>
+
+<h2>1.6 Delimitación y viabilidad</h2>
+<ul class="izq"><li><strong>Espacial:</strong> Sistema ParaBank, ambiente público de pruebas (https://parabank.parasoft.com/parabank/), en web y API, con los perfiles cliente nuevo y cliente registrado (el perfil administrador queda fuera). Flujos críticos: (1) registro de cliente en banca digital web; (2) apertura / creación de cuentas; (3) transferencias entre cuentas del mismo banco.</li><li><strong>Temporal:</strong> línea base (pre-test): situación al 03/12/2026 (un ciclo de regresión completo, dato del equipo); intervención: 07/12/2026 – 15/01/2027 (6 semanas, 30 días laborables); post-test: medición de los indicadores I1 – I5 al cierre de la intervención, antes de la entrega final del 13/01/2027.</li><li><strong>Conceptual:</strong> entran pruebas funcionales de UI (E2E) y de API de los flujos críticos, automatización con Playwright + TypeScript ejecutada en GitHub Actions y medición de tiempos de respuesta de la API con baja concurrencia. Quedan fuera: pruebas de carga y estrés, de seguridad y visuales; otros módulos de ParaBank; datos reales de clientes.</li><li><strong>Viabilidad:</strong> ambiente público sin autorización requerida, datos sintéticos generados por el equipo e IA en la nube (Claude / Gemini). Capacidad del equipo: 32 h/semana (2 integrantes) × 6 semanas = 192 h, frente a un esfuerzo estimado PERT E + 2σ = 173,08 h (E = 159,58 h, σ = 6,75 h); margen 18,92 h.</li></ul>
+
+<h2>1.7 Objetivos</h2>
+<p><strong>Objetivo general:</strong> Reducir el tiempo de diseño y ejecución de pruebas de los 3 flujos críticos de banca digital de ParaBank mediante un agente de IA con automatización en Playwright + TypeScript.</p>
+<p><strong>Objetivos específicos:</strong></p>
+<ol class="ids"><li><strong>OE1:</strong> Reducir el tiempo de diseño de casos de 20 h a 10 h (−50 %).</li><li><strong>OE2:</strong> Automatizar el 50 % de los casos (30/60) y reducir la regresión de 4 a ≤ 2,1 días.</li><li><strong>OE3:</strong> Alcanzar una eficiencia de detección de defectos (DRE) ≥ 90 %.</li></ol>
+
+<h2>1.8 Hipótesis</h2>
+<p><strong>Hipótesis general:</strong> La implementación del agente de IA con automatización reduce el tiempo de regresión en al menos <strong>47,5 %</strong> (de 4 a ≤ 2,1 días) y el de diseño en al menos <strong>50 %</strong>.</p>
+<p><strong>Hipótesis específicas:</strong></p>
+<ol class="ids"><li><strong>HE1:</strong> El generador de casos reduce el tiempo de diseño en al menos 50 %, con ≥ 80 % de casos aceptados en revisión.</li><li><strong>HE2:</strong> Con 30 de 60 casos ejecutados en CI, el ciclo de regresión baja al menos 47,5 %.</li><li><strong>HE3:</strong> El analizador de defectos permite alcanzar una DRE ≥ 90 % (21,6 de 24 defectos esperados).</li></ol>
+<p><strong>Variables:</strong></p>
+<ul class=""><li><strong>Variable independiente (VI):</strong> Agente de IA para QA (generador, automatizador, analizador de defectos, evaluador de requerimientos) + automatización Playwright / TypeScript en CI.</li><li><strong>Variable dependiente (VD):</strong> Eficiencia del proceso de pruebas: tiempo de diseño, tiempo de regresión, cobertura automatizada y DRE.</li></ul>
+
+<section class="referencias">
+<h1>Referencias</h1>
+<p class="ref">Banco Central de Reserva del Perú [BCRP]. (2026). Reporte del Sistema Nacional de Pagos, marzo 2026. <a href="https://www.bcrp.gob.pe/docs/Publicaciones/reporte-del-sistema-nacional-de-pagos/2026/marzo/rspf-marzo-2026.pdf">https://www.bcrp.gob.pe/docs/Publicaciones/reporte-del-sistema-nacional-de-pagos/2026/marzo/rspf-marzo-2026.pdf</a></p>
+<p class="ref">Capgemini, Sogeti y OpenText. (2024). World Quality Report 2024-25 (16.ª ed.). <a href="https://opentext.com/resources/world-quality-report-2024-25">https://opentext.com/resources/world-quality-report-2024-25</a></p>
+<p class="ref">Krasner, H. (2022). The cost of poor software quality in the US: A 2022 report. Consortium for Information &amp; Software Quality (CISQ). <a href="https://www.it-cisq.org/the-cost-of-poor-quality-software-in-the-us-a-2022-report/">https://www.it-cisq.org/the-cost-of-poor-quality-software-in-the-us-a-2022-report/</a></p>
+<p class="ref">Superintendencia de Banca, Seguros y AFP [SBS]. (2024). Boletín institucional n.° 2328. <a href="https://www.sbs.gob.pe/boletin/detalleboletin/idbulletin/2328/trk//coopac">https://www.sbs.gob.pe/boletin/detalleboletin/idbulletin/2328/trk//coopac</a></p>
+</section>
+
+<section class="anexo">
+<h1>Anexo · Matriz de consistencia</h1>
+<p class="tabla-num">Tabla 6</p><p class="tabla-tit">Matriz de consistencia</p>
+<table class="c-matriz"><thead><tr><th>Nivel</th><th>Problema</th><th>Objetivo</th><th>Hipótesis</th><th>Variables</th><th>Indicadores</th><th>Instrumento</th></tr></thead>
+<tbody><tr><td><strong>General</strong></td><td>¿En qué medida la implementación de un agente de IA, con automatización en Playwright + TypeScript, reduce el tiempo de diseño y ejecución de pruebas en los flujos críticos de banca digital de ParaBank?</td><td>Reducir el tiempo de diseño y ejecución de pruebas de los 3 flujos críticos de banca digital de ParaBank mediante un agente de IA con automatización en Playwright + TypeScript.</td><td>La implementación del agente de IA con automatización reduce el tiempo de regresión en al menos <strong>47,5 %</strong> (de 4 a ≤ 2,1 días) y el de diseño en al menos <strong>50 %</strong>.</td><td>VI: agente de IA + automatización · VD: eficiencia del proceso de pruebas</td><td>I1 – I5</td><td>Hoja de tiempos · reportes de CI · registro de defectos</td></tr>
+<tr><td><strong>Específico 1</strong></td><td>¿En qué medida el agente generador de casos y evaluador de requerimientos reduce el tiempo de diseño de casos de prueba?</td><td>Reducir el tiempo de diseño de casos de 20 h a 10 h (−50 %).</td><td>El generador de casos reduce el tiempo de diseño en al menos 50 %, con ≥ 80 % de casos aceptados en revisión.</td><td>Generador de casos + Evaluador de requerimientos</td><td>I1 Tiempo de diseño de casos · I5 Casos de IA aceptados en revisión</td><td>Hoja de tiempos + checklist de revisión · Checklist de revisión</td></tr>
+<tr><td><strong>Específico 2</strong></td><td>¿En qué medida la automatización de casos con Playwright y GitHub Actions reduce el tiempo del ciclo de regresión?</td><td>Automatizar el 50 % de los casos (30/60) y reducir la regresión de 4 a ≤ 2,1 días.</td><td>Con 30 de 60 casos ejecutados en CI, el ciclo de regresión baja al menos 47,5 %.</td><td>Automatizador de casos de pruebas</td><td>I2 Tiempo del ciclo de regresión · I3 Cobertura automatizada</td><td>Reportes de Playwright / GitHub Actions + hoja de tiempos · Reporte de Playwright</td></tr>
+<tr><td><strong>Específico 3</strong></td><td>¿En qué medida el agente analizador de defectos mejora la eficiencia de detección de defectos (DRE) antes de producción?</td><td>Alcanzar una eficiencia de detección de defectos (DRE) ≥ 90 %.</td><td>El analizador de defectos permite alcanzar una DRE ≥ 90 % (21,6 de 24 defectos esperados).</td><td>Analizador de defectos</td><td>I4 Eficiencia de detección (DRE)</td><td>Registro de defectos</td></tr></tbody></table>
+</section>
+
+</body>
+</html>

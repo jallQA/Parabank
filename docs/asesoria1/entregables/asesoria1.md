@@ -56,7 +56,7 @@ Criterio: Pone primero el problema (reducir el tiempo de pruebas) y deja la tecn
 
 | Dato | Valor | Fuente | Periodo |
 | :-- | :-- | :-- | :-- |
-| Tiempo de regresión | 4 días | propuesta-caso.md, «Problema de calidad que quiero resolver» | PENDIENTE |
+| Tiempo de regresión | 4 días | propuesta-caso.md, «Problema de calidad que quiero resolver» | Un ciclo de regresión completo (dato del equipo, 03/12/2026) |
 | Flujos críticos | 3 | plan.md, «Alcance» | — |
 | Historias de usuario (HU) en el alcance | 3 | Excel «Esfuerzo de pruebas» B3 | — |
 | Casos de prueba | 3 × 20 = 60 | Excel «Esfuerzo de pruebas» B12 | — |
@@ -76,7 +76,7 @@ Criterio: Pone primero el problema (reducir el tiempo de pruebas) y deja la tecn
 | I4 | Eficiencia de detección (DRE) | sin dato | ≥ 90 % | defectos antes de producción / defectos totales × 100; esperado 21,6 de 24 (escape 2,4) | Registro de defectos |
 | I5 | Casos de IA aceptados en revisión | sin dato | ≥ 80 % (SUPUESTO) | casos aceptados / casos generados por IA × 100 | Checklist de revisión |
 
-> Un ciclo manual de 20 h repartido en 4 días implica 5 h de regresión por día. La meta en días es proporcional, así que no depende de ese dato; pero la línea base debe decir de qué regresión(es) salen los 4 días (periodo).
+> Un ciclo manual de 20 h repartido en 4 días implica 5 h de regresión por día. La meta en días es proporcional, así que no depende de ese dato.
 
 ## 4. Causas y consecuencias
 
@@ -129,8 +129,8 @@ flowchart BT
 | Punto de equilibrio (PERT) | 65,33 / 9,5 = 6,9 | 7 ciclos de regresión |
 | Inversión en automatización (paramétrica, Excel B15) | 45 h × S/ 45,00 | S/ 2 025,00 |
 | Punto de equilibrio (paramétrica) | 45 / 9,5 = 4,7 | 5 ciclos de regresión |
-| Costo del proyecto (PERT) | E = 147,25 h · E + 2σ = 160,33 h | S/ 6 626,25 – S/ 7 214,75 |
-| Ahorro anual | falta la frecuencia de regresión | PENDIENTE |
+| Costo del proyecto (PERT) | E = 159,58 h · E + 2σ = 173,08 h | S/ 7 181,25 – S/ 7 788,56 |
+| Ahorro anual | 9,5 h × 26 ciclos | S/ 11 115,00 |
 
 - **Ética:**
   - Solo datos sintéticos; nunca datos reales de clientes, en línea con la Ley N.° 29733 de Protección de Datos Personales.
@@ -162,9 +162,7 @@ Variables: **VI** = Agente de IA para QA (generador, automatizador, analizador d
 
 ## Pendientes
 
-- [ ] Fuente y periodo de los 4 días de regresión: ¿una regresión concreta o un promedio?, ¿de qué fechas?
-- [ ] Cuántas regresiones se hacen al año (para el ahorro anual).
-- [ ] Costo mensual de la IA en la nube (para el costo neto).
-- [ ] Ventana de planificación: 4 semanas (Excel, B32) frente a 11 semanas hasta la entrega final (13/02/2027).
+- [ ] Reparto de los 30 casos automatizados entre API y UI.
+- [ ] Meta de regresión: el equipo apunta a ≤ 1 día; con 50 % de automatización el cálculo da 2,1 días (para 1 día hay que automatizar ≥ 47 de 60 casos).
 
-<sub>Estimación de referencia: PERT E = 147,25 h · σ = 6,54 h · E + 2σ = 160,33 h · capacidad 32 h × 4 sem = 128 h → No: recortar alcance.</sub>
+<sub>Estimación de referencia: PERT E = 159,58 h · σ = 6,75 h · E + 2σ = 173,08 h · capacidad 32 h × 6 sem = 192 h → Sí, con margen.</sub>

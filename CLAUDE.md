@@ -3,7 +3,7 @@
 ## Caso
 
 - Sistema bajo prueba: **ParaBank** (banco demo de Parasoft) · tipo **web + API** · ambiente de pruebas público: https://parabank.parasoft.com/parabank/ (sin autorización requerida)
-  - Usuarios: {PENDIENTE: ¿perfiles a considerar? p. ej. cliente nuevo, cliente registrado, administrador}
+  - Usuarios: **cliente nuevo** y **cliente registrado** (confirmado por el equipo el 03/12/2026; administrador queda fuera)
 - Problema de calidad: la ejecución de casos de prueba es **100 % manual** y la **regresión toma 4 días**; no existe automatización ni se usa IA en el proceso.
 - Valor esperado: reducir el tiempo de diseño, generación y ejecución de casos de prueba.
 - Flujos críticos (3):
@@ -15,16 +15,14 @@
 
 ## Restricciones
 
-- Horas por semana: **32 h** (fuente: `docs/asesoria1/caso/Plan_Estimacion_QA.xlsx`, hoja «PERT proyecto», B31) {PENDIENTE: ¿32 h es el total del equipo (16 h c/u) o por persona?}
-- Semanas hasta el 13/02/2027: **11**
-  - Cálculo: del 24/11/2026 al 13/02/2027 = 6 (nov) + 31 (dic) + 31 (ene) + 13 (feb) = 81 días → 81 / 7 = 11,6 → **11 semanas completas**
-  - Ojo: el Excel usa 4 semanas (B32) y la propuesta habla de 12 semanas. {PENDIENTE: confirmar cuál es la ventana de planificación}
-- Estimación vigente (hoja «PERT proyecto»):
-  - Total esperado PERT E = 147,25 h · σ = √Σσ² = 6,54 h · E + 2σ = 160,3 h
-  - Con 32 h × 4 sem = 128 h → **no alcanza** (128 < 160,3), como indica el Excel
-  - Con 32 h × 11 sem = 352 h → alcanzaría (352 ≥ 160,3), si se confirma la ventana de 11 semanas
+- Horas por semana: **32 h del equipo completo** (16 h c/u; confirmado por el equipo el 03/12/2026; fuente: `docs/asesoria1/caso/Plan_Estimacion_QA.xlsx`, hoja «PERT proyecto», B31)
+- Ventana de planificación: **6 semanas, del 07/12/2026 al 15/01/2027** = 30 días laborables (Excel B32 = 6; decidido por el equipo el 03/12/2026, en lugar de recortar alcance). Empieza después de E1 (04/12).
+- Estimación vigente (hoja «PERT proyecto», con performance incluida el 03/12/2026):
+  - Total esperado PERT E = 159,58 h · σ = √Σσ² = 6,75 h · E + 2σ = 173,08 h
+  - Capacidad: 32 h × 6 sem = 192 h → **alcanza** (192 ≥ 173,08), margen 18,92 h frente a E + 2σ
 - Costo por hora del equipo: **S/ 45** (acuerdo del equipo, 03/12/2026; puede cambiar → se edita solo en `docs/asesoria1/caso/proyecto-datos.js`)
-- Hitos: E1 23/11 · E2 04/12 · E3 18/12 · E4 22/01 · Final 13/02
+- Hitos (reprogramados el 03/12/2026 según el cronograma de `docs/asesoria1/caso/wbs.md`): E1 04/12/2026 · E2 15/12/2026 · E3 29/12/2026 · E4 06/01/2027 · Final 13/01/2027 (antes: E1 23/11 · E2 04/12 · E3 18/12 · E4 22/01 · Final 13/02)
+- Responsables: reparto equitativo por actividad en `wbs.md` (JCE 81,33 h · JLL 78,25 h); el dueño de cada riesgo es el responsable de la actividad ligada.
 - Stack: Playwright + TypeScript, GitHub Actions
 - Datos: solo sintéticos o anonimizados (el equipo genera datos sintéticos). Nunca datos reales de clientes ni secretos.
 

@@ -1,0 +1,356 @@
+openapi: 3.0.3
+info:
+  title: ParaBank (réplica local) - API REST
+  version: 1.0.0
+  description: |
+    Réplica local de los servicios de ParaBank usados por **Register**, **Open New Account** y **Transfer Funds**.
+
+    - Los importes se exponen como número con 2 decimales (`515.50`); internamente se guardan en céntimos.
+    - Todas las rutas exigen el header `X-Internal-Key`, salvo con `NODE_ENV=development` y `ALLOW_PUBLIC_API=true`.
+    - `/transfer` responde `text/plain`; el resto, `application/json`.
+    - Errores: `{ "message": "..." }` con 400, 401, 404, 409 o 500.
+servers:
+  - url: http://localhost:3000/parabank/services/bank
+    description: API directa (requiere X-Internal-Key salvo ALLOW_PUBLIC_API=true)
+security:
+  - InternalKey: []
+tags:
+  - name: Customers
+  - name: Accounts
+  - name: Transfers
+  - name: Internal
+  - name: Admin
+paths:
+  /customers:
+    post:
+      tags: [Internal]
+      summary: Registra un cliente (interno) y crea su cuenta CHECKING con 515.50
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CustomerRegistration' }
+      responses:
+        '201':
+          description: Cliente creado
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Customer' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '409':
+          description: Username duplicado
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example: { message: This username already exists. }
+  /login:
+    post:
+      tags: [Internal]
+      summary: Valida usuario y contraseña (interno)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: { type: string, example: john }
+                password: { type: string, example: demo }
+      responses:
+        '200':
+          description: Credenciales válidas
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Customer' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401':
+          description: Credenciales inválidas (o falta X-Internal-Key)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example: { message: The username and password could not be verified. }
+  /customers/{customerId}:
+    get:
+      tags: [Customers]
+      summary: Obtiene un cliente
+      parameters:
+        - $ref: '#/components/parameters/CustomerId'
+      responses:
+        '200':
+          description: Cliente
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Customer' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /customers/{customerId}/accounts:
+    get:
+      tags: [Accounts]
+      summary: Cuentas de un cliente (ordenadas por id)
+      parameters:
+        - $ref: '#/components/parameters/CustomerId'
+      responses:
+        '200':
+          description: Lista de cuentas
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Account' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /accounts/{accountId}:
+    get:
+      tags: [Accounts]
+      summary: Obtiene una cuenta
+      parameters:
+        - $ref: '#/components/parameters/AccountId'
+      responses:
+        '200':
+          description: Cuenta
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Account' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /accounts/{accountId}/transactions:
+    get:
+      tags: [Accounts]
+      summary: Transacciones de una cuenta
+      parameters:
+        - $ref: '#/components/parameters/AccountId'
+      responses:
+        '200':
+          description: Lista de transacciones
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Transaction' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /createAccount:
+    post:
+      tags: [Accounts]
+      summary: Abre una cuenta con un depósito de 100.00 tomado de fromAccountId
+      description: |
+        Resta 100.00 de `fromAccountId`, crea la cuenta nueva con 100.00 y registra
+        `Debit` "Funds Transfer Sent" y `Credit` "Funds Transfer Received" con la fecha del día.
+        Si el origen tiene menos de 100.00 responde 400 `Insufficient funds` (decisión de la réplica).
+      parameters:
+        - name: customerId
+          in: query
+          required: true
+          schema: { type: integer, example: 12212 }
+        - name: newAccountType
+          in: query
+          required: true
+          description: 0 = CHECKING, 1 = SAVINGS, 2 = LOAN
+          schema: { type: integer, enum: [0, 1, 2] }
+        - name: fromAccountId
+          in: query
+          required: true
+          schema: { type: integer, example: 12345 }
+      responses:
+        '200':
+          description: Cuenta creada
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Account' }
+              example: { id: 12347, customerId: 12212, type: SAVINGS, balance: 100.00 }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /transfer:
+    post:
+      tags: [Transfers]
+      summary: Transfiere fondos entre dos cuentas
+      description: |
+        `amount` > 0 con máximo 2 decimales. Se permite origen = destino.
+        Sin control de saldo mientras `ALLOW_OVERDRAFT=true` (por defecto, como el original).
+      parameters:
+        - name: fromAccountId
+          in: query
+          required: true
+          schema: { type: integer, example: 12345 }
+        - name: toAccountId
+          in: query
+          required: true
+          schema: { type: integer, example: 12346 }
+        - name: amount
+          in: query
+          required: true
+          schema: { type: number, example: 50 }
+      responses:
+        '200':
+          description: Transferencia realizada
+          content:
+            text/plain:
+              schema: { type: string }
+              example: 'Successfully transferred $50.00 from account #12345 to account #12346'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /initializeDB:
+    post:
+      tags: [Admin]
+      summary: Restaura los datos semilla (john/demo; ids desde 12212/12345/14476)
+      parameters:
+        - name: uiSettings
+          in: query
+          required: false
+          description: true para borrar también la configuración de la capa de UI
+          schema: { type: boolean, default: false }
+      responses:
+        '200':
+          description: BD restaurada
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DbResult' }
+  /cleanDB:
+    post:
+      tags: [Admin]
+      summary: Vacía clientes, cuentas y transacciones (reinicia los ids)
+      parameters:
+        - name: uiSettings
+          in: query
+          required: false
+          schema: { type: boolean, default: false }
+      responses:
+        '200':
+          description: BD vaciada
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DbResult' }
+  /uiSettings:
+    get:
+      tags: [Admin]
+      summary: Configuración guardada de la capa de dificultad de UI
+      responses:
+        '200':
+          description: Pares clave/valor de la tabla ui_settings
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/UiSettings' }
+    put:
+      tags: [Admin]
+      summary: Guarda la configuración de la capa de UI (null borra la clave)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UiSettings' }
+            example: { settings: { level: '2', failureRate: '0', flag.cookieBanner: 'off' } }
+      responses:
+        '200':
+          description: Configuración resultante
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/UiSettings' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+components:
+  securitySchemes:
+    InternalKey:
+      type: apiKey
+      in: header
+      name: X-Internal-Key
+  parameters:
+    CustomerId:
+      name: customerId
+      in: path
+      required: true
+      schema: { type: integer, example: 12212 }
+    AccountId:
+      name: accountId
+      in: path
+      required: true
+      schema: { type: integer, example: 12345 }
+  responses:
+    BadRequest:
+      description: Parámetros inválidos
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Unauthorized:
+      description: Falta o es inválido el header X-Internal-Key
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    NotFound:
+      description: Recurso no encontrado
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+  schemas:
+    Address:
+      type: object
+      properties:
+        street: { type: string, example: 1431 Main St }
+        city: { type: string, example: Beverly Hills }
+        state: { type: string, example: CA }
+        zipCode: { type: string, example: '90210' }
+    Customer:
+      type: object
+      properties:
+        id: { type: integer, example: 12212 }
+        firstName: { type: string, example: John }
+        lastName: { type: string, example: Smith }
+        address: { $ref: '#/components/schemas/Address' }
+        phoneNumber: { type: string, example: 310-447-4121 }
+        ssn: { type: string, example: 622-11-9999 }
+    CustomerRegistration:
+      type: object
+      required: [firstName, lastName, address, ssn, username, password]
+      properties:
+        firstName: { type: string, example: Juan }
+        lastName: { type: string, example: Prueba }
+        address: { $ref: '#/components/schemas/Address' }
+        phoneNumber: { type: string, example: '999000111' }
+        ssn: { type: string, example: 000-00-0000 }
+        username: { type: string, example: juan_prueba }
+        password: { type: string, example: secreto123 }
+    Account:
+      type: object
+      properties:
+        id: { type: integer, example: 12345 }
+        customerId: { type: integer, example: 12212 }
+        type: { type: string, enum: [CHECKING, SAVINGS, LOAN] }
+        balance: { type: number, format: double, example: 515.50 }
+    Transaction:
+      type: object
+      properties:
+        id: { type: integer, example: 14476 }
+        accountId: { type: integer, example: 12345 }
+        type: { type: string, enum: [Credit, Debit] }
+        date: { type: integer, format: int64, description: Epoch en milisegundos, example: 1797292800000 }
+        amount: { type: number, format: double, example: 100.00 }
+        description: { type: string, example: Funds Transfer Sent }
+    Error:
+      type: object
+      properties:
+        message: { type: string }
+    DbResult:
+      type: object
+      properties:
+        message: { type: string }
+        counts:
+          type: object
+          properties:
+            customers: { type: integer }
+            accounts: { type: integer }
+            transactions: { type: integer }
+            uiSettings: { type: integer }
+    UiSettings:
+      type: object
+      properties:
+        settings:
+          type: object
+          additionalProperties:
+            type: string
+            nullable: true

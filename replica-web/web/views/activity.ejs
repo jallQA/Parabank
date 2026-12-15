@@ -1,0 +1,67 @@
+      <div id="showDetails">
+        <h1 class="title">Account Details</h1>
+        <table id="accountDetails">
+          <tr><td align="right"><b>Account Number:</b></td><td id="accountId"></td></tr>
+          <tr><td align="right"><b>Account Type:</b></td><td id="accountType"></td></tr>
+          <tr><td align="right"><b>Balance:</b></td><td id="balance"></td></tr>
+          <tr><td align="right"><b>Available:</b></td><td id="availableBalance"></td></tr>
+        </table>
+        <br>
+        <h1 class="title">Account Activity</h1>
+        <table id="transactionTable" class="gridTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Transaction</th>
+              <th>Debit (-)</th>
+              <th>Credit (+)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p id="noTransactions" style="display:none"><b>No transactions found.</b></p>
+      </div>
+      <div id="showError" style="display:none">
+        <h1 class="title">Error!</h1>
+        <p class="error">An internal error has occurred and has been logged.</p>
+      </div>
+      <script>
+        var accountId = <%= Number(accountId) %>;
+        $(function () {
+          function pad(n) { return (n < 10 ? '0' : '') + n; }
+          function formatDate(ms) {
+            var d = new Date(ms);
+            return pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()) + '-' + d.getUTCFullYear();
+          }
+          function fail(xhr) {
+            $('#showDetails').hide();
+            $('#showError').show();
+            console.error('Server returned ' + xhr.status + ': ' + xhr.responseText);
+          }
+
+          $.ajax({ url: 'services_proxy/bank/accounts/' + accountId, type: 'GET', dataType: 'json', timeout: 30000 })
+            .done(function (account) {
+              $('#accountId').text(account.id);
+              $('#accountType').text(account.type);
+              $('#balance').text(formatCurrency(account.balance));
+              $('#availableBalance').text(formatCurrency(account.balance > 0 ? account.balance : 0));
+            }).fail(fail);
+
+          $.ajax({ url: 'services_proxy/bank/accounts/' + accountId + '/transactions', type: 'GET', dataType: 'json', timeout: 30000 })
+            .done(function (transactions) {
+              var $tbody = $('#transactionTable tbody').empty();
+              if (!transactions.length) {
+                $('#noTransactions').show();
+                return;
+              }
+              $.each(transactions, function (i, t) {
+                var $row = $('<tr>');
+                $('<td>').text(formatDate(t.date)).appendTo($row);
+                $('<td>').text(t.description).appendTo($row);
+                $('<td>').text(t.type === 'Debit' ? formatCurrency(t.amount) : '').appendTo($row);
+                $('<td>').text(t.type === 'Credit' ? formatCurrency(t.amount) : '').appendTo($row);
+                $tbody.append($row);
+              });
+            }).fail(fail);
+        });
+      </script>

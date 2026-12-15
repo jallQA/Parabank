@@ -1,0 +1,250 @@
+/* ==========================================================================
+   style.css — componentes (títulos, formularios, botones, tablas, errores).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Panel izquierdo
+   -------------------------------------------------------------------------- */
+#leftPanel p.smallText {
+  margin: 0 0 12px;
+  font-size: 10px;
+}
+
+#leftPanel h2 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #3979AA;
+}
+
+#leftPanel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#leftPanel ul li {
+  position: relative;
+  height: 24px;
+  line-height: 24px;
+  padding-left: 12px;
+}
+
+#leftPanel ul li::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background: #E8850C;
+}
+
+#leftPanel ul li a,
+#leftPanel #loginPanel p a {
+  color: #5F7A77;
+  text-decoration: underline;
+}
+
+#leftPanel .login {
+  margin-bottom: 6px;
+}
+
+#leftPanel .login p {
+  margin: 0 0 2px;
+}
+
+#leftPanel input.input {
+  width: 140px;
+  height: 20px;
+  padding: 1px 3px;
+  border: 1px solid #EC972D;
+}
+
+#leftPanel #loginPanel > p {
+  margin: 6px 0;
+}
+
+/* --------------------------------------------------------------------------
+   Panel derecho: títulos
+   -------------------------------------------------------------------------- */
+h1.title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #3979AA;
+  white-space: nowrap;
+}
+
+h1.title::after {
+  content: "";
+  flex: 1;
+  height: 10px;
+  background: #E6F4F4;
+}
+
+h2.subtitle,
+#rightPanel h2.captionone,
+#rightPanel h2.captiontwo {
+  margin: 18px 0 8px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #3979AA;
+}
+
+#rightPanel p {
+  margin: 0 0 10px;
+  line-height: 1.45;
+}
+
+#rightPanel b,
+#rightPanel label {
+  color: #5F7A77;
+}
+
+/* --------------------------------------------------------------------------
+   Formularios
+   -------------------------------------------------------------------------- */
+table.form2 {
+  border-collapse: collapse;
+}
+
+table.form2 td {
+  padding: 2px 4px;
+  vertical-align: middle;
+}
+
+table.form2 td[align="right"] {
+  text-align: right;
+  white-space: nowrap;
+}
+
+#rightPanel input.input,
+#rightPanel input[type="text"],
+#rightPanel input[type="password"] {
+  width: 177px;
+  height: 21px;
+  padding: 1px 2px;
+  border: 2px inset #767676;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  color: #000;
+}
+
+#rightPanel #amount {
+  width: 110px;
+}
+
+select {
+  width: 140px;
+  height: 18px;
+  font-size: 12px;
+  color: #285172;
+  border: 1px solid #EC972D;
+  background: #fff;
+}
+
+input.button,
+button.button {
+  height: 19px;
+  padding: 0 15px 1px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: linear-gradient(to bottom, #F5A54A, #CA8125);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  font-weight: bold;
+  color: #fff;
+  text-transform: uppercase;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+input.button:hover,
+button.button:hover {
+  background: linear-gradient(to bottom, #F7B160, #D48B2D);
+}
+
+.error {
+  padding-bottom: 10px;
+  font-size: 13px;
+  color: #FF0000;
+}
+
+.success {
+  color: #2E7D32;
+}
+
+/* --------------------------------------------------------------------------
+   Tablas de datos (Accounts Overview, Activity, Admin)
+   -------------------------------------------------------------------------- */
+table.gridTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+}
+
+table.gridTable th {
+  padding: 4px 6px;
+  border-bottom: 1px solid #C5D9EC;
+  text-align: left;
+  color: #3979AA;
+}
+
+table.gridTable td {
+  padding: 4px 6px;
+  border-bottom: 1px solid #EEF3F3;
+}
+
+table.gridTable tfoot td {
+  border-bottom: 0;
+  font-size: 11px;
+}
+
+#accountDetails td {
+  padding: 2px 6px;
+}
+
+/* --------------------------------------------------------------------------
+   Inicio y administración
+   -------------------------------------------------------------------------- */
+.services {
+  display: flex;
+  gap: 30px;
+}
+
+.services-col {
+  flex: 1;
+}
+
+.services-list {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.8;
+}
+
+.hint {
+  font-size: 11px;
+  color: #828282;
+}
+
+#rightPanel select.admin-select {
+  width: auto;
+  min-width: 90px;
+}
+
+.admin-flags td {
+  vertical-align: top;
+}
+
+.flag-on {
+  font-weight: bold;
+  color: #2E7D32;
+}
+
+.flag-off {
+  color: #9E9E9E;
+}

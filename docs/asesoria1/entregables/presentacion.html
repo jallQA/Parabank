@@ -90,6 +90,7 @@ h2{font-size:clamp(28px,3.4vw,44px); line-height:1.15; margin:.35em 0 .25em; let
 /* ---------- título (palabras y partes) ---------- */
 .parte{background-image:linear-gradient(var(--c),var(--c)); background-repeat:no-repeat; background-position:0 94%; background-size:0% .14em; transition:background-size .9s cubic-bezier(.2,.75,.2,1) var(--d,0s)}
 .visible .parte{background-size:100% .14em}
+.portada-tit .parte{background-image:none}  /* slide 1: título sin subrayado */
 .w{display:inline-block; opacity:0; transform:translateY(.45em); transition:opacity .5s ease, transform .6s cubic-bezier(.2,.75,.2,1); transition-delay:calc(var(--i) * 70ms)}
 .visible .w{opacity:1; transform:none}
 .tit-grid{display:grid; grid-template-columns:1fr 230px; gap:36px; align-items:center}
@@ -297,7 +298,7 @@ code{font-family:Consolas, "Cascadia Code", monospace; font-size:.92em; backgrou
   }
   const cab = (n, kicker, titulo, sub) => `
     <div class="kicker rv">${n ? `<b>${n}</b>` : ''}${esc(kicker)}</div>
-    <h2 class="rv" style="--i:1">${rico(titulo)}</h2>
+    ${titulo ? `<h2 class="rv" style="--i:1">${rico(titulo)}</h2>` : ''}
     ${sub ? `<p class="sub rv" style="--i:2">${rico(sub)}</p>` : ''}`;
 
   // ---------- secciones ----------
@@ -330,7 +331,7 @@ code{font-family:Consolas, "Cascadia Code", monospace; font-size:.92em; backgrou
     const partes = t.partes.map((p, k) => `<span class="parte" style="--c:${ROL[p.rol] || 'var(--s-meta)'};--d:${(0.5 + k * 0.45).toFixed(2)}s">${
       p.texto.split(/\s+/).map((w) => `<span class="w" style="--i:${i++}">${esc(w)}</span>`).join(' ')}</span>`).join(' ');
     return `<div class="wrap">
-      ${cab(1, 'Título del proyecto', 'Qué se hará, con qué y dónde', `Máximo ${t.max} palabras. ${t.criterio}`)}
+      ${cab(1, 'Título del proyecto', '')}
       <div class="tit-grid">
         <div>
           <p class="tit-grande">${partes}</p>
