@@ -1,0 +1,121 @@
+      <div id="showForm">
+        <h1 class="title">Transfer Funds</h1>
+        <form id="transferForm">
+          <p><b>Amount:</b> $ <input id="amount" type="text" size="10"></p>
+          <span id="amount.errors" class="error" style="display:none"></span>
+          <br>
+          <div>
+            <b>From account #</b> <select id="fromAccountId" class="input"></select>
+            <b>to account #</b> <select id="toAccountId" class="input"></select>
+          </div>
+          <br>
+          <div><input type="submit" class="button" value="Transfer"></div>
+        </form>
+      </div>
+      <div id="showResult" style="display:none">
+        <h1 class="title">Transfer Complete!</h1>
+        <p><span id="amountResult"></span> has been transferred from account #<span id="fromAccountIdResult"></span> to account #<span id="toAccountIdResult"></span>.</p>
+        <p>See Account Activity for more details.</p>
+      </div>
+      <div id="showError" style="display:none">
+        <h1 class="title">Error!</h1>
+        <p class="error" id="transferErrorMessage">An internal error has occurred and has been logged.</p>
+      </div>
+<% if (ui.flags.confirmTransferModal && ui.flags.shadowDomModal) { %>
+      <template id="confirmTransferTemplate">
+        <link rel="stylesheet" href="/parabank/css/style.css">
+        <link rel="stylesheet" href="/parabank/css/ui-challenge.css">
+<%- include('partials/modal', { modal: 'confirmTransfer' }) %>
+      </template>
+      <pb-confirm-dialog template="confirmTransferTemplate" data-testid="pb-confirm-dialog"></pb-confirm-dialog>
+<% } else if (ui.flags.confirmTransferModal) { %>
+<%- include('partials/modal', { modal: 'confirmTransfer' }) %>
+<% } %>
+      <script>
+        var customerId = <%= Number(user.customerId) %>;
+        $(function () {
+          var $from = $('#fromAccountId');
+          var $to = $('#toAccountId');
+          var $button = $('#transferForm input[type=submit]');
+
+          // 1. Cargar cuentas en los dos selects y seleccionar la primera opción
+          UI.selectLoading($from);
+          UI.selectLoading($to);
+          $.ajax({
+            url: 'services_proxy/bank/customers/' + customerId + '/accounts',
+            type: 'GET',
+            dataType: 'json',
+            timeout: 30000
+          }).done(function (accounts) {
+            var ids = $.map(accounts, function (a) { return a.id; });
+            Promise.all([UI.fillSelect($from, ids), UI.fillSelect($to, ids)]).then(function () {
+              $from.find('option:first').prop('selected', true);
+              $to.find('option:first').prop('selected', true);
+            });
+          }).fail(function (xhr) {
+            showError(xhr);
+          });
+
+          // 2. Enviar la transferencia
+          $('#transferForm').submit(function (event) {
+            event.preventDefault();
+            var amount = $.trim($('#amount').val());
+            var $errors = $('#amount\\.errors');
+            if (amount === '') {
+              $errors.text('The amount cannot be empty.').show();
+              return;
+            }
+            if (isNaN(amount) || Number(amount) <= 0) {
+              $errors.text('Please enter a valid amount.').show();
+              return;
+            }
+            $errors.hide().text('');
+
+            var transfer = { amount: amount, fromAccountId: $from.val(), toAccountId: $to.val() };
+            if (UI.flag('confirmTransferModal')) {
+              UI.confirmTransfer({
+                amountText: formatCurrency(amount),
+                fromAccountId: transfer.fromAccountId,
+                toAccountId: transfer.toAccountId,
+                returnFocus: $button[0]
+              }).then(function (confirmed) {
+                if (confirmed) doTransfer(transfer);
+              });
+            } else {
+              doTransfer(transfer);
+            }
+          });
+
+          function doTransfer(t) {
+            UI.retryable(function () {
+              return $.ajax({
+                url: 'services_proxy/bank/transfer?fromAccountId=' + t.fromAccountId + '&toAccountId=' + t.toAccountId + '&amount=' + t.amount,
+                type: 'POST',
+                dataType: 'text',
+                timeout: 30000
+              });
+            }, $button).done(function () {
+              $('#amountResult').text(formatCurrency(t.amount));
+              $('#fromAccountIdResult').text(t.fromAccountId);
+              $('#toAccountIdResult').text(t.toAccountId);
+              $('#showForm').hide();
+              $('#showResult').show();
+              UI.toast('Transfer completed', 'success');
+            }).fail(function (xhr) {
+              showError(xhr);
+            });
+          }
+
+          function showError(xhr) {
+            var json = xhr.responseJSON;
+            if (!json && xhr.responseText) {
+              try { json = JSON.parse(xhr.responseText); } catch (e) { json = null; }
+            }
+            if (json && json.message) $('#transferErrorMessage').text(json.message);
+            $('#showForm').hide();
+            $('#showError').show();
+            UI.toast((json && json.message) || 'An internal error has occurred', 'error');
+            console.error('Server returned ' + xhr.status + ': ' + xhr.responseText);
+          }
+        });
+      </script>

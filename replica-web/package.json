@@ -1,0 +1,33 @@
+{
+  "name": "parabank-replica",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Réplica local de ParaBank (Register, Open New Account, Transfer Funds) para pruebas manuales y automatizadas",
+  "workspaces": [
+    "api",
+    "web"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm run dev -w api\" \"npm run dev -w web\"",
+    "start": "concurrently -k -n api,web -c blue,green \"npm start -w api\" \"npm start -w web\"",
+    "db:init": "node database/init.js",
+    "db:reset": "node database/init.js --reset",
+    "db:seed": "node database/seed.js",
+    "db:clean": "node database/seed.js --clean",
+    "test": "npm test -w api",
+    "test:e2e": "playwright test -c e2e/playwright.config.js",
+    "e2e:install": "playwright install chromium"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^12.4.1",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "concurrently": "^9.1.2"
+  }
+}

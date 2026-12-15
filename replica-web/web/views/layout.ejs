@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title><%= title %></title>
+<link href="/parabank/css/template.css" rel="stylesheet" type="text/css">
+<link href="/parabank/css/style.css" rel="stylesheet" type="text/css">
+<% if (ui.level > 0) { %><link href="/parabank/css/ui-challenge.css" rel="stylesheet" type="text/css">
+<% } %><script src="/parabank/js/jquery.min.js"></script>
+<script>window.UI_CONFIG = <%- ui.clientJson %>;</script>
+<script src="/parabank/js/ui.js"></script>
+</head>
+<body<% if (ui.bodyClass) { %> class="<%= ui.bodyClass %>"<% } %>>
+<div id="mainPanel">
+<%- include('partials/header') %>
+  <div id="bodyPanel">
+<%- include('partials/leftPanel') %>
+    <div id="rightPanel">
+<% if (ui.flags.loader) { %><%- include('partials/loader') %><% } %>
+<% if (ui.flags.intermittentErrors) { %>
+      <div id="retryBanner" data-testid="retryBanner" class="retry-banner" role="alert" style="display:none">
+        <span id="retryMessage" data-testid="retryMessage">Service temporarily unavailable</span>
+        <button type="button" id="retryBtn" data-testid="retryBtn" class="button">Reintentar</button>
+      </div>
+<% } %>
+<%- body %>
+    </div>
+  </div>
+<%- include('partials/footer') %>
+</div>
+<% if (ui.flags.toasts) { %><%- include('partials/toast') %><% } %>
+<% if (ui.flags.cookieBanner && !cookieConsent) { %><%- include('partials/cookieBanner') %><% } %>
+<% if (ui.flags.sessionWarning && user && privatePage) { %><%- include('partials/modal', { modal: 'sessionWarning' }) %><% } %>
+</body>
+</html>

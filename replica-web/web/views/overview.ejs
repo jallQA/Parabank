@@ -1,0 +1,48 @@
+      <div id="showOverview">
+        <h1 class="title">Accounts Overview</h1>
+        <table id="accountTable" class="gridTable">
+          <thead>
+            <tr>
+              <th>Account</th>
+              <th>Balance*</th>
+              <th>Available Amount</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot>
+            <tr><td colspan="3">*Balance includes deposits that may be subject to holds</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <div id="showError" style="display:none">
+        <h1 class="title">Error!</h1>
+        <p class="error">An internal error has occurred and has been logged.</p>
+      </div>
+      <script>
+        var customerId = <%= Number(user.customerId) %>;
+        $(function () {
+          $.ajax({
+            url: 'services_proxy/bank/customers/' + customerId + '/accounts',
+            type: 'GET',
+            dataType: 'json',
+            timeout: 30000
+          }).done(function (accounts) {
+            var $tbody = $('#accountTable tbody').empty();
+            var totalCents = 0;
+            $.each(accounts, function (i, account) {
+              totalCents += Math.round(account.balance * 100);
+              var available = account.balance > 0 ? account.balance : 0;
+              var $row = $('<tr>');
+              $('<td>').append($('<a>').attr('href', 'activity.htm?id=' + account.id).text(account.id)).appendTo($row);
+              $('<td>').text(formatCurrency(account.balance)).appendTo($row);
+              $('<td>').text(formatCurrency(available)).appendTo($row);
+              $tbody.append($row);
+            });
+            $tbody.append('<tr><td align="right"><b>Total</b></td><td><b>' + formatCurrency(totalCents / 100) + '</b></td><td>&nbsp;</td></tr>');
+          }).fail(function (xhr) {
+            $('#showOverview').hide();
+            $('#showError').show();
+            console.error('Server returned ' + xhr.status + ': ' + xhr.responseText);
+          });
+        });
+      </script>

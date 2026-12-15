@@ -1,0 +1,91 @@
+<%#
+  Modales de la capa de dificultad. Uso: include('partials/modal', { modal: '<nombre>' })
+  Todos: role="dialog", aria-modal="true", aria-labelledby, id estable = data-testid.
+  Abrir/cerrar con UI.modal.open(id) / UI.modal.close(id); los tests esperan la clase is-open.
+%>
+<% if (modal === 'confirmTransfer') { %>
+<div id="confirmTransferModal" data-testid="confirmTransferModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmTransferTitle" aria-hidden="true">
+  <div class="modal-backdrop" data-testid="confirmTransferBackdrop"></div>
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h2 id="confirmTransferTitle" class="modal-title">Confirm Transfer</h2>
+      <button type="button" id="closeTransferModal" data-testid="closeTransferModal" class="modal-x" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p>You are about to transfer <span id="confirmAmount" data-testid="confirmAmount"></span> from account #<span id="confirmFrom" data-testid="confirmFrom"></span> to account #<span id="confirmTo" data-testid="confirmTo"></span>.</p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" id="confirmTransferBtn" data-testid="confirmTransferBtn" class="button">Confirm</button>
+      <button type="button" id="cancelTransferBtn" data-testid="cancelTransferBtn" class="button button-secondary">Cancel</button>
+    </div>
+  </div>
+</div>
+<% } else if (modal === 'accountOpened') { %>
+<div id="accountOpenedModal" data-testid="accountOpenedModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="accountOpenedTitle" aria-hidden="true">
+  <div class="modal-backdrop" data-testid="accountOpenedBackdrop"></div>
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h2 id="accountOpenedTitle" class="modal-title">Account Opened!</h2>
+    </div>
+    <div class="modal-body">
+      <p>Congratulations, your account is now open.</p>
+      <p><b>Your new account number:</b> <strong id="modalNewAccountId" data-testid="modalNewAccountId"></strong></p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" id="goToActivityBtn" data-testid="goToActivityBtn" class="button">View Activity</button>
+      <button type="button" id="closeAccountModal" data-testid="closeAccountModal" class="button button-secondary">Close</button>
+    </div>
+  </div>
+</div>
+<% } else if (modal === 'terms') { %>
+<div id="termsModal" data-testid="termsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="termsTitle" aria-hidden="true">
+  <div class="modal-backdrop" data-testid="termsBackdrop"></div>
+  <div class="modal-dialog modal-wide">
+    <div class="modal-header">
+      <h2 id="termsTitle" class="modal-title">Terms and Conditions</h2>
+      <button type="button" id="closeTermsModal" data-testid="closeTermsModal" class="modal-x" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="terms-hint">Scroll to the end of the text to enable the <b>Accept</b> button.</p>
+      <div id="termsContent" data-testid="termsContent" class="terms-content" tabindex="0">
+        <h3>1. Purpose of this site</h3>
+        <p>This website is a local replica built only for manual and automated software testing. It is not a bank, it does not hold real money and it must never receive real personal data.</p>
+        <h3>2. Test data</h3>
+        <p>Use only synthetic or anonymised data. Names, addresses, phone numbers and social security numbers entered here should be invented for the test you are running.</p>
+        <h3>3. Accounts and balances</h3>
+        <p>Accounts, balances and transactions are stored in a local SQLite database. They can be restored to their initial state at any time from the Admin Page or with the database scripts.</p>
+        <h3>4. Availability</h3>
+        <p>The replica may introduce artificial delays, overlays, dialogs and temporary errors on purpose, to exercise waits and synchronisation in automated tests.</p>
+        <h3>5. Sessions</h3>
+        <p>Sessions are kept in memory by the local web server and are lost when it restarts. Some difficulty levels warn you before a session expires.</p>
+        <h3>6. Cookies</h3>
+        <p>The replica uses a session cookie and a cookie that stores your consent choice. No tracking or third-party cookies are used.</p>
+        <h3>7. Liability</h3>
+        <p>The software is provided as is, for educational purposes, without warranty of any kind.</p>
+        <h3>8. Changes</h3>
+        <p>These terms may change together with the test environment. Re-reading them is part of the test scenario.</p>
+        <p class="terms-end" data-testid="termsEnd">— End of the Terms and Conditions —</p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" id="acceptTermsBtn" data-testid="acceptTermsBtn" class="button" disabled aria-disabled="true">Accept</button>
+    </div>
+  </div>
+</div>
+<% } else if (modal === 'sessionWarning') { %>
+<div id="sessionWarningModal" data-testid="sessionWarningModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="sessionWarningTitle" aria-hidden="true">
+  <div class="modal-backdrop" data-testid="sessionWarningBackdrop"></div>
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h2 id="sessionWarningTitle" class="modal-title">Your session is about to expire</h2>
+    </div>
+    <div class="modal-body">
+      <p>For your security you will be logged out in <b><span id="sessionCountdown" data-testid="sessionCountdown">30</span></b> seconds.</p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" id="keepSessionBtn" data-testid="keepSessionBtn" class="button">Keep Session</button>
+      <button type="button" id="logoutNowBtn" data-testid="logoutNowBtn" class="button button-secondary">Log Out</button>
+    </div>
+  </div>
+</div>
+<% } %>

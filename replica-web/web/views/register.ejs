@@ -1,0 +1,51 @@
+<%
+  const v = (key) => (values && values[key]) || '';
+  const fields = [
+    ['First Name:', 'customer.firstName', 'text'],
+    ['Last Name:', 'customer.lastName', 'text'],
+    ['Address:', 'customer.address.street', 'text'],
+    ['City:', 'customer.address.city', 'text'],
+    ['State:', 'customer.address.state', 'text'],
+    ['Zip Code:', 'customer.address.zipCode', 'text'],
+    ['Phone #:', 'customer.phoneNumber', 'text'],
+    ['SSN:', 'customer.ssn', 'text'],
+    ['', '', 'spacer'],
+    ['Username:', 'customer.username', 'text'],
+    ['Password:', 'customer.password', 'password'],
+    ['Confirm:', 'repeatedPassword', 'password'],
+  ];
+%>
+      <h1 class="title">Signing up is easy!</h1>
+      <p>If you have an account with us you can sign-up for free instant online access. You will have to provide some personal information.</p>
+      <form id="customerForm" method="post" action="register.htm">
+        <table class="form2">
+<% for (const [label, name, type] of fields) { %>
+<%   if (type === 'spacer') { %>
+          <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<%   } else { %>
+          <tr>
+            <td align="right" width="20%"><b><%= label %></b></td>
+            <td width="20%"><input id="<%= name %>" name="<%= name %>" class="input" type="<%= type %>" value="<%= type === 'password' ? '' : v(name) %>"></td>
+            <td><% if (errors && errors[name]) { %><span id="<%= name %>.errors" class="error"><%= errors[name] %></span><% } %></td>
+          </tr>
+<%   } %>
+<% } %>
+<% if (ui.flags.termsModal) { %>
+          <tr>
+            <td></td>
+            <td colspan="2" class="terms-row">
+              <input type="checkbox" id="acceptTerms" name="acceptTerms" value="on" data-testid="acceptTerms"<%= values && values.acceptTerms ? ' checked' : '' %>>
+              <label for="acceptTerms">I agree to the <a href="#" id="openTermsLink" data-testid="openTermsLink">Terms and Conditions</a></label>
+<% if (errors && errors.acceptTerms) { %>
+              <br><span id="acceptTerms.errors" class="error" data-testid="acceptTerms.errors"><%= errors.acceptTerms %></span>
+<% } %>
+            </td>
+          </tr>
+<% } %>
+          <tr>
+            <td></td>
+            <td colspan="2"><input type="submit" class="button" value="Register"></td>
+          </tr>
+        </table>
+      </form>
+<% if (ui.flags.termsModal) { %><%- include('partials/modal', { modal: 'terms' }) %><% } %>

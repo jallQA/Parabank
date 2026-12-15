@@ -1,0 +1,75 @@
+<%
+  const storedFlag = (name) => stored[`flag.${name}`] || 'auto';
+  const levelNames = { 0: '0 – Original (sin elementos extra)', 1: '1 – Básico', 2: '2 – Intermedio', 3: '3 – Avanzado' };
+  const sourceNames = { env: '.env (UI_LEVEL)', admin: 'Admin Page (ui_settings)', query: '?uiLevel en esta sesión' };
+%>
+      <h1 class="title">Administration</h1>
+<% if (message) { %>
+      <p id="adminMessage" data-testid="adminMessage" class="success"><b><%= message %></b></p>
+<% } %>
+<% for (const e of errors) { %>
+      <p class="error adminError" data-testid="adminError"><%= e %></p>
+<% } %>
+
+      <h2 class="subtitle">Database</h2>
+      <form id="dbForm" method="post" action="admin.htm">
+        <p>Restore the seed data (customer <b>john</b> / <b>demo</b>, accounts 12345 and 12346) or remove every customer, account and transaction. The UI settings below are kept.</p>
+        <button type="submit" name="action" value="reset" id="resetDbBtn" data-testid="resetDbBtn" class="button">Reset DB</button>
+        <button type="submit" name="action" value="clean" id="cleanDbBtn" data-testid="cleanDbBtn" class="button button-secondary">Clean DB</button>
+      </form>
+
+      <h2 class="subtitle">UI difficulty layer</h2>
+      <p class="admin-current" id="effectiveLevel" data-testid="effectiveLevel">
+        Effective level for this session: <b><%= ui.level %></b> (source: <%= sourceNames[ui.source] %>).
+<% if (sessionLevel !== undefined && sessionLevel !== null) { %>
+        <a href="admin.htm?uiLevel=default" id="clearSessionLevel" data-testid="clearSessionLevel">Clear the session level</a>
+<% } %>
+      </p>
+      <form id="adminForm" method="post" action="admin.htm">
+        <input type="hidden" name="action" value="save">
+        <table class="form2 admin-table">
+          <tr>
+            <td align="right"><b>Level:</b></td>
+            <td>
+              <select id="uiLevel" name="level" data-testid="uiLevel" class="admin-select">
+                <option value=""<%= stored.level === undefined ? ' selected' : '' %>>Default (.env: <%= envUi.level %>)</option>
+<% for (const lvl of [0, 1, 2, 3]) { %>
+                <option value="<%= lvl %>"<%= stored.level === String(lvl) ? ' selected' : '' %>><%= levelNames[lvl] %></option>
+<% } %>
+              </select>
+            </td>
+            <td></td>
+          </tr>
+<% for (const [key, spec] of Object.entries(numericSettings)) { %>
+          <tr>
+            <td align="right"><b><%= key %>:</b></td>
+            <td><input type="text" class="input" id="<%= key %>" name="<%= key %>" data-testid="<%= key %>" value="<%= stored[key] || '' %>" placeholder="<%= envUi[spec.env] %>"></td>
+            <td class="hint">Empty = .env (<%= envUi[spec.env] %>)</td>
+          </tr>
+<% } %>
+        </table>
+
+        <table class="gridTable admin-flags">
+          <thead>
+            <tr><th>Flag</th><th>From level</th><th>Override</th><th>Now</th></tr>
+          </thead>
+          <tbody>
+<% for (const def of flagDefs) { %>
+            <tr>
+              <td><b><%= def.name %></b><br><span class="hint"><%= def.label %></span></td>
+              <td><%= def.level %></td>
+              <td>
+                <select id="flag.<%= def.name %>" name="flag.<%= def.name %>" data-testid="flag.<%= def.name %>" class="admin-select">
+                  <option value="auto"<%= storedFlag(def.name) === 'auto' ? ' selected' : '' %>>Auto</option>
+                  <option value="on"<%= storedFlag(def.name) === 'on' ? ' selected' : '' %>>On</option>
+                  <option value="off"<%= storedFlag(def.name) === 'off' ? ' selected' : '' %>>Off</option>
+                </select>
+              </td>
+              <td class="<%= ui.flags[def.name] ? 'flag-on' : 'flag-off' %>"><%= ui.flags[def.name] ? 'ON' : 'off' %></td>
+            </tr>
+<% } %>
+          </tbody>
+        </table>
+        <p class="hint">With level 0 every flag is off, whatever the override says: the replica behaves exactly like the original.</p>
+        <input type="submit" id="saveSettingsBtn" data-testid="saveSettingsBtn" class="button" value="Save Settings">
+      </form>
