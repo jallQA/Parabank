@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asesoría 2 · ParaBank</title>
+<!--
+  Presentación interactiva de la Asesoría 2 (documento acumulado).
+    - Capítulo I (corregido): es la presentación de la Asesoría 1, que se muestra en su pestaña
+      sin copiarla (../../asesoria1/entregables/presentacion.html).
+    - Capítulo II · Marco teórico: NO tiene textos ni cifras escritos a mano; los lee de
+      ../scripts/secundario/generados/marco.generado.js
+  Se actualiza con: node docs/asesoria2/scripts/principal/actualizar.js
+  Navegación (Capítulo II): rueda / ↑ ↓ / AvPág RePág / Inicio Fin · F = pantalla completa
+-->
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f4f6fa; --surface:#ffffff; --surface-2:#eef1f7; --ink:#14203a; --muted:#5b6579; --line:#dde2ec; --grid:#e7eaf1;
+  --accent:#1757ac; --accent-soft:#e4eefc;
+  --s-base:#9aa3b5; --s-meta:#257de0; --s-inv:#f47230; --s-param:#00b894;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 10px 30px rgba(16,24,40,.07);
+  --radius:18px; --barra:54px;
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg:#0e131d; --surface:#161d2b; --surface-2:#1d2637; --ink:#e8ecf4; --muted:#9ba5b9; --line:#2a3447; --grid:#252e40;
+    --accent:#84b9f3; --accent-soft:#1a2a45;
+    --s-base:#6b7488; --s-meta:#338ced; --s-inv:#e76624; --s-param:#00a888;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-snap-type:y proximity; scroll-behavior:smooth; scroll-padding-top:var(--barra)}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:17px; line-height:1.5; -webkit-font-smoothing:antialiased}
+body.cap1{overflow:hidden}
+strong{font-weight:650}
+a{color:var(--accent)}
+button{font:inherit; color:inherit}
+
+/* ---------- barra superior: capítulos ---------- */
+#barra{position:fixed; top:0; left:0; right:0; height:var(--barra); z-index:40; display:flex; align-items:center; gap:16px; padding:0 18px; background:var(--surface); border-bottom:1px solid var(--line)}
+#barra .marca{font-size:14px; font-weight:650; color:var(--muted); white-space:nowrap}
+.caps{display:inline-flex; background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:4px; gap:4px; margin:0 auto}
+.caps button{border:0; background:transparent; padding:6px 14px; border-radius:9px; cursor:pointer; font-size:14px; color:var(--muted)}
+.caps button[aria-selected="true"]{background:var(--surface); color:var(--ink); box-shadow:var(--shadow); font-weight:600}
+.btn-fs{border:1px solid var(--line); background:var(--surface); border-radius:10px; padding:5px 11px; font-size:13px; cursor:pointer; color:var(--muted); white-space:nowrap}
+#cap1{position:fixed; top:var(--barra); left:0; right:0; bottom:0; z-index:35; background:var(--bg)}
+#cap1[hidden]{display:none}
+#cap1 iframe{width:100%; height:100%; border:0; display:block}
+#progreso{position:fixed; top:var(--barra); left:0; height:3px; width:0; background:var(--s-meta); z-index:30; transition:width .15s linear}
+#puntos{position:fixed; right:18px; top:50%; transform:translateY(-50%); z-index:30; display:flex; flex-direction:column; gap:10px}
+#puntos button{position:relative; width:12px; height:12px; padding:0; border-radius:50%; border:2px solid var(--muted); background:transparent; cursor:pointer; transition:all .25s}
+#puntos button.activo{background:var(--accent); border-color:var(--accent); transform:scale(1.25)}
+#puntos button span{position:absolute; right:22px; top:50%; transform:translateY(-50%); white-space:nowrap; font-size:13px; background:var(--surface); border:1px solid var(--line); padding:3px 9px; border-radius:8px; opacity:0; pointer-events:none; transition:opacity .2s; box-shadow:var(--shadow)}
+#puntos button:hover span, #puntos button:focus-visible span{opacity:1}
+
+/* ---------- diapositivas ---------- */
+.slide{min-height:100vh; padding:calc(var(--barra) + 7vh) 7vw 9vh; scroll-snap-align:start; position:relative; display:flex; flex-direction:column; justify-content:center}
+.slide + .slide{border-top:1px solid var(--line)}
+.wrap{width:100%; max-width:1180px; margin:0 auto}
+.pie{position:absolute; left:7vw; right:7vw; bottom:3.2vh; display:flex; justify-content:space-between; font-size:13px; color:var(--muted)}
+.kicker{display:inline-flex; align-items:center; gap:10px; font-size:14px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+.kicker b{display:inline-grid; place-items:center; min-width:30px; height:30px; padding:0 6px; border-radius:9px; background:var(--accent-soft); font-size:14px; letter-spacing:0}
+h2{font-size:clamp(28px,3.2vw,42px); line-height:1.15; margin:.35em 0 .25em; letter-spacing:-.01em}
+.sub{color:var(--muted); font-size:18px; margin:0 0 24px; max-width:900px}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px 22px}
+.chip{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; padding:2px 9px; border-radius:999px; background:var(--surface-2); border:1px solid var(--line); color:var(--ink); white-space:nowrap}
+.chip.t{font-weight:650}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.small{font-size:14px; color:var(--muted)}
+.rv{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .8s cubic-bezier(.2,.75,.2,1); transition-delay:calc(var(--i,0) * 90ms)}
+.visible .rv{opacity:1; transform:none}
+
+/* portada */
+#portada{overflow:hidden}
+#portada .fondo{position:absolute; inset:0; pointer-events:none; opacity:.55}
+#portada .fondo span{position:absolute; border-radius:50%; filter:blur(60px); animation:flota 16s ease-in-out infinite alternate}
+@keyframes flota{to{transform:translate(60px,-40px) scale(1.15)}}
+.portada-tit{font-size:clamp(32px,4.2vw,58px); line-height:1.12; letter-spacing:-.02em; margin:.3em 0 .5em; font-weight:700; max-width:1050px}
+.acciones{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
+.btn{border:1px solid var(--line); background:var(--surface); border-radius:12px; padding:10px 16px; cursor:pointer; font-size:15px; box-shadow:var(--shadow)}
+.btn.prim{background:var(--accent); border-color:var(--accent); color:#fff}
+@media (prefers-color-scheme: dark){ .btn.prim{color:#0e131d} }
+.indice{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:26px}
+.indice .card{padding:14px 16px; font-size:15px}
+.indice b{display:block; color:var(--accent); font-size:13px; letter-spacing:.06em; text-transform:uppercase}
+
+/* antecedentes */
+.ant-grid{display:grid; grid-template-columns:1.25fr 1fr; gap:22px}
+.col h3{margin:0 0 10px; font-size:14px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.mini{display:grid; gap:10px}
+.mini .card{padding:12px 16px; display:grid; gap:4px}
+.mini .cab{display:flex; justify-content:space-between; gap:10px; align-items:baseline}
+.mini .cab strong{font-size:16px}
+.mini p{margin:0; font-size:14px; color:var(--muted)}
+.detalle{display:grid; gap:12px}
+details.ant{padding:0; overflow:hidden}
+details.ant summary{list-style:none; cursor:pointer; padding:14px 18px; display:flex; flex-wrap:wrap; align-items:center; gap:10px}
+details.ant summary::-webkit-details-marker{display:none}
+details.ant summary::before{content:'▸'; color:var(--accent); transition:transform .2s}
+details.ant[open] summary::before{transform:rotate(90deg)}
+details.ant summary strong{font-size:17px}
+details.ant .cuerpo{padding:0 18px 16px 40px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 22px; font-size:15px}
+details.ant .cuerpo p{margin:0}
+details.ant .cuerpo .rel{grid-column:1 / -1; border-left:4px solid var(--accent); padding-left:12px}
+.et2{display:block; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:2px}
+
+/* síntesis: gráfico + matriz */
+.sint-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:22px; align-items:start}
+.graf{position:relative}
+.graf svg{width:100%; height:auto; display:block; overflow:visible}
+.graf .grid{stroke:var(--grid); stroke-width:1}
+.graf .eje-t{fill:var(--muted); font-size:12px}
+.graf .lbl{fill:var(--ink); font-size:13px}
+.graf .val{fill:var(--ink); font-size:13px; font-weight:650}
+.graf .barra{fill:var(--s-meta); transform-origin:left; transform:scaleX(0); transform-box:fill-box; transition:transform 1.1s cubic-bezier(.2,.75,.2,1) var(--d,0s)}
+.visible .graf .barra{transform:none}
+.graf .meta{stroke:var(--ink); stroke-width:2; stroke-dasharray:5 4}
+.graf .hit{fill:transparent; cursor:default}
+.graf .fila:hover .barra{filter:brightness(1.12)}
+.tip{position:absolute; pointer-events:none; background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow); border-radius:10px; padding:8px 11px; font-size:13px; opacity:0; transition:opacity .12s; max-width:280px; z-index:5}
+table{border-collapse:collapse; width:100%; font-size:14px}
+th,td{text-align:left; padding:7px 9px; border-bottom:1px solid var(--line); vertical-align:top}
+th{font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:650}
+.matriz td.c, .matriz th.c{text-align:center}
+.si{color:var(--accent); font-weight:700}
+.no{color:var(--muted); opacity:.55}
+.matriz tr.proy td{background:var(--accent-soft); font-weight:650}
+.sintesis{margin-top:18px; border-left:5px solid var(--accent); font-size:16.5px}
+
+/* bases */
+.bases{display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:12px}
+.base{display:flex; flex-direction:column; gap:8px; padding:16px 18px}
+.base h4{margin:0; font-size:16.5px}
+.base p{margin:0; font-size:14.5px}
+.base .fuentes{font-size:12.5px; color:var(--muted)}
+.base details summary{cursor:pointer; font-size:13px; color:var(--accent)}
+.base details p{margin-top:8px; font-size:14px; color:var(--muted)}
+.var{font-size:15px; margin:0 0 16px; padding:12px 16px; border-left:5px solid var(--accent)}
+
+/* trazabilidad */
+.traza td:first-child{font-weight:700; white-space:nowrap}
+.traza td{font-size:14px}
+.traza td:nth-child(3){white-space:nowrap}
+
+/* términos */
+.terms{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+.term{padding:14px 16px; display:flex; flex-direction:column; gap:6px}
+.term h4{margin:0; font-size:17px; display:flex; justify-content:space-between; gap:8px; align-items:baseline}
+.term p{margin:0; font-size:14px}
+.term .nota{color:var(--muted); font-size:12.5px}
+
+/* referencias */
+.refs{columns:2; column-gap:28px; font-size:13.5px}
+.refs p{break-inside:avoid; margin:0 0 10px; padding-left:22px; text-indent:-22px}
+.error{max-width:640px; margin:20vh auto; padding:24px}
+code{font-family:Consolas, "Cascadia Code", monospace; font-size:.92em; background:var(--surface-2); padding:1px 6px; border-radius:6px}
+
+@media (max-width: 900px){
+  .ant-grid,.sint-grid,.indice,.terms{grid-template-columns:1fr}
+  details.ant .cuerpo{grid-template-columns:1fr}
+  .refs{columns:1}
+  #puntos,#barra .marca{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none !important; animation:none !important}
+}
+</style>
+</head>
+<body>
+<header id="barra">
+  <span class="marca" id="marca">ParaBank · Asesoría 2</span>
+  <div class="caps" role="tablist" aria-label="Capítulos">
+    <button role="tab" id="tab1" aria-selected="false" aria-controls="cap1">Capítulo I · Realidad problemática</button>
+    <button role="tab" id="tab2" aria-selected="true" aria-controls="app">Capítulo II · Marco teórico</button>
+  </div>
+  <button class="btn-fs" id="btnFs" title="Pantalla completa (F)">⛶ Pantalla completa</button>
+</header>
+<div id="cap1" role="tabpanel" aria-labelledby="tab1" hidden></div>
+<div id="progreso" aria-hidden="true"></div>
+<nav id="puntos" aria-label="Diapositivas del Capítulo II"></nav>
+<main id="app" role="tabpanel" aria-labelledby="tab2"></main>
+<noscript><div class="card error">Esta presentación necesita JavaScript.</div></noscript>
+
+<script src="../scripts/secundario/generados/marco.generado.js"></script>
+<script>
+(function () {
+  'use strict';
+  const app = document.getElementById('app');
+  const M = window.MARCO_TEORICO;
+  if (!M) {
+    app.innerHTML = '<div class="card error"><h2>Faltan los datos</h2><p>No se encontró <code>scripts/secundario/generados/marco.generado.js</code>. Ejecuta <code>node docs/asesoria2/scripts/principal/actualizar.js</code> y recarga esta página.</p></div>';
+    return;
+  }
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const rico = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  const num = (x, d = 1) => (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toString().replace('.', ',');
+  const cab = (n, kicker, titulo, sub) => `
+    <div class="kicker rv">${n ? `<b>${n}</b>` : ''}${esc(kicker)}</div>
+    ${titulo ? `<h2 class="rv" style="--i:1">${rico(titulo)}</h2>` : ''}
+    ${sub ? `<p class="sub rv" style="--i:2">${rico(sub)}</p>` : ''}`;
+  const A = M.antecedentes, B = M.bases, T = M.terminos, meta = M.meta;
+  const todos = [...A.internacionales, ...A.nacionales];
+  const temaChips = (a) => a.temas.map((t) => `<span class="chip t" title="${esc(A.temaNombre[t])}">${esc(t)}</span>`).join('');
+  const oeChips = (x) => [...x.oe.map((o) => `<span class="chip">${esc(o)}</span>`), ...x.indicadores.map((i) => `<span class="chip">${esc(i)}</span>`)].join('');
+  document.getElementById('marca').textContent = `${meta.sistema.nombre} · ${meta.entrega}`;
+
+  const S = [];
+
+  // Portada
+  S.push({ id: 'portada', nav: 'Inicio', html: () => `
+    <div class="fondo" aria-hidden="true">
+      <span style="width:420px;height:420px;left:-80px;top:-60px;background:var(--s-meta);opacity:.25"></span>
+      <span style="width:360px;height:360px;right:-60px;bottom:-40px;background:var(--s-param);opacity:.22;animation-delay:-6s"></span>
+    </div>
+    <div class="wrap" style="position:relative">
+      <div class="kicker rv">${esc(meta.entrega)} · ${esc(meta.curso)}</div>
+      <h1 class="portada-tit rv" style="--i:1">${esc(meta.titulo)}</h1>
+      <div class="chips rv" style="--i:2">${meta.equipo.map((n) => `<span class="chip">${esc(n)}</span>`).join('')}<span class="chip">${esc(meta.sistema.nombre)} · ${esc(meta.sistema.tipo)}</span></div>
+      <div class="indice">
+        <div class="card rv" style="--i:3"><b>Capítulo I</b>Realidad problemática, corregida según la retroalimentación de la Asesoría 1</div>
+        <div class="card rv" style="--i:4"><b>Capítulo II · 2.1</b>Antecedentes: ${A.internacionales.length} internacionales y ${A.nacionales.length} nacionales o latinoamericanos</div>
+        <div class="card rv" style="--i:5"><b>Capítulo II · 2.2 – 2.3</b>${B.VI.length + B.VD.length} bases teóricas por variable y ${T.lista.length} términos</div>
+      </div>
+      <div class="acciones rv" style="--i:6">
+        <button class="btn" type="button" data-cap="1">Ver Capítulo I (corregido)</button>
+        <button class="btn prim" type="button" data-ir="ant">Empezar Capítulo II ↓</button>
+      </div>
+    </div>` });
+
+  // 2.1 Antecedentes: vista general
+  const mini = (a) => `<div class="card"><div class="cab"><strong>${esc(a.autor)} (${esc(a.anio)})</strong><div class="chips">${temaChips(a)}</div></div>
+    <span class="small">${esc(a.pais)} · ${esc(a.tipo)}</span><p>${esc(a.resumen)}</p></div>`;
+  S.push({ id: 'ant', nav: '2.1 Antecedentes', html: () => `<div class="wrap">
+      ${cab('2.1', 'Antecedentes', `${todos.length} estudios sobre ${A.temas.length} temas`, A.intro)}
+      <div class="ant-grid">
+        <div class="col rv" style="--i:3"><h3>Internacionales (${A.internacionales.length})</h3><div class="mini">${A.internacionales.map(mini).join('')}</div></div>
+        <div class="col rv" style="--i:4"><h3>Nacionales y latinoamericanos (${A.nacionales.length})</h3><div class="mini">${A.nacionales.map(mini).join('')}</div>
+          <p class="small" style="margin-top:14px">${A.temas.map((t) => `<strong>${esc(t.id)}</strong> ${esc(t.nombre)}`).join('<br>')}</p></div>
+      </div>
+    </div>` });
+
+  // 2.1.1 y 2.1.2: detalle (objetivo, metodología, resultados, relación)
+  const detalle = (lista) => lista.map((a, k) => `<details class="card ant rv" style="--i:${k + 3}"${k === 0 ? ' open' : ''}>
+      <summary><strong>${esc(a.autor)} (${esc(a.anio)})</strong><span class="small">${esc(a.pais)} · ${esc(a.tipo)}</span>${temaChips(a)}</summary>
+      <div class="cuerpo">
+        <p><span class="et2">Objetivo</span>${esc(a.objetivo.charAt(0).toUpperCase() + a.objetivo.slice(1))}</p>
+        <p><span class="et2">Metodología</span>${esc(a.metodologia)}</p>
+        <p><span class="et2">Resultados</span>${esc(a.resultados)}</p>
+        <p><span class="et2">Vínculo</span><span class="chips">${a.variables.map((v) => `<span class="chip t">${esc(v)}</span>`).join('')}${oeChips(a)}</span></p>
+        <p class="rel"><span class="et2">Relación con el proyecto</span>${rico(a.relacion)}</p>
+      </div></details>`).join('');
+  S.push({ id: 'ant-int', nav: '2.1.1 Internacionales', html: () => `<div class="wrap">
+      ${cab('2.1.1', 'Antecedentes internacionales', 'Objetivo, metodología, resultados y relación con el proyecto', 'Abre cada estudio para ver el detalle.')}
+      <div class="detalle">${detalle(A.internacionales)}</div></div>` });
+  S.push({ id: 'ant-nac', nav: '2.1.2 Nacionales y LatAm', html: () => `<div class="wrap">
+      ${cab('2.1.2', 'Antecedentes nacionales y latinoamericanos', 'Banca y finanzas en Perú y Brasil', 'Abre cada estudio para ver el detalle.')}
+      <div class="detalle">${detalle(A.nacionales)}</div></div>` });
+
+  // Síntesis: reducción de tiempo reportada frente a la meta 1 + matriz de cobertura (brecha)
+  S.push({ id: 'sintesis', nav: '2.1 Síntesis y brecha', html: () => {
+    const tiene = (a, re) => a.herramientas.some((x) => re.test(x));
+    const marca = (b) => (b ? '<span class="si" aria-label="sí">✓</span>' : '<span class="no" aria-label="no">—</span>');
+    const filas = todos.map((a) => `<tr><td>${esc(a.autor)} (${esc(a.anio)})</td>${['T1', 'T2', 'T3'].map((t) => `<td class="c">${marca(a.temas.includes(t))}</td>`).join('')}
+      <td class="c">${marca(a.usaIA)}</td><td class="c">${marca(tiene(a, /playwright/i))}</td><td class="c">${marca(tiene(a, /github actions/i))}</td></tr>`).join('');
+    return `<div class="wrap">
+      ${cab('2.1', 'Síntesis de los antecedentes', 'La automatización reduce el tiempo; nadie lo combina con IA, Playwright y GitHub Actions en banca')}
+      <div class="sint-grid">
+        <div class="card rv" style="--i:2">
+          <span class="et2">Reducción del tiempo de prueba reportada</span>
+          <div class="graf" id="graf"></div>
+          <p class="small" style="margin:6px 0 0">Solo los antecedentes que reportan un porcentaje. Línea punteada: meta 1 del proyecto en la regresión.</p>
+        </div>
+        <div class="card rv" style="--i:3;padding:10px 12px">
+          <table class="matriz"><thead><tr><th>Antecedente</th><th class="c">T1</th><th class="c">T2</th><th class="c">T3</th><th class="c">IA</th><th class="c">Playwright</th><th class="c">GitHub Actions</th></tr></thead>
+          <tbody>${filas}<tr class="proy"><td>Este proyecto</td>${'<td class="c"><span class="si">✓</span></td>'.repeat(6)}</tr></tbody></table>
+        </div>
+      </div>
+      <div class="card sintesis rv" style="--i:4">${rico(A.sintesis)}</div>
+    </div>`; } });
+
+  function grafico() {
+    const cont = document.getElementById('graf');
+    const datos = todos.filter((a) => a.reduccionTiempo != null).sort((a, b) => b.reduccionTiempo - a.reduccionTiempo);
+    const W = 560, fila = 46, m = { l: 150, r: 46, t: 34, b: 30 }, H = m.t + datos.length * fila + m.b;
+    const x = (v) => m.l + (v / 100) * (W - m.l - m.r);
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Reducción del tiempo de prueba: ${esc(datos.map((a) => `${a.autor} ${a.reduccionTiempo} %`).join(', '))}; meta 1 del proyecto ${esc(M.proyecto.redRegTxt)}">`;
+    for (let v = 0; v <= 100; v += 25) s += `<line class="grid" x1="${x(v)}" x2="${x(v)}" y1="${m.t - 6}" y2="${H - m.b}"/><text class="eje-t" x="${x(v)}" y="${H - m.b + 18}" text-anchor="middle">${v} %</text>`;
+    datos.forEach((a, k) => {
+      const y = m.t + k * fila + 9, h = 24, w = x(a.reduccionTiempo) - x(0);
+      s += `<g class="fila" data-k="${k}">
+        <text class="lbl" x="${m.l - 10}" y="${y + 16}" text-anchor="end">${esc(a.autor)} (${esc(a.anio)})</text>
+        <path class="barra" style="--d:${0.3 + k * 0.15}s" d="M${x(0)},${y} h${w - 4} a4,4 0 0 1 4,4 v${h - 8} a4,4 0 0 1 -4,4 h${-(w - 4)} z"/>
+        <text class="val" x="${x(a.reduccionTiempo) + 8}" y="${y + 16}">−${num(a.reduccionTiempo, 1)} %</text>
+        <rect class="hit" x="0" y="${y - 10}" width="${W}" height="${fila}"/></g>`;
+    });
+    const xm = x(M.proyecto.redRegPct);
+    s += `<line class="meta" x1="${xm}" x2="${xm}" y1="${m.t - 8}" y2="${H - m.b}"/>`;
+    s += `<text class="lbl" x="${xm}" y="${m.t - 14}" text-anchor="middle">Meta 1: −${esc(M.proyecto.redRegTxt)}</text>`;
+    cont.innerHTML = s + '</svg><div class="tip" id="tip"></div>';
+    const tip = cont.querySelector('#tip'), svg = cont.querySelector('svg');
+    cont.querySelectorAll('.fila').forEach((g) => {
+      const a = datos[+g.dataset.k];
+      g.addEventListener('mousemove', (e) => {
+        const r = cont.getBoundingClientRect();
+        tip.innerHTML = `<strong>${esc(a.autor)} (${esc(a.anio)})</strong><br>${esc(a.resumen)}<br><span class="small">${esc(a.pais)} · ${esc(a.tipo)}</span>`;
+        tip.style.opacity = 1;
+        tip.style.left = Math.min(e.clientX - r.left + 14, r.width - tip.offsetWidth) + 'px';
+        tip.style.top = Math.max(0, e.clientY - r.top - tip.offsetHeight - 10) + 'px';
+      });
+      g.addEventListener('mouseleave', () => { tip.style.opacity = 0; });
+    });
+    void svg;
+  }
+
+  // 2.2 Bases teóricas
+  const tarjetas = (lista) => lista.map((b, k) => `<div class="card base rv" style="--i:${k + 3}">
+      <h4>${esc(b.titulo)}</h4><p>${esc(b.concepto)}</p>
+      <div class="chips">${oeChips(b)}</div>
+      <details><summary>Leer la base teórica</summary>${b.parrafos.map((p) => `<p>${rico(p)}</p>`).join('')}</details>
+      <span class="fuentes">${esc(b.fuentes.join('; '))}</span></div>`).join('');
+  S.push({ id: 'vi', nav: '2.2.1 Variable independiente', html: () => `<div class="wrap">
+      ${cab('2.2.1', 'Bases teóricas · variable independiente', 'IA generativa, agentes y automatización en CI')}
+      <div class="card var rv" style="--i:2"><span class="et2">VI</span>${esc(B.vi)}</div>
+      <div class="bases">${tarjetas(B.VI)}</div></div>` });
+  S.push({ id: 'vd', nav: '2.2.2 Variable dependiente', html: () => `<div class="wrap">
+      ${cab('2.2.2', 'Bases teóricas · variable dependiente', 'Calidad, proceso de pruebas, regresión, riesgo y métricas')}
+      <div class="card var rv" style="--i:2"><span class="et2">VD</span>${esc(B.vd)}</div>
+      <div class="bases">${tarjetas(B.VD)}</div></div>` });
+
+  // Trazabilidad con el Capítulo I
+  S.push({ id: 'traza', nav: 'Trazabilidad', html: () => {
+    const bases = [...B.VI, ...B.VD];
+    const filas = M.trazabilidad.oe.map((o) => `<tr><td>${esc(o.id)}</td><td>${rico(o.texto)}</td>
+      <td>${todos.filter((a) => a.oe.includes(o.id)).map((a) => `${esc(a.autor)} (${esc(a.anio)})`).join('<br>')}</td>
+      <td>${bases.filter((b) => b.oe.includes(o.id)).map((b) => esc(b.titulo)).join('<br>')}</td></tr>`).join('');
+    return `<div class="wrap">
+      ${cab('', 'Trazabilidad con el Capítulo I', 'Cada objetivo específico tiene antecedentes y bases que lo sustentan')}
+      <div class="card rv" style="--i:2;padding:10px 12px"><table class="traza"><thead><tr><th>OE</th><th>Objetivo específico</th><th>Antecedentes</th><th>Bases teóricas</th></tr></thead><tbody>${filas}</tbody></table></div>
+      <p class="small rv" style="--i:3;margin-top:12px">Indicadores: ${M.trazabilidad.indicadores.map((i) => `<strong>${esc(i.id)}</strong> ${esc(i.nombre)}`).join(' · ')}</p>
+    </div>`; } });
+
+  // 2.3 Términos
+  S.push({ id: 'terminos', nav: '2.3 Términos', html: () => `<div class="wrap">
+      ${cab('2.3', 'Definición de términos', '', T.intro)}
+      <div class="terms">${T.lista.map((t, k) => `<div class="card term rv" style="--i:${k + 2}">
+        <h4>${esc(t.termino)}${t.operacional ? '<span class="chip">operacional</span>' : ''}</h4>
+        <p>${rico(t.definicion)}</p>${t.nota ? `<p class="nota">${rico(t.nota)}</p>` : ''}</div>`).join('')}</div>
+    </div>` });
+
+  // Referencias
+  S.push({ id: 'referencias', nav: 'Referencias', html: () => `<div class="wrap">
+      ${cab('', 'Referencias del Capítulo II', 'APA 7')}
+      <div class="refs rv" style="--i:2">${M.referencias.map((r) => `<p>${esc(r.apa)} <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a></p>`).join('')}</div>
+      <p class="small rv" style="--i:3;margin-top:8px">Datos al ${esc(meta.actualizado)}</p>
+    </div>` });
+
+  // ---------- montaje ----------
+  app.innerHTML = S.map((s, i) => `<section class="slide" id="${s.id}" aria-label="${esc(s.nav)}">${s.html()}
+    <div class="pie"><span>${esc(meta.sistema.nombre)} · ${esc(meta.entrega)} · Capítulo II</span><span>${String(i + 1).padStart(2, '0')} / ${String(S.length).padStart(2, '0')}</span></div></section>`).join('');
+  grafico();
+
+  const nav = document.getElementById('puntos');
+  nav.innerHTML = S.map((s) => `<button data-id="${s.id}" aria-label="${esc(s.nav)}"><span>${esc(s.nav)}</span></button>`).join('');
+  nav.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) document.getElementById(b.dataset.id).scrollIntoView(); });
+  const secciones = [...document.querySelectorAll('.slide')];
+  const obsVis = new IntersectionObserver((ents) => ents.forEach((e) => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.12 });
+  const obsAct = new IntersectionObserver((ents) => ents.forEach((e) => {
+    if (e.isIntersecting) nav.querySelectorAll('button').forEach((b) => b.classList.toggle('activo', b.dataset.id === e.target.id));
+  }), { rootMargin: '-45% 0px -45% 0px' });
+  secciones.forEach((s) => { obsVis.observe(s); obsAct.observe(s); });
+  document.querySelectorAll('[data-ir]').forEach((b) => b.addEventListener('click', () => document.getElementById(b.dataset.ir).scrollIntoView()));
+
+  // ---------- capítulos (el Capítulo I es la presentación de la Asesoría 1) ----------
+  const cap1 = document.getElementById('cap1'), tab1 = document.getElementById('tab1'), tab2 = document.getElementById('tab2');
+  function verCapitulo(n) {
+    const uno = n === 1;
+    if (uno && !cap1.firstChild) cap1.innerHTML = '<iframe src="../../asesoria1/entregables/presentacion.html" title="Capítulo I · Realidad problemática (corregido)"></iframe>';
+    cap1.hidden = !uno; document.body.classList.toggle('cap1', uno);
+    tab1.setAttribute('aria-selected', uno); tab2.setAttribute('aria-selected', !uno);
+    nav.style.display = uno ? 'none' : '';
+    if (uno) cap1.querySelector('iframe').focus();
+  }
+  tab1.addEventListener('click', () => verCapitulo(1));
+  tab2.addEventListener('click', () => verCapitulo(2));
+  document.querySelectorAll('[data-cap]').forEach((b) => b.addEventListener('click', () => verCapitulo(+b.dataset.cap)));
+  if (location.hash === '#cap1') verCapitulo(1);
+
+  // ---------- progreso y teclado (Capítulo II) ----------
+  const barra = document.getElementById('progreso');
+  addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    barra.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
+  }, { passive: true });
+  const actual = () => { let idx = 0; secciones.forEach((s, i) => { if (s.getBoundingClientRect().top <= innerHeight * 0.4) idx = i; }); return idx; };
+  addEventListener('keydown', (e) => {
+    if (/input|textarea|select/i.test(document.activeElement.tagName) || document.body.classList.contains('cap1')) return;
+    const ir = (i) => { e.preventDefault(); secciones[Math.max(0, Math.min(secciones.length - 1, i))].scrollIntoView(); };
+    if (['ArrowDown', 'PageDown', ' '].includes(e.key)) ir(actual() + 1);
+    else if (['ArrowUp', 'PageUp'].includes(e.key)) ir(actual() - 1);
+    else if (e.key === 'Home') ir(0);
+    else if (e.key === 'End') ir(secciones.length - 1);
+    else if (e.key === 'f' || e.key === 'F') pantallaCompleta();
+  });
+  function pantallaCompleta() {
+    if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.();
+  }
+  document.getElementById('btnFs').addEventListener('click', pantallaCompleta);
+})();
+</script>
+</body>
+</html>

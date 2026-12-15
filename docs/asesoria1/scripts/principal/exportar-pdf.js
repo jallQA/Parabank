@@ -13,6 +13,10 @@
  *    esquema (marcadores) del PDF en qué página cae cada título, y la 2.ª
  *    escribe esos números en el índice.
  *
+ * Reutilización (Asesoría 2): exporta armarHtml y las utilidades de impresión. La opción
+ *   «capitulos» de armarHtml agrega capítulos después del Capítulo I (índice, HTML, tablas
+ *   numeradas y referencias); sin esa opción la salida es la del Capítulo I.
+ *
  * Salidas:
  *   entregables/Proyecto_Final_AI_Powered_QE_ParaBank.pdf   entregable (para el asesor)
  *   revision/proyecto-final.generado.html                    HTML intermedio (interno)
@@ -138,7 +142,7 @@ function tabla(n, titulo, cabeceras, filas, clase = '') {
 }
 const lista = (items, clase = '') => `<ul class="${clase}">${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
 
-function armarHtml(K, X, CALC, paginas) {
+function armarHtml(K, X, CALC, paginas, op = {}) {
   const { P, C } = K;
   const { num, h } = CALC.fmt;
   const por = P.portada, del = P.delimitacion;
@@ -159,6 +163,7 @@ function armarHtml(K, X, CALC, paginas) {
     { t: '1.6 Delimitación y viabilidad', n: 1 },
     { t: '1.7 Objetivos', n: 1 },
     { t: '1.8 Hipótesis', n: 1 },
+    ...((op.indiceExtra) || []),
     { t: 'Referencias', n: 0 },
     { t: 'Anexo · Matriz de consistencia', n: 0 },
   ];
@@ -219,8 +224,13 @@ ${tCorr}
     O.escalonada.map((m) => [`<strong>${esc(m.etapa)}</strong>`, esc(m.automatizacion), `<strong>${esc(m.regresion)}</strong>`, esc(m.calculo)]), 'c-esc');
   const ol = (pref, items) => `<ol class="ids">${items.map((t, i) => `<li><strong>${pref}${i + 1}:</strong> ${negrita(t)}</li>`).join('')}</ol>`;
 
+  // Capítulos adicionales (Asesoría 2): sus tablas siguen la numeración del Capítulo I
+  const extra = op.capitulos ? op.capitulos({ nt, tabla, lista, esc, negrita }) : { html: '', referencias: [], css: '' };
+
   // Referencias (APA 7, orden alfabético)
-  const refs = [...K.realidad.referencias].sort((a, b) => a.apa.localeCompare(b.apa, 'es'))
+  // (APA: del mismo autor, las obras «s. f.» van antes que las fechadas)
+  const claveRef = (r) => r.apa.replace(/\(s\. f\./g, '(0000');
+  const refs = [...K.realidad.referencias, ...(extra.referencias || [])].sort((a, b) => claveRef(a).localeCompare(claveRef(b), 'es'))
     .map((r) => `<p class="ref">${esc(r.apa)} <a href="${esc(r.url)}">${esc(r.url)}</a></p>`).join('\n');
 
   // Anexo
@@ -303,7 +313,7 @@ section.correcciones { break-after: page; }
 .c-matriz td, .c-matriz th { padding: 3pt 4pt; }
 .nota { font-size: 9pt; color: #555; }
 .ref { padding-left: 24pt; text-indent: -24pt; text-align: left; margin-bottom: 5pt; }
-</style>
+${extra.css || ''}</style>
 </head>
 <body>
 
@@ -373,7 +383,7 @@ ${tEsc ? `<p>La meta del proyecto es conservadora; la reducción a la meta final
 <p><strong>Hipótesis específicas:</strong></p>
 ${ol('HE', O.he)}
 <p><strong>Variables:</strong></p>
-${lista([`<strong>Variable independiente (VI):</strong> ${esc(O.vi)}.`, `<strong>Variable dependiente (VD):</strong> ${esc(O.vd)}.`])}
+${lista([`<strong>Variable independiente (VI):</strong> ${esc(O.vi)}.`, `<strong>Variable dependiente (VD):</strong> ${esc(O.vd)}.`])}${extra.html ? '\n' + extra.html : ''}
 
 <section class="referencias">
 <h1>Referencias</h1>
@@ -421,4 +431,8 @@ function main() {
   if (paginas) console.log('Índice: ' + Object.entries(paginas).map(([t, p]) => `${t} → ${p}`).join(' | '));
 }
 
-try { main(); } catch (e) { console.error('ERROR: ' + e.message); process.exit(1); }
+module.exports = { BASE, MOD, FOTO_E1, esc, negrita, normalizar, fechaLarga, tabla, lista, armarHtml, buscarNavegador, imprimir, paginasDelEsquema };
+
+if (require.main === module) {
+  try { main(); } catch (e) { console.error('ERROR: ' + e.message); process.exit(1); }
+}

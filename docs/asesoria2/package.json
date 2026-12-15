@@ -1,0 +1,10 @@
+{
+  "name": "parabank-proyecto-docs-asesoria2",
+  "private": true,
+  "type": "commonjs",
+  "description": "Genera los entregables de la Asesoría 2 (Capítulo I corregido, leído desde docs/asesoria1, + Capítulo II desde caso/marco-teorico-datos.js)",
+  "scripts": {
+    "actualizar": "node scripts/principal/actualizar.js",
+    "pdf": "node scripts/principal/exportar-pdf.js"
+  }
+}
