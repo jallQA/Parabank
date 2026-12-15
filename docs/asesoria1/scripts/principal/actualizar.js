@@ -18,8 +18,12 @@
  *   entregables/asesoria1.md                       entregable (para el asesor)
  *   scripts/secundario/generados/excel.generado.js entradas del Excel   (las lee la presentación)
  *   scripts/secundario/generados/caso.generado.js  lo extraído de *.md  (las lee la presentación)
+ *   scripts/secundario/generados/foto-e1.generado.js foto del Excel entregado (la lee la presentación)
  *   revision/revision.generado.md                  informe INTERNO: cambios + consistencia
  *   revision/fuentes.generado.json                 huellas de las fuentes (detectar cambios)
+ * Fuente fija (no se regenera ni se edita):
+ *   revision/excel-asesoria1-E1.json               foto del Excel entregado el 04/12/2026 (commit 57bec03):
+ *                                                  da el «antes» de la tabla «Correcciones aplicadas al Capítulo I»
  * ===================================================================== */
 const fs = require('fs');
 const path = require('path');
@@ -32,10 +36,12 @@ const SECUNDARIO = path.join(BASE, 'scripts', 'secundario');
 const GENERADOS = path.join(SECUNDARIO, 'generados');
 const XLSX = path.join(CASO_DIR, 'Plan_Estimacion_QA.xlsx');
 const PROYECTO_DATOS = path.join(CASO_DIR, 'proyecto-datos.js');
+const FOTO_E1 = path.join(BASE, 'revision', 'excel-asesoria1-E1.json'); // «antes» de las correcciones
 const SALIDA = {
   md: path.join(BASE, 'entregables', 'asesoria1.md'),
   excel: path.join(GENERADOS, 'excel.generado.js'),
   caso: path.join(GENERADOS, 'caso.generado.js'),
+  fotoE1: path.join(GENERADOS, 'foto-e1.generado.js'),
   revision: path.join(BASE, 'revision', 'revision.generado.md'),
   huellas: path.join(BASE, 'revision', 'fuentes.generado.json'),
 };
@@ -160,9 +166,9 @@ function huellas(caso) {
   h['proyecto-datos.js'] = L.huella(fs.readFileSync(PROYECTO_DATOS, 'utf8'));
   return h;
 }
-function compararHuellas(actual) {
+function compararHuellas(actual, rutaHuellas = SALIDA.huellas) {
   let previo = null;
-  try { previo = JSON.parse(fs.readFileSync(SALIDA.huellas, 'utf8')); } catch { /* primera generación */ }
+  try { previo = JSON.parse(fs.readFileSync(rutaHuellas, 'utf8')); } catch { /* primera generación */ }
   const ant = (previo && previo.archivos) || {};
   const claves = [...new Set([...Object.keys(ant), ...Object.keys(actual)])].sort();
   const filas = claves.map((k) => {
@@ -239,6 +245,18 @@ function controles(K, X, CASO, textos, docs, CALC) {
     [/^total pruebas/i, C.esfuerzoTotal + C.hRetest, 2, 'Estimación: total pruebas + re-test', '6'],
   ]);
 
+  // plan.md: tabla «Indicadores del Capítulo I (I1–I5)» → la meta de cada indicador = la calculada
+  const tInd = docs['plan.md'] && docs['plan.md'].tablas.find((x) => /^id$/i.test(x.cabecera[0] || '') && x.cabecera.some((c) => /^meta$/i.test(c)));
+  const metaEsperada = { I1: [C.hDisenoIA, 2], I2: [C.diasMeta, 1], I3: [C.pctAuto * 100, 0], I4: [X.defectos.dre * 100, 0], I5: [P.supuestos.aceptacionIA.valor * 100, 0] };
+  if (!tInd) reg(false, 'plan.md', 'Tabla «Indicadores del Capítulo I (I1–I5)»', 'tabla no encontrada', '3, 7');
+  else K.lineaBase.metricas.forEach((m) => {
+    const [esp, dec] = metaEsperada[m.id] || [];
+    const fila = tInd.filas.find((x) => L.limpiar(x[tInd.cabecera[0]]) === m.id);
+    const v = fila ? L.numeroEs(fila.Meta) : null;
+    reg(fila && esp != null && igual(v, esp, dec), 'plan.md', `Meta de ${m.id} en «Indicadores del Capítulo I»`,
+      !fila ? 'fila no encontrada' : igual(v, esp, dec) ? `${F.num(v, dec)}` : `dice ${F.num(v, dec)}; valor actual ${F.num(esp, dec)} → actualizar`, '3, 7');
+  });
+
   // wbs.md
   const nivel3 = CASO.wbs.actividades.filter((a) => a.codigo.split('.').length === 3);
   const sumaE = nivel3.reduce((a, x) => a + (x.E || 0), 0);
@@ -268,15 +286,25 @@ const tabla = (cab, filas) => [`| ${cab.join(' | ')} |`, `| ${cab.map(() => ':--
 const cifraTxt = (p, F) => `${p.prefijo || ''}${F.num(p.valor, p.dec ?? 2)}${p.sufijo || ''}`;
 const mm = (s) => '"' + md(s).replace(/"/g, '#quot;') + '"';
 
-function generarMarkdown(K, CALC) {
+// op (opcional): { generador, entrega, correcciones: true, sinPresentacion: true }
+function generarMarkdown(K, CALC, op = {}) {
   const F = CALC.fmt, { P, C } = K, L2 = [];
   const push = (...x) => L2.push(...x);
-  push('<!-- ARCHIVO GENERADO por docs/asesoria1/scripts/principal/actualizar.js — no editar a mano.',
-    '     Corregir docs/asesoria1/caso/* y correr: node docs/asesoria1/scripts/principal/actualizar.js -->', '');
-  push(`# ${P.entrega} · ${md(K.titulo.texto)}`, '');
+  const generador = op.generador || 'docs/asesoria1/scripts/principal/actualizar.js';
+  push(`<!-- ARCHIVO GENERADO por ${generador} — no editar a mano.`,
+    `     Corregir docs/asesoria1/caso/* y correr: node ${generador} -->`, '');
+  push(`# ${op.entrega || P.entrega} · ${md(K.titulo.texto)}`, '');
   push(`> ${P.curso} · Equipo: ${P.equipo.join(', ')} · Datos al ${P.actualizado}`);
   push(`> Sistema bajo prueba: **${P.sistema.nombre}** (${P.sistema.descripcion}, ${P.sistema.tipo}) · ${P.sistema.url}`);
-  push('> Convenciones: **SUPUESTO** = propuesta a validar · **PENDIENTE** = dato por confirmar. Presentación interactiva: [presentacion.html](presentacion.html).', '');
+  push('> Convenciones: **SUPUESTO** = propuesta a validar · **PENDIENTE** = dato por confirmar.' + (op.sinPresentacion ? '' : ' Presentación interactiva: [presentacion.html](presentacion.html).'), '');
+
+  if (op.correcciones && K.correcciones && K.correcciones.length) {
+    push('## Correcciones aplicadas al Capítulo I', '', 'Observaciones del asesor a la entrega de la Asesoría 1 y cambios realizados en este documento.', '');
+    (P.correcciones || []).forEach((o) => push(`- **${o.id}.** ${md(o.observacion)}`));
+    push('');
+    push(tabla(['Obs.', 'Sección', 'Qué cambió', 'Antes (entrega de la Asesoría 1)', 'Ahora (corregido)'],
+      K.correcciones.map((c) => [c.id, c.seccion, c.cambio, c.antes, c.despues])), '');
+  }
 
   push('## 1. Título del proyecto', '');
   push(`**${md(K.titulo.texto)}** (${K.titulo.palabras} / ${K.titulo.max} palabras${K.titulo.ok ? '' : ' ⚠ excede el máximo'})`, '');
@@ -322,6 +350,11 @@ function generarMarkdown(K, CALC) {
   push('## 7. Objetivos, hipótesis y matriz de consistencia', '');
   push(`- **Objetivo general (OG):** ${md(K.objetivos.og)}`, `- **Hipótesis general (HG):** ${md(K.objetivos.hg)}`);
   K.objetivos.oe.forEach((o, i) => push(`- **OE${i + 1}:** ${md(o)}`, `  - **HE${i + 1}:** ${md(K.objetivos.he[i])}`));
+  if (K.objetivos.escalonada && K.objetivos.escalonada.length) {
+    push('', '**Metas escalonadas de regresión**', '');
+    push(tabla(['Etapa', 'Casos automatizados', 'Regresión', 'Cálculo'],
+      K.objetivos.escalonada.map((m) => [m.etapa, m.automatizacion, m.regresion, m.calculo])));
+  }
   push('', `Variables: **VI** = ${md(K.objetivos.vi)} · **VD** = ${md(K.objetivos.vd)}`, '', '**Matriz de consistencia**', '');
   push(tabla(['Nivel', 'Problema', 'Objetivo', 'Hipótesis', 'Variables', 'Indicadores', 'Instrumento'],
     K.objetivos.matriz.map((r) => [r.nivel, r.problema, r.objetivo, r.hipotesis, r.variables, r.indicadores, r.instrumento])), '');
@@ -333,11 +366,11 @@ function generarMarkdown(K, CALC) {
 }
 
 // ---------------------------------------------------------------- informe interno
-function generarRevision(cambios, CASO, R, P) {
+function generarRevision(cambios, CASO, R, P, op = {}) {
   const d = CASO.derivados, ok = R.filter((r) => r.ok).length, mal = R.length - ok;
   const out = [];
-  out.push('<!-- GENERADO por docs/asesoria1/scripts/principal/actualizar.js — informe INTERNO del equipo (no es para el asesor). -->', '');
-  out.push('# Revisión de fuentes · Asesoría 1', '');
+  out.push(`<!-- GENERADO por ${op.generador || 'docs/asesoria1/scripts/principal/actualizar.js'} — informe INTERNO del equipo (no es para el asesor). -->`, '');
+  out.push(`# Revisión de fuentes · ${op.entrega || 'Asesoría 1'}`, '');
   out.push(`> Generado el ${new Date().toLocaleString('es-PE')}. Generación anterior: ${cambios.previo ? new Date(cambios.previo).toLocaleString('es-PE') : '—'}.`, '');
   out.push('## 1. Cambios desde la última generación', '');
   out.push(tabla(['Archivo', 'Estado', 'Qué revisar en la Asesoría 1'], cambios.filas.map((f) => [f.archivo, f.estado === 'sin cambios' ? 'sin cambios' : `**${f.estado}**`, f.impacto])), '');
@@ -364,8 +397,8 @@ const envolverJS = (nombre, obj, origen) => `/* ARCHIVO GENERADO por docs/asesor
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 `;
 
-function main() {
-  // 1. leer fuentes
+// Lee todas las fuentes de caso/ (la Asesoría 2 la reutiliza)
+function leerFuentes() {
   const { entradas: X, control } = extraerEntradas(L.leerLibro(XLSX));
   const caso = leerCaso();
   const derivados = derivar(caso.docs);
@@ -379,6 +412,12 @@ function main() {
     riesgos: derivados.riesgos,
     wbs: derivados.wbs,
   };
+  return { X, control, caso, CASO };
+}
+
+function main() {
+  // 1. leer fuentes
+  const { X, control, caso, CASO } = leerFuentes();
 
   // 2. construir contenido
   const MOD = { datos: PROYECTO_DATOS, calculos: path.join(SECUNDARIO, 'calculos.js'), contenido: path.join(SECUNDARIO, 'contenido.js') };
@@ -388,7 +427,9 @@ function main() {
   if (CASO.derivados.regresionDias == null && P0.lineaBase.regresionDiasManual == null) {
     throw new Error('No se encontró «regresión ... N días» en caso/propuesta-caso.md («Problema de calidad»). Corrige el texto o define lineaBase.regresionDiasManual en caso/proyecto-datos.js.');
   }
-  const K = require(MOD.contenido).construir(P0, X, CALC, CASO);
+  const XA = fs.existsSync(FOTO_E1) ? JSON.parse(fs.readFileSync(FOTO_E1, 'utf8')).entradas : null;
+  if (!XA) console.warn(`⚠ Falta ${rel(FOTO_E1)}: la tabla de correcciones sale sin el «antes» de las cifras.`);
+  const K = require(MOD.contenido).construir(P0, X, CALC, CASO, XA);
   const C = K.C;
 
   // 3. cambios y controles
@@ -400,7 +441,8 @@ function main() {
   Object.values(SALIDA).forEach((f) => fs.mkdirSync(path.dirname(f), { recursive: true }));
   fs.writeFileSync(SALIDA.excel, envolverJS('EXCEL', X, 'caso/Plan_Estimacion_QA.xlsx'), 'utf8');
   fs.writeFileSync(SALIDA.caso, envolverJS('CASO', CASO, 'caso/*.md'), 'utf8');
-  fs.writeFileSync(SALIDA.md, generarMarkdown(K, CALC), 'utf8');
+  if (XA) fs.writeFileSync(SALIDA.fotoE1, envolverJS('EXCEL_E1', XA, 'revision/excel-asesoria1-E1.json'), 'utf8');
+  fs.writeFileSync(SALIDA.md, generarMarkdown(K, CALC, { correcciones: true }), 'utf8');
   fs.writeFileSync(SALIDA.revision, generarRevision(cambios, CASO, R, K.P), 'utf8');
   fs.writeFileSync(SALIDA.huellas, JSON.stringify({ generado: new Date().toISOString(), archivos: actuales }, null, 2) + '\n', 'utf8');
 
@@ -422,4 +464,9 @@ function main() {
   console.log(`\nDetalle en ${rel(SALIDA.revision)}`);
 }
 
-try { main(); } catch (err) { console.error('✖', err.message); process.exit(1); }
+module.exports = { BASE, CASO_DIR, SECUNDARIO, XLSX, PROYECTO_DATOS, L, extraerEntradas, leerFuentes, huellas, compararHuellas,
+  controles, generarMarkdown, generarRevision, envolverJS };
+
+if (require.main === module) {
+  try { main(); } catch (err) { console.error('✖', err.message); process.exit(1); }
+}
