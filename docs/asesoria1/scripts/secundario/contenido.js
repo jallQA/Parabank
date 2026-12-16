@@ -1,6 +1,7 @@
 /* =====================================================================
  * CONTENIDO DE LA ASESORÍA 1 (textos con cifras calculadas)
- * construir(PROYECTO, EXCEL, CALCULOS, CASO) -> secciones 1..7 + pendientes.
+ * construir(PROYECTO, EXCEL, CALCULOS, CASO, EXCEL_ANTERIOR) -> correcciones + secciones 1..7 + pendientes.
+ *   EXCEL_ANTERIOR (opcional) = revision/excel-asesoria1-E1.json, foto del Excel entregado, para el «antes» de las correcciones.
  *   CASO = scripts/secundario/generados/caso.generado.js (lo extraído de caso/*.md)
  * Un solo contenido para dos salidas: asesoria1.md y presentacion.html.
  * Marcado permitido en los textos: **negrita**.
@@ -29,7 +30,7 @@
   // Agentes que responden a cada problema específico (por palabra clave, no por orden)
   const CLAVES_PE = { PE1: /generador|evaluador/i, PE2: /automatizador/i, PE3: /analizador/i };
 
-  function construir(P0, X, CALC, CASO) {
+  function construir(P0, X, CALC, CASO, XA) {
     const P = aplicarCaso(P0, CASO);
     const C = CALC.calcular(P, X);
     const { num, pct, h, dinero } = CALC.fmt;
@@ -63,9 +64,17 @@
             : `de automatización; uso de IA en el proceso: ${lb.usoIA}` },
       ],
     };
+    // Síntesis: si existen los datos L1 (CEPAL) y L2 (BID) de la corrección C2, se usa la versión ampliada.
+    function sintesisRealidad() {
+      const pts = P.realidad.flatMap((n) => n.puntos);
+      const L1 = pts.find((p) => p.id === 'L1'), L2 = pts.find((p) => p.id === 'L2');
+      const cierre = `los ${nFlujos} flujos críticos dependen de una **regresión manual de ${dias} días**, lo que retrasa las salidas y deja pasar defectos.`;
+      if (!L1 || !L2) return `El canal digital ya concentra la operación bancaria y la industria usa IA para acelerar sus pruebas; en ParaBank, en cambio, ${cierre}`;
+      return `El canal digital ya concentra la operación bancaria y la industria usa IA para acelerar sus pruebas, pero en la región la adopción efectiva es baja (${num(L1.valor, L1.dec)} % de empresas frente a ${num(L1.ocde, 2)} % en la OCDE) y pocas obtienen resultados (${num(L2.reditos, 0)} %). En Perú, las barreras más citadas son la falta de estrategia, de talento y de presupuesto. ParaBank refleja ese patrón: sin estrategia de automatización ni uso de IA, ${cierre}`;
+    }
     const realidad = {
       niveles: [...P.realidad, organizacion],
-      sintesis: `El canal digital ya concentra la operación bancaria y la industria usa IA para acelerar sus pruebas; en ParaBank, en cambio, los ${nFlujos} flujos críticos dependen de una **regresión manual de ${dias} días**, lo que retrasa las salidas y deja pasar defectos.`,
+      sintesis: sintesisRealidad(),
       referencias: P.referencias,
       nota: P.notaReferencias,
     };
@@ -189,21 +198,54 @@
         indicadores: ind(pe.indicadores), instrumento: instr(pe.indicadores),
       })),
     ];
+    // Metas escalonadas de regresión: meta 1 = este proyecto (Excel), meta final = posterior al proyecto
+    const F2 = C.final;
+    const escalonada = !F2 ? [] : [
+      { etapa: 'Meta 1 · este proyecto (conservadora)', automatizacion: `${pct(C.pctAuto, 0)} (${C.casosAuto}/${C.casos})`,
+        regresion: `≤ ${diasMetaTxt} días (−${pct(C.redReg)})`,
+        calculo: `${C.casosManual} manuales × ${e.minEjecManual} min ÷ 60 + ${h(sup.horasCorridaCI.valor)} de CI = ${h(C.hRegMeta)}; ${dias} × ${num(C.hRegMeta)} / ${num(C.hRegBase)} = ${num(C.diasMeta, 2)} días` },
+      { etapa: 'Meta final (posterior al proyecto)', automatizacion: `≥ ${pct(F2.pctAutoMin, 0)} (${F2.autoMin}/${C.casos})`,
+        regresion: `≤ ${num(F2.dias)} día${F2.dias === 1 ? '' : 's'} (−${pct(F2.red)})`,
+        calculo: `${num(F2.dias)} día = ${num(C.hRegBase)} / ${dias} × ${num(F2.dias)} = ${h(F2.hFinal)}; manuales ≤ (${num(F2.hFinal)} − ${num(sup.horasCorridaCI.valor)}) × 60 / ${e.minEjecManual} = ${num(((F2.hFinal - sup.horasCorridaCI.valor) * 60) / e.minEjecManual, 1)} → ${F2.manualMax}; automatizados ≥ ${C.casos} − ${F2.manualMax} = ${F2.autoMin}` },
+    ];
     const objetivos = {
-      og, hg, oe, he, matriz,
+      og, hg, oe, he, matriz, escalonada,
       vi: 'Agente de IA para QA (generador, automatizador, analizador de defectos, evaluador de requerimientos) + automatización Playwright / TypeScript en CI',
       vd: 'Eficiencia del proceso de pruebas: tiempo de diseño, tiempo de regresión, cobertura automatizada y DRE',
     };
 
     // ---------- Pendientes (se arman solos a partir de los null) ----------
-    const pendientes = [];
+    const pendientes = [`Reparto de los ${C.casosAuto} casos automatizados entre API y UI.`];
     if (!lb.regresionPeriodo) pendientes.push(`Fuente y periodo de los ${dias} días de regresión: ¿una regresión concreta o un promedio?, ¿de qué fechas?`);
     if (sup.ciclosRegresionAnio == null) pendientes.push('Cuántas regresiones se hacen al año (para el ahorro anual).');
     if (sup.costoIAMensual == null) pendientes.push('Costo mensual de la IA en la nube (para el costo neto).');
     if (!titulo.ok) pendientes.push(`El título tiene ${titulo.palabras} palabras (máximo ${titulo.max}).`);
     pendientes.push(...P.pendientesExtra);
 
-    return { P, X, C, titulo, realidad, lineaBase, causas, formulacion, justificacion, objetivos, pendientes };
+    // ---------- Correcciones aplicadas al Capítulo I (retroalimentación de la Asesoría 1) ----------
+    const correcciones = [];
+    const obs = (id) => (P.correcciones || []).find((c) => c.id === id);
+    if (obs('C1') && XA) {
+      const A = CALC.calcular(P, XA);
+      const o = obs('C1');
+      const fila = (seccion, cambio, antes, despues) => correcciones.push({ id: o.id, observacion: o.observacion, seccion, cambio, antes, despues });
+      fila('3 · 7', 'I1 · OE1 · HE1: tiempo de diseño de casos', `${h(A.hDisenoIA)} (−${pct(A.redDiseno)}); ${XA.esfuerzo.minDiseno} min por caso`, `${h(C.hDisenoIA)} (−${pct(C.redDiseno)}); ${e.minDiseno} min por caso`);
+      fila('3 · 7', 'I3 · OE2: casos automatizados', `${pct(A.pctAuto, 0)} (${A.casosAuto}/${A.casos})`, `${pct(C.pctAuto, 0)} (${C.casosAuto}/${C.casos})`);
+      fila('3 · 7', 'I2 · OE2 · HE2 · HG: tiempo de regresión', `≤ ${num(A.diasMeta, 1)} días (−${pct(A.redReg)})`, `≤ ${diasMetaTxt} días (−${pct(C.redReg)})`);
+      if (F2) fila('7', 'Meta progresiva de regresión', `≤ ${num(F2.dias)} día como pendiente sin plazo`, `Meta final escalonada, posterior al proyecto: ≤ ${num(F2.dias)} día (≥ ${F2.autoMin}/${C.casos} automatizados)`);
+      fila('6', 'Ahorro por ciclo de regresión', `${h(A.ahorroCicloH)} = ${$(A.ahorroCicloH * C.costo)}`, `${h(C.ahorroCicloH)} = ${$(C.ahorroCicloS)}`);
+      fila('6', 'Punto de equilibrio (PERT / paramétrica)', `${A.ciclosEquilibrioPert} / ${A.ciclosEquilibrioParam} ciclos`, `${C.ciclosEquilibrioPert} / ${C.ciclosEquilibrioParam} ciclos`);
+      if (C.ahorroAnualS != null) fila('6', 'Ahorro anual', $(A.ahorroAnualH * C.costo), $(C.ahorroAnualS));
+    }
+    if (obs('C2')) {
+      const o = obs('C2');
+      const nuevos = P.realidad.filter((n) => n.correccion === 'C2');
+      correcciones.push({ id: o.id, observacion: o.observacion, seccion: o.secciones, cambio: 'Impactos y barreras de la IA y la automatización en los equipos de calidad',
+        antes: 'Solo una barrera global (falta de estrategia de automatización)',
+        despues: nuevos.length ? `Nuevos bloques «${nuevos.map((n) => n.nivel).join('» y «')}» (${nuevos.reduce((s, n) => s + n.puntos.length, 0)} datos con fuente) y síntesis ampliada` : 'PENDIENTE: fuentes en revisión' });
+    }
+
+    return { P, X, C, titulo, realidad, lineaBase, causas, formulacion, justificacion, objetivos, pendientes, correcciones };
   }
 
   const API = { construir, aplicarCaso, CLAVES_PE };

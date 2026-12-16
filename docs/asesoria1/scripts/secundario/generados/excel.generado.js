@@ -2,7 +2,7 @@
 (function (root) {
   const EXCEL = {
     "fuente": "caso/Plan_Estimacion_QA.xlsx",
-    "leido": "2026-12-04",
+    "leido": "2026-12-15",
     "pert": {
       "proyecto": "Proyecto bancario - Registro en banca digital / Creación de cuentas / Transacciones",
       "actividades": [
@@ -139,8 +139,8 @@
     "esfuerzo": {
       "hu": 3,
       "casosPorHu": 20,
-      "minDiseno": 10,
-      "pctAutomatizar": 0.5,
+      "minDiseno": 14,
+      "pctAutomatizar": 0.3,
       "minAutomatizar": 90,
       "minEjecManual": 20,
       "ciclos": 2,

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reducción del tiempo de pruebas en los flujos críticos de banca digital de ParaBank mediante un agente de IA</title>
+<style>
+@page {
+  size: A4; margin: 26mm 22mm 22mm 22mm;
+  @top-left { content: "UTEC Posgrado"; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; font-weight: 700; color: #1d1d1b; vertical-align: bottom; padding-bottom: 5mm; }
+  @top-right { content: "AI Powered Quality Engineering · Proyecto Final"; font-family: Arial, Helvetica, sans-serif; font-size: 8pt; color: #7a7a7a; vertical-align: bottom; padding-bottom: 5mm; }
+  @bottom-right { content: counter(page); font-family: Arial, Helvetica, sans-serif; font-size: 8.5pt; color: #7a7a7a; }
+}
+@page :first { @top-left { content: none; } @top-right { content: none; } @bottom-right { content: none; } }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; -webkit-text-size-adjust: none; text-size-adjust: none; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.42; color: #2b2b2b; }
+p, li { text-align: justify; hyphens: auto; }
+p { margin: 0 0 6pt; }
+a { color: #127a8c; text-decoration: none; word-break: break-all; }
+strong { font-weight: 700; }
+
+/* Portada */
+.portada { height: 248mm; display: flex; flex-direction: column; break-after: page; }
+.marca { font-size: 26pt; color: #1d1d1b; letter-spacing: -.3pt; margin-top: 6mm; }
+.marca b { font-weight: 800; }
+.marca span { font-weight: 300; }
+.programa { margin-top: 42mm; color: #127a8c; font-weight: 700; font-size: 12pt; }
+.curso { font-size: 18pt; font-weight: 700; color: #4d4d4d; margin-top: 2pt; padding-bottom: 6pt; border-bottom: 3px solid #00d8f0; text-transform: uppercase; }
+.datos { margin-top: auto; margin-bottom: 40mm; font-size: 11pt; color: #4d4d4d; }
+.datos p { margin: 0 0 3pt; text-align: left; }
+.datos strong { color: #333; }
+
+/* Índice */
+.indice { break-after: page; }
+.indice .tit { font-size: 18pt; font-weight: 700; color: #4d4d4d; margin: 0 0 10pt; }
+.toc { display: flex; align-items: baseline; gap: 4pt; margin: 0 0 4pt; }
+.toc.n1 { padding-left: 14pt; }
+.toc i { flex: 1; border-bottom: 1.2px dotted #555; transform: translateY(-3pt); }
+.toc b { font-weight: 400; min-width: 12pt; text-align: right; }
+
+/* Títulos */
+h1 { font-size: 17pt; color: #4d4d4d; margin: 0 0 10pt; padding-bottom: 4pt; border-bottom: 3px solid #00d8f0; break-after: avoid; }
+
+h2 { font-size: 12.5pt; color: #127a8c; margin: 14pt 0 5pt; break-after: avoid; }
+h3 { font-size: 10.5pt; color: #2b2b2b; margin: 8pt 0 2pt; break-after: avoid; }
+.referencias { break-inside: avoid; }
+.anexo { margin-top: 16pt; }
+ul.izq li { text-align: left; }
+
+/* Listas */
+ul, ol { margin: 0 0 6pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+ol.ids { list-style: none; padding-left: 10pt; }
+
+/* Tablas (formato APA, cabecera celeste del formato UTEC) */
+.tabla-num { font-weight: 700; margin: 10pt 0 0; break-after: avoid; }
+.tabla-tit { font-style: italic; margin: 0 0 4pt; break-after: avoid; }
+table { width: 100%; border-collapse: collapse; font-size: 8.8pt; line-height: 1.3; margin: 0 0 8pt; }
+thead { display: table-header-group; }
+th { background: #00e1ff; color: #14303a; text-align: left; font-weight: 700; padding: 4pt 6pt; border: 1px solid #00c9e4; }
+td { padding: 4pt 6pt; border: 1px solid #d6d6d6; vertical-align: top; }
+td p, td li { text-align: left; }
+tr { break-inside: avoid; }
+td ul { margin: 0; padding-left: 12pt; }
+.c-lb td:nth-child(1) { width: 27%; } .c-lb td:nth-child(2) { width: 18%; }
+.c-ind td:nth-child(1) { width: 6%; } .c-ind td:nth-child(5) { width: 32%; }
+.c-arbol td { width: 33.3%; } .c-arbol td:nth-child(2) { vertical-align: middle; text-align: center; }
+.c-ishi td:nth-child(1) { width: 24%; }
+.c-eco td:nth-child(1) { width: 34%; } .c-eco td:nth-child(3) { width: 24%; }
+.c-matriz { font-size: 7.5pt; line-height: 1.22; }
+.c-corr { font-size: 8.5pt; } .c-corr td:nth-child(1) { width: 6%; } .c-corr td:nth-child(2) { width: 9%; }
+.c-esc { font-size: 9pt; } .c-esc td:nth-child(1) { width: 24%; } .c-esc td:nth-child(4) { width: 42%; }
+section.correcciones { break-after: page; }
+.c-matriz td, .c-matriz th { padding: 3pt 4pt; }
+.nota { font-size: 9pt; color: #555; }
+.ref { padding-left: 24pt; text-indent: -24pt; text-align: left; margin-bottom: 5pt; }
+
+.toc.n2 { padding-left: 28pt; }
+h1.cap2 { break-before: page; }
+h4 { font-size: 10.5pt; color: #127a8c; margin: 9pt 0 3pt; font-style: italic; break-after: avoid; }
+p.def { font-style: italic; color: #555; }
+.c-ant { font-size: 8pt; } .c-ant td:nth-child(1) { width: 15%; } .c-ant td:nth-child(6) { width: 25%; } .c-ant td:nth-child(7) { width: 7%; }
+.c-bases { font-size: 8pt; } .c-bases td:nth-child(1) { width: 6%; } .c-bases td:nth-child(2) { width: 21%; } .c-bases td:nth-child(4), .c-bases td:nth-child(5) { width: 8%; } .c-bases td:nth-child(6) { width: 21%; }
+.term { margin: 0 0 5pt; }
+</style>
+</head>
+<body>
+
+<section class="portada">
+  <div class="marca"><b>UTEC</b> <span>Posgrado</span></div>
+  <div class="programa">PROGRAMA</div>
+  <div class="curso">AI Powered Quality Engineering</div>
+  <div class="datos">
+    <p><strong>Título:</strong> Reducción del tiempo de pruebas en los flujos críticos de banca digital de ParaBank mediante un agente de IA</p>
+    <p><strong>Autores:</strong> Jean Claude Ezquerra Ferruzo y Javier Loarte Leiva</p>
+    <p><strong>Área y organización:</strong> Banca digital · ParaBank (caso de estudio)</p>
+    <p><strong>Sistema bajo prueba:</strong> ParaBank (banco demo de Parasoft), tipo web y API</p>
+    <p><strong>Docente asesor:</strong> Jorge Paz</p>
+    <p><strong>Lugar y fecha:</strong> Lima, 15 de diciembre de 2026</p>
+  </div>
+</section>
+
+<section class="indice">
+  <div class="tit">Contenido</div>
+<div class="toc n0"><span>Correcciones aplicadas al Capítulo I</span><i></i><b>3</b></div>
+<div class="toc n0"><span>Capítulo I · Realidad problemática</span><i></i><b>4</b></div>
+<div class="toc n1"><span>1.1 Descripción de la realidad problemática</span><i></i><b>4</b></div>
+<div class="toc n1"><span>1.2 Evidencias y línea base</span><i></i><b>5</b></div>
+<div class="toc n1"><span>1.3 Causas y consecuencias</span><i></i><b>7</b></div>
+<div class="toc n1"><span>1.4 Formulación del problema</span><i></i><b>7</b></div>
+<div class="toc n1"><span>1.5 Justificación</span><i></i><b>8</b></div>
+<div class="toc n1"><span>1.6 Delimitación y viabilidad</span><i></i><b>8</b></div>
+<div class="toc n1"><span>1.7 Objetivos</span><i></i><b>9</b></div>
+<div class="toc n1"><span>1.8 Hipótesis</span><i></i><b>9</b></div>
+<div class="toc n0"><span>Capítulo II · Marco teórico</span><i></i><b>11</b></div>
+<div class="toc n1"><span>2.1 Antecedentes</span><i></i><b>11</b></div>
+<div class="toc n2"><span>2.1.1 Antecedentes internacionales</span><i></i><b>11</b></div>
+<div class="toc n2"><span>2.1.2 Antecedentes nacionales y latinoamericanos</span><i></i><b>12</b></div>
+<div class="toc n1"><span>2.2 Bases teóricas</span><i></i><b>13</b></div>
+<div class="toc n2"><span>2.2.1 Variable independiente</span><i></i><b>14</b></div>
+<div class="toc n2"><span>2.2.2 Variable dependiente</span><i></i><b>15</b></div>
+<div class="toc n1"><span>2.3 Definición de términos</span><i></i><b>17</b></div>
+<div class="toc n0"><span>Referencias</span><i></i><b>19</b></div>
+<div class="toc n0"><span>Anexo · Matriz de consistencia</span><i></i><b>21</b></div>
+</section>
+
+<section class="correcciones">
+<h1>Correcciones aplicadas al Capítulo I</h1>
+<p>Observaciones del asesor a la entrega de la Asesoría 1 y cambios realizados en este documento:</p>
+<ul class=""><li><strong>C1.</strong> Mantener metas de tiempo conservadoras y progresivas: 30 % como primera meta en diseño de casos y en automatización.</li><li><strong>C2.</strong> Indicar qué otros impactos genera la integración de IA en los equipos de calidad y los impedimentos reales para que no todos usen automatización o IA.</li></ul>
+<p class="tabla-num">Tabla 1</p><p class="tabla-tit">Correcciones aplicadas al Capítulo I</p>
+<table class="c-corr"><thead><tr><th>Obs.</th><th>Sección</th><th>Qué cambió</th><th>Antes (entrega de la Asesoría 1)</th><th>Ahora (corregido)</th></tr></thead>
+<tbody><tr><td><strong>C1</strong></td><td>3 · 7</td><td>I1 · OE1 · HE1: tiempo de diseño de casos</td><td>10 h (−50 %); 10 min por caso</td><td><strong>14 h (−30 %); 14 min por caso</strong></td></tr>
+<tr><td><strong>C1</strong></td><td>3 · 7</td><td>I3 · OE2: casos automatizados</td><td>50 % (30/60)</td><td><strong>30 % (18/60)</strong></td></tr>
+<tr><td><strong>C1</strong></td><td>3 · 7</td><td>I2 · OE2 · HE2 · HG: tiempo de regresión</td><td>≤ 2,1 días (−47,5 %)</td><td><strong>≤ 2,9 días (−27,5 %)</strong></td></tr>
+<tr><td><strong>C1</strong></td><td>7</td><td>Meta progresiva de regresión</td><td>≤ 1 día como pendiente sin plazo</td><td><strong>Meta final escalonada, posterior al proyecto: ≤ 1 día (≥ 47/60 automatizados)</strong></td></tr>
+<tr><td><strong>C1</strong></td><td>6</td><td>Ahorro por ciclo de regresión</td><td>9,5 h = S/ 427,50</td><td><strong>5,5 h = S/ 247,50</strong></td></tr>
+<tr><td><strong>C1</strong></td><td>6</td><td>Punto de equilibrio (PERT / paramétrica)</td><td>7 / 5 ciclos</td><td><strong>12 / 5 ciclos</strong></td></tr>
+<tr><td><strong>C1</strong></td><td>6</td><td>Ahorro anual</td><td>S/ 11 115,00</td><td><strong>S/ 6 435,00</strong></td></tr>
+<tr><td><strong>C2</strong></td><td>2</td><td>Impactos y barreras de la IA y la automatización en los equipos de calidad</td><td>Solo una barrera global (falta de estrategia de automatización)</td><td><strong>Nuevos bloques «Impactos y barreras de la IA · Latinoamérica» y «Impactos y barreras de la IA · Perú» (10 datos con fuente) y síntesis ampliada</strong></td></tr></tbody></table>
+</section>
+
+<h1>Capítulo I · Realidad problemática</h1>
+
+<h2>1.1 Descripción de la realidad problemática</h2>
+<h3>Global</h3><ul class=""><li><strong>US$ 2,41 billones</strong> costo estimado del software de mala calidad en EE. UU. en 2022 (Krasner, 2022).</li><li><strong>68 %</strong> de las organizaciones ya usa IA generativa en ingeniería de calidad o tiene hoja de ruta tras un piloto (34 % + 34 %; encuesta a 1 775 profesionales de 33 países) (Capgemini, Sogeti y OpenText, 2024).</li><li><strong>72 %</strong> reporta una automatización de pruebas más rápida gracias a la IA generativa (Capgemini, Sogeti y OpenText, 2024).</li><li><strong>57 %</strong> señala la falta de una estrategia integral de automatización como barrera (Capgemini, Sogeti y OpenText, 2024).</li></ul>
+<h3>Nacional (Perú)</h3><ul class=""><li><strong>72 %</strong> de las transacciones se hizo por banca móvil e internet en junio de 2024 (570 millones), frente al 13 % (14 millones) de enero de 2019 (SBS, 2024, con datos de ASBANC).</li><li><strong>+45,8 %</strong> creció el número de pagos digitales por adulto: de 442 en 2024 a 655 en 2025 (BCRP, 2026).</li></ul>
+<h3>Impactos y barreras de la IA · Latinoamérica</h3><ul class=""><li><strong>9,06 %</strong> de las empresas usa IA, frente a 20,21 % en los países de la OCDE (2025; estimación para 17 países): una brecha mayor al 100 % (Jung, Katz y Valencia, 2026).</li><li><strong>~80 %</strong> de las empresas ya usa herramientas de IA, pero solo el 23 % obtiene réditos económicos y apenas el 6 % aprecia un impacto significativo (Cawich, Jiménez Gallardo y Sosa Lagunes, 2026).</li><li><strong>26–38 %</strong> de los empleos está expuesto a la IA generativa; entre el 8 y el 14 % se transformaría con mejora de productividad y entre el 2 y el 5 % está en riesgo de automatización total (Gmyrek, Winkler y Garganta, 2024).</li><li><strong>~17 millones</strong> de empleos —hasta la mitad de los que podrían ganar productividad con IA generativa— están frenados por brechas de acceso digital e infraestructura (Gmyrek, Winkler y Garganta, 2024).</li><li><strong>75 %</strong> de los profesionales de tecnología encuestados no realiza todas las pruebas necesarias y el 70 % de las empresas tuvo retrasos en sus proyectos por esa falta de pruebas (encuesta de 2025, 10 países) (Tricentis, 2025).</li></ul>
+<h3>Impactos y barreras de la IA · Perú</h3><ul class=""><li><strong>18 %</strong> de las empresas señala la falta de una estrategia clara de adopción de IA como principal obstáculo, seguida de la escasez de talento y habilidades técnicas (14 %) y la falta de modelos de gobernanza (14 %) (Deloitte, 2026).</li><li><strong>31 %</strong> de las organizaciones señala la disponibilidad de datos de calidad como freno; el 21 %, los presupuestos limitados; el 14 %, el desconocimiento de la tecnología, y otro 14 %, la falta de confianza (Deloitte, 2026).</li><li><strong>53 %</strong> de las brechas para adoptar IA en directorios y alta gerencia se explica por falta de know-how; le siguen los recursos (21 %), la gobernanza y control (14 %) y la resistencia al cambio (12 %) (EY Perú, 2026b).</li><li><strong>68 %</strong> de los miembros de directorio y alta gerencia no ha recibido capacitación en IA, aunque el 97 % quiere aprender más y el 78 % afirma que la IA mejora sus decisiones (EY Perú, 2026a).</li><li><strong>55 %</strong> de las grandes empresas teme no tener las habilidades para trabajar con IA y el 40 % teme perder datos o propiedad intelectual (IDC; 320 organizaciones de Argentina, Chile, Colombia y Perú) (Microsoft, 2024).</li></ul>
+<h3>Organización (ParaBank)</h3><ul class=""><li><strong>100 %</strong> de los 60 casos de prueba de los 3 flujos críticos se ejecuta manualmente (propuesta del caso del equipo).</li><li><strong>4 días</strong> dura cada ciclo de regresión (propuesta del caso del equipo).</li><li><strong>0 %</strong> de automatización y sin uso de IA en el proceso de pruebas (propuesta del caso del equipo).</li></ul>
+<p>El canal digital ya concentra la operación bancaria y la industria usa IA para acelerar sus pruebas, pero en la región la adopción efectiva es baja (9,06 % de empresas frente a 20,21 % en la OCDE) y pocas obtienen resultados (23 %). En Perú, las barreras más citadas son la falta de estrategia, de talento y de presupuesto. ParaBank refleja ese patrón: sin estrategia de automatización ni uso de IA, los 3 flujos críticos dependen de una <strong>regresión manual de 4 días</strong>, lo que retrasa las salidas y deja pasar defectos.</p>
+<p>Con este propósito se propone un agente de IA para QA que cumple 4 funciones —generador de casos, automatizador de casos de pruebas, analizador de defectos y evaluador de requerimientos— junto con la automatización de los casos en Playwright + TypeScript ejecutada en GitHub Actions. Todo lo que genera la IA pasa por revisión humana antes de usarse.</p>
+
+<h2>1.2 Evidencias y línea base</h2>
+<p>La línea base describe el proceso actual de pruebas de los 3 flujos críticos; las cifras de esfuerzo provienen del plan de estimación del equipo. Los indicadores de la Tabla 3 permiten comparar el antes (pre-test) y el después (post-test) de la intervención.</p>
+<p class="tabla-num">Tabla 2</p><p class="tabla-tit">Línea base del proceso de pruebas de ParaBank (pre-test)</p>
+<table class="c-lb"><thead><tr><th>Indicador</th><th>Valor actual</th><th>Fuente</th><th>Periodo</th></tr></thead>
+<tbody><tr><td><strong>Tiempo de regresión</strong></td><td>4 días</td><td>Propuesta del caso del equipo</td><td>Un ciclo de regresión completo (dato del equipo, 03/12/2026)</td></tr>
+<tr><td><strong>Flujos críticos</strong></td><td>3</td><td>Plan de pruebas del equipo</td><td>—</td></tr>
+<tr><td><strong>Historias de usuario (HU) en el alcance</strong></td><td>3</td><td>Plan de estimación QA, hoja «Esfuerzo de pruebas»</td><td>—</td></tr>
+<tr><td><strong>Casos de prueba</strong></td><td>3 × 20 = 60</td><td>Plan de estimación QA, hoja «Esfuerzo de pruebas»</td><td>—</td></tr>
+<tr><td><strong>% de casos automatizados</strong></td><td>0 %</td><td>Propuesta del caso del equipo</td><td>—</td></tr>
+<tr><td><strong>Diseño de casos sin IA</strong></td><td>60 × 20 min = 20 h</td><td>Plan de estimación QA, hoja «Esfuerzo de pruebas» («Sin IA suele ser ~20»); referencia de clase</td><td>—</td></tr>
+<tr><td><strong>Ejecución manual de 1 ciclo</strong></td><td>60 × 20 min = 20 h</td><td>Plan de estimación QA, hoja «Esfuerzo de pruebas»</td><td>—</td></tr>
+<tr><td><strong>Defectos esperados</strong></td><td>40 pts × 0,6 = 24</td><td>Plan de estimación QA, hoja «Defectos esperados»</td><td>—</td></tr>
+<tr><td><strong>Costo por hora</strong></td><td>S/ 45,00</td><td>Acuerdo del equipo (03/12/2026)</td><td>—</td></tr></tbody></table>
+<p class="tabla-num">Tabla 3</p><p class="tabla-tit">Indicadores de resultado: línea base, meta y cálculo</p>
+<table class="c-ind"><thead><tr><th>ID</th><th>Indicador</th><th>Línea base</th><th>Meta</th><th>Cálculo</th><th>Instrumento</th></tr></thead>
+<tbody><tr><td><strong>I1</strong></td><td>Tiempo de diseño de casos</td><td>20 h</td><td>14 h (−30 %)</td><td>60 × 14 min ÷ 60 = 14 h; reducción (20 − 14) / 20 = 30 %</td><td>Hoja de tiempos + checklist de revisión</td></tr>
+<tr><td><strong>I2</strong></td><td>Tiempo del ciclo de regresión</td><td>4 días (20 h de esfuerzo)</td><td>≤ 2,9 días (−27,5 %)</td><td>42 manuales × 20 min ÷ 60 + corrida en CI 0,5 h (SUPUESTO) = 14,5 h; reducción (20 − 14,5) / 20 = 27,5 %; en días 4 × 14,5 / 20 = 2,9</td><td>Reportes de Playwright / GitHub Actions + hoja de tiempos</td></tr>
+<tr><td><strong>I3</strong></td><td>Cobertura automatizada</td><td>0 %</td><td>30 % (18/60)</td><td>60 × 30 % = 18 casos</td><td>Reporte de Playwright</td></tr>
+<tr><td><strong>I4</strong></td><td>Eficiencia de detección (DRE)</td><td>sin dato</td><td>≥ 90 %</td><td>defectos antes de producción / defectos totales × 100; esperado 21,6 de 24 (escape 2,4)</td><td>Registro de defectos</td></tr>
+<tr><td><strong>I5</strong></td><td>Casos de IA aceptados en revisión</td><td>sin dato</td><td>≥ 80 % (SUPUESTO)</td><td>casos aceptados / casos generados por IA × 100</td><td>Checklist de revisión</td></tr></tbody></table>
+<p class="nota">Un ciclo manual de 20 h repartido en 4 días implica 5 h de regresión por día. La meta en días es proporcional, así que no depende de ese dato. SUPUESTO: valor propuesto por el equipo, a validar durante la intervención.</p>
+
+<h2>1.3 Causas y consecuencias</h2>
+<p class="tabla-num">Tabla 4</p><p class="tabla-tit">Causas, problema central y efectos (árbol de problemas)</p>
+<table class="c-arbol"><thead><tr><th>Causas</th><th>Problema central</th><th>Efectos</th></tr></thead>
+<tbody><tr><td><ul class=""><li>Ejecución 100 % manual de los 60 casos</li><li>Sin framework de automatización ni integración continua (CI)</li><li>Diseño de casos manual, sin apoyo de IA</li><li>Historias de usuario sin evaluación sistemática de requerimientos</li><li>Datos de prueba creados a mano</li></ul></td><td><strong>Proceso de pruebas manual y lento en los flujos críticos de ParaBank</strong></td><td><ul class=""><li>Regresión de 4 días por ciclo</li><li>Salidas más lentas en el canal digital</li><li>Defectos que escapan a producción</li><li>Mayor esfuerzo y costo por ciclo de pruebas</li></ul></td></tr></tbody></table>
+<p>El diagrama de Ishikawa ordena las causas por categoría (6M):</p>
+<p class="tabla-num">Tabla 5</p><p class="tabla-tit">Diagrama de Ishikawa (6M) del efecto «Regresión manual de 4 días»</p>
+<table class="c-ishi"><thead><tr><th>Categoría</th><th>Causas</th></tr></thead>
+<tbody><tr><td><strong>Método</strong></td><td>Regresión manual completa en cada ciclo · Sin priorización por riesgo · HU sin evaluación de requerimientos</td></tr>
+<tr><td><strong>Mano de obra</strong></td><td>Equipo de 2 personas · Curva de aprendizaje en Playwright + TS</td></tr>
+<tr><td><strong>Máquinas / herramientas</strong></td><td>Sin framework de automatización · Sin CI (GitHub Actions) · Sin IA en el proceso</td></tr>
+<tr><td><strong>Materiales / datos</strong></td><td>Datos de prueba manuales · Colisión de datos en ambiente compartido</td></tr>
+<tr><td><strong>Medición</strong></td><td>Sin histórico de tiempos ni defectos · Sin indicador DRE</td></tr>
+<tr><td><strong>Medio ambiente</strong></td><td>Ambiente público sin SLA · Presión por entregas rápidas</td></tr></tbody></table>
+
+<h2>1.4 Formulación del problema</h2>
+<p><strong>Problema general:</strong> ¿En qué medida la implementación de un agente de IA, con automatización en Playwright + TypeScript, reduce el tiempo de diseño y ejecución de pruebas en los flujos críticos de banca digital de ParaBank?</p>
+<p><strong>Problemas específicos:</strong></p>
+<ol class="ids"><li><strong>PE1:</strong> ¿En qué medida el agente generador de casos y evaluador de requerimientos reduce el tiempo de diseño de casos de prueba?</li><li><strong>PE2:</strong> ¿En qué medida la automatización de casos con Playwright y GitHub Actions reduce el tiempo del ciclo de regresión?</li><li><strong>PE3:</strong> ¿En qué medida el agente analizador de defectos mejora la eficiencia de detección de defectos (DRE) antes de producción?</li></ol>
+
+<h2>1.5 Justificación</h2>
+<p><strong>Práctica:</strong> Deja una suite reutilizable de <strong>60 casos</strong> (18 automatizados en CI) para los 3 flujos críticos y un agente de IA aplicable a nuevos flujos; reduce la dependencia de la ejecución manual.</p>
+<p><strong>Metodológica:</strong> Propone un proceso replicable —la IA genera, una persona revisa, Playwright automatiza y GitHub Actions ejecuta— medido con indicadores (I1–I5) y controlado con PERT y valor ganado (SPI / CPI).</p>
+<p><strong>Económica:</strong> Cada ciclo de regresión ahorra <strong>5,5 h = S/ 247,50</strong>; la inversión en automatización se recupera en <strong>12 ciclos</strong> (PERT) o 5 (paramétrica).</p>
+<p class="tabla-num">Tabla 6</p><p class="tabla-tit">Justificación económica</p>
+<table class="c-eco"><thead><tr><th>Concepto</th><th>Cálculo</th><th>Resultado</th></tr></thead>
+<tbody><tr><td>Costo por hora</td><td>Acuerdo del equipo (03/12/2026)</td><td><strong>S/ 45,00</strong></td></tr>
+<tr><td>Ahorro por ciclo de regresión</td><td>(20 − 14,5) h × S/ 45,00</td><td><strong>5,5 h = S/ 247,50</strong></td></tr>
+<tr><td>Ahorro en diseño de casos (una vez)</td><td>(20 − 14) h × S/ 45,00</td><td><strong>6 h = S/ 270,00</strong></td></tr>
+<tr><td>Inversión en automatización (PERT)</td><td>65,33 h × S/ 45,00</td><td><strong>S/ 2 940,00</strong></td></tr>
+<tr><td>Punto de equilibrio (PERT)</td><td>65,33 / 5,5 = 11,9</td><td><strong>12 ciclos de regresión</strong></td></tr>
+<tr><td>Inversión en automatización (paramétrica)</td><td>27 h × S/ 45,00</td><td><strong>S/ 1 215,00</strong></td></tr>
+<tr><td>Punto de equilibrio (paramétrica)</td><td>27 / 5,5 = 4,9</td><td><strong>5 ciclos de regresión</strong></td></tr>
+<tr><td>Costo del proyecto (PERT)</td><td>E = 159,58 h · E + 2σ = 173,08 h</td><td><strong>S/ 7 181,25 – S/ 7 788,56</strong></td></tr>
+<tr><td>Ahorro anual</td><td>5,5 h × 26 ciclos</td><td><strong>S/ 6 435,00</strong></td></tr></tbody></table>
+<p><strong>Social y ética:</strong></p>
+<ul class=""><li>Solo datos sintéticos; nunca datos reales de clientes, en línea con la Ley N.° 29733 de Protección de Datos Personales.</li><li>Ningún secreto en el repositorio ni en los prompts (se usan GitHub Secrets).</li><li>Revisión humana obligatoria de todo lo que genere la IA; el uso de IA se declara en cada entregable.</li><li>Uso responsable del ambiente público: sin pruebas de carga ni de seguridad intrusivas.</li></ul>
+
+<h2>1.6 Delimitación y viabilidad</h2>
+<ul class="izq"><li><strong>Espacial:</strong> Sistema ParaBank, ambiente público de pruebas (https://parabank.parasoft.com/parabank/), en web y API, con los perfiles cliente nuevo y cliente registrado (el perfil administrador queda fuera). Flujos críticos: (1) registro de cliente en banca digital web; (2) apertura / creación de cuentas; (3) transferencias entre cuentas del mismo banco.</li><li><strong>Temporal:</strong> línea base (pre-test): situación al 03/12/2026 (un ciclo de regresión completo, dato del equipo); intervención: 07/12/2026 – 15/01/2027 (6 semanas, 30 días laborables); post-test: medición de los indicadores I1 – I5 al cierre de la intervención, antes de la entrega final del 13/01/2027.</li><li><strong>Conceptual:</strong> entran pruebas funcionales de UI (E2E) y de API de los flujos críticos, automatización con Playwright + TypeScript ejecutada en GitHub Actions y medición de tiempos de respuesta de la API con baja concurrencia. Quedan fuera: pruebas de carga y estrés, de seguridad y visuales; otros módulos de ParaBank; datos reales de clientes.</li><li><strong>Viabilidad:</strong> ambiente público sin autorización requerida, datos sintéticos generados por el equipo e IA en la nube (Claude / Gemini). Capacidad del equipo: 32 h/semana (2 integrantes) × 6 semanas = 192 h, frente a un esfuerzo estimado PERT E + 2σ = 173,08 h (E = 159,58 h, σ = 6,75 h); margen 18,92 h.</li></ul>
+
+<h2>1.7 Objetivos</h2>
+<p><strong>Objetivo general:</strong> Reducir el tiempo de diseño y ejecución de pruebas de los 3 flujos críticos de banca digital de ParaBank mediante un agente de IA con automatización en Playwright + TypeScript.</p>
+<p><strong>Objetivos específicos:</strong></p>
+<ol class="ids"><li><strong>OE1:</strong> Reducir el tiempo de diseño de casos de 20 h a 14 h (−30 %).</li><li><strong>OE2:</strong> Automatizar el 30 % de los casos (18/60) y reducir la regresión de 4 a ≤ 2,9 días.</li><li><strong>OE3:</strong> Alcanzar una eficiencia de detección de defectos (DRE) ≥ 90 %.</li></ol>
+<p>La meta del proyecto es conservadora; la reducción a la meta final se plantea de forma escalonada, después del proyecto:</p>
+<p class="tabla-num">Tabla 7</p><p class="tabla-tit">Metas escalonadas de regresión</p>
+<table class="c-esc"><thead><tr><th>Etapa</th><th>Casos automatizados</th><th>Regresión</th><th>Cálculo</th></tr></thead>
+<tbody><tr><td><strong>Meta 1 · este proyecto (conservadora)</strong></td><td>30 % (18/60)</td><td><strong>≤ 2,9 días (−27,5 %)</strong></td><td>42 manuales × 20 min ÷ 60 + 0,5 h de CI = 14,5 h; 4 × 14,5 / 20 = 2,9 días</td></tr>
+<tr><td><strong>Meta final (posterior al proyecto)</strong></td><td>≥ 78 % (47/60)</td><td><strong>≤ 1 día (−75 %)</strong></td><td>1 día = 20 / 4 × 1 = 5 h; manuales ≤ (5 − 0,5) × 60 / 20 = 13,5 → 13; automatizados ≥ 60 − 13 = 47</td></tr></tbody></table>
+
+<h2>1.8 Hipótesis</h2>
+<p><strong>Hipótesis general:</strong> La implementación del agente de IA con automatización reduce el tiempo de regresión en al menos <strong>27,5 %</strong> (de 4 a ≤ 2,9 días) y el de diseño en al menos <strong>30 %</strong>.</p>
+<p><strong>Hipótesis específicas:</strong></p>
+<ol class="ids"><li><strong>HE1:</strong> El generador de casos reduce el tiempo de diseño en al menos 30 %, con ≥ 80 % de casos aceptados en revisión.</li><li><strong>HE2:</strong> Con 18 de 60 casos ejecutados en CI, el ciclo de regresión baja al menos 27,5 %.</li><li><strong>HE3:</strong> El analizador de defectos permite alcanzar una DRE ≥ 90 % (21,6 de 24 defectos esperados).</li></ol>
+<p><strong>Variables:</strong></p>
+<ul class=""><li><strong>Variable independiente (VI):</strong> Agente de IA para QA (generador, automatizador, analizador de defectos, evaluador de requerimientos) + automatización Playwright / TypeScript en CI.</li><li><strong>Variable dependiente (VD):</strong> Eficiencia del proceso de pruebas: tiempo de diseño, tiempo de regresión, cobertura automatizada y DRE.</li></ul>
+<h1 class="cap2">Capítulo II · Marco teórico</h1>
+
+<h2>2.1 Antecedentes</h2>
+<p>Se revisaron antecedentes publicados entre 2021 y 2026 sobre tres temas: (T1) automatización de pruebas web o API (Playwright, Selenium, Cypress), (T2) reducción del tiempo de pruebas o de regresión con automatización o integración continua (CI) y (T3) pruebas de software en banca o fintech. Se seleccionaron 8: 5 internacionales y 3 nacionales o latinoamericanos, entre tesis y artículos.</p>
+<h3>2.1.1 Antecedentes internacionales</h3>
+<p>Moń y Pańczyk (2025), en un artículo publicado en el Journal of Computer Sciences Institute (Polonia), compararon tres herramientas de automatización de pruebas web —Playwright, Cypress y Selenium— para determinar cuál es más eficiente. Diseñaron un experimento con 10 casos de prueba sobre una aplicación de comercio electrónico de código abierto; ejecutaron cada caso 10 veces con cada herramienta y midieron el tiempo de ejecución y el consumo de CPU y de memoria RAM. Playwright fue la herramienta más rápida en más de la mitad de los casos y la que mostró mayor eficacia y flexibilidad; Selenium consumió menos memoria. <strong>Relación con el proyecto:</strong> Respalda la elección de Playwright con TypeScript para automatizar los 18 casos del proyecto.</p>
+<p>Ferreira et al. (2025), en un artículo de la IEEE/ACM International Conference on Automation of Software Test (Portugal), evaluaron en un caso industrial la generación de pruebas de aceptación ejecutables con un gran modelo de lenguaje (GPT-4 Turbo), que pasa de historias de usuario a escenarios Gherkin y de estos a scripts en Cypress con TypeScript. El estudio se realizó en Critical TechWorks, empresa del sector automotriz, con dos herramientas (AutoUAT y Test Flow); se midió su uso real y se encuestó a los usuarios. Los usuarios consideraron útiles el 95 % de los escenarios generados por AutoUAT y el 92 % de los casos generados por Test Flow; el 60 % de los scripts generados se usó sin modificaciones. <strong>Relación con el proyecto:</strong> Es el referente más cercano al agente generador y automatizador del proyecto: la IA acelera el diseño de casos y de scripts, pero una parte de lo generado necesita revisión humana, lo que sustenta la revisión obligatoria y la meta de aceptación de casos generados por IA (≥ 80 %).</p>
+<p>Elsner et al. (2022), en un artículo de la International Conference on Software Engineering, área de práctica (Alemania), propusieron seleccionar las pruebas de regresión que se ejecutan en integración continua (CI) según las dependencias del sistema de construcción, en una base de código Java y C/C++ de más de 13 millones de líneas de la empresa IVU Traffic Technologies. Evaluaron la técnica sobre 397 pull requests de la empresa, que suman unos 2700 commits. Excluyeron con seguridad hasta el 75 % de las pruebas en promedio, ahorraron el 72 % del tiempo de pruebas y redujeron hasta en un 63 % el tiempo total del pipeline de CI. <strong>Relación con el proyecto:</strong> Muestra que ejecutar la regresión en CI reduce su duración en una proporción mayor que la meta 1 del proyecto (−27,5 %), lo que respalda que esa meta es conservadora.</p>
+<p>Kinsman et al. (2021), en un artículo de la International Conference on Mining Software Repositories (Australia y Estados Unidos), estudiaron cómo usan los desarrolladores GitHub Actions para automatizar sus flujos de trabajo y qué efecto tiene su adopción en los proyectos. Analizaron 416 266 repositorios de GitHub, revisaron 209 issues sobre la herramienta y aplicaron un diseño de regresión discontinua en 926 proyectos. Al momento del estudio, solo el 0,7 % de los repositorios había adoptado GitHub Actions; tras adoptarla aumentó el número mensual de pull requests rechazados y disminuyó el de commits por pull request aceptado. <strong>Relación con el proyecto:</strong> Sustenta el uso de GitHub Actions para ejecutar los casos automatizados en cada cambio y advierte que su adopción modifica el flujo de trabajo del equipo.</p>
+<p>Xue et al. (2024), en un artículo del ACM SIGSOFT International Symposium on Software Testing and Analysis (China), propusieron LLM4Fin, un enfoque que genera de forma automática casos de prueba de aceptación para software FinTech a partir de reglas de negocio escritas en lenguaje natural. Combinaron modelos de lenguaje ajustados con generación algorítmica de escenarios y evaluaron el enfoque en un sistema real de negociación bursátil (Guotai Junan Securities), en comparación con ChatGPT y con ingenieros de pruebas con experiencia. Alcanzó hasta 98,18 % de cobertura de escenarios de negocio, con una mejora promedio de 20 % a 110 %, y hasta 93,72 % de cobertura de código; además, redujo el tiempo de generación de 20 minutos a 7 segundos. <strong>Relación con el proyecto:</strong> Confirma que, en el sector financiero, un agente basado en LLM puede reducir el tiempo de diseño de casos sin perder cobertura, lo que respalda la meta de diseño del proyecto (20 h → 14 h, −30 %).</p>
+<h3>2.1.2 Antecedentes nacionales y latinoamericanos</h3>
+<p>Tataje Tipacti (2025), en su tesis de título profesional en la Universidad Nacional San Luis Gonzaga (Perú), desarrolló e implementó un sistema automatizado de certificación de pruebas de software para mejorar la eficiencia y la cobertura en un banco que opera en un entorno multicanal. Siguió un enfoque mixto con diseño pre-experimental y utilizó XRAY (Jira) con marcos de automatización basados en Selenium, Appium y Cucumber. Obtuvo una reducción del 50 % en el tiempo de ejecución de pruebas frente al método manual, además de mejor trazabilidad y menos fallos en producción. <strong>Relación con el proyecto:</strong> Es el antecedente más cercano por sector y problema (pruebas bancarias manuales y lentas); su reducción del 50 % supera la meta 1 del proyecto (−27,5 % en la regresión) y la disminución de fallos en producción se relaciona con la meta de eficiencia de detección de defectos (DRE ≥ 90 %).</p>
+<p>Huayta Ormeño (2025), en su tesis de título profesional en la Universidad Nacional San Luis Gonzaga (Perú), evaluó la automatización en el aseguramiento de la calidad de los flujos de productos de empresas financieras durante 2024. Realizó una investigación aplicada tecnológica, cuantitativa, no experimental, transversal y prospectiva, en la que automatizó flujos como el del préstamo personal con Selenium, Serenity y Cucumber. Logró un ahorro de tiempo promedio de 20 minutos por flujo, además de mejoras en la cobertura y en la precisión de las pruebas. <strong>Relación con el proyecto:</strong> Respalda que automatizar por flujo de negocio, como los 3 flujos críticos de ParaBank, reduce el tiempo de ejecución y aumenta la cobertura automatizada.</p>
+<p>Riquelmo et al. (2026), en un artículo del Simpósio Brasileiro de Testes de Software Sistemático e Automatizado (Brasil), migraron la automatización de pruebas móviles de una institución financiera pública de Brasil desde servidores Windows a Linux para hacerla escalable. Realizaron un estudio de caso con Selenium Grid, Appium y pipelines de CI/CD en Jenkins, con ejecución paralela y distribuida. Reportaron una reducción del 40 % en el tiempo de ejecución, un aumento del 25 % en la cobertura de pruebas funcionales y un ciclo de retroalimentación más corto. <strong>Relación con el proyecto:</strong> Confirma en la banca latinoamericana que la ejecución automatizada en pipelines de CI reduce el tiempo y aumenta la cobertura, con una reducción mayor que la meta 1 del proyecto (−27,5 %); el proyecto aplica el mismo principio con GitHub Actions.</p>
+<p>La Tabla 8 resume los antecedentes por tema, herramienta, resultado y objetivo específico (OE) relacionado.</p>
+<p class="tabla-num">Tabla 8</p><p class="tabla-tit">Síntesis de los antecedentes</p>
+<table class="c-ant"><thead><tr><th>Antecedente</th><th>Ámbito</th><th>Tipo</th><th>Temas</th><th>Herramientas</th><th>Resultado principal</th><th>OE</th></tr></thead>
+<tbody><tr><td><strong>Moń y Pańczyk (2025)</strong></td><td>Internacional · Polonia</td><td>Artículo</td><td>T1</td><td>Playwright, Cypress, Selenium</td><td>Playwright fue el más rápido en más de la mitad de los 10 casos</td><td>OE2</td></tr>
+<tr><td><strong>Ferreira et al. (2025)</strong></td><td>Internacional · Portugal</td><td>Artículo de congreso</td><td>T1</td><td>Cypress, TypeScript, LLM (GPT-4 Turbo)</td><td>92 % – 95 % de los casos generados se consideraron útiles; 60 % de los scripts se usó sin cambios</td><td>OE1, OE2</td></tr>
+<tr><td><strong>Elsner et al. (2022)</strong></td><td>Internacional · Alemania</td><td>Artículo de congreso</td><td>T2</td><td>Integración continua, Selección de pruebas de regresión</td><td>−72 % de tiempo de pruebas y hasta −63 % de tiempo del pipeline de CI</td><td>OE2</td></tr>
+<tr><td><strong>Kinsman et al. (2021)</strong></td><td>Internacional · Australia y Estados Unidos</td><td>Artículo de congreso</td><td>T2</td><td>GitHub Actions</td><td>La adopción de GitHub Actions cambia el flujo de trabajo de los pull requests</td><td>OE2</td></tr>
+<tr><td><strong>Xue et al. (2024)</strong></td><td>Internacional · China</td><td>Artículo de congreso</td><td>T3</td><td>LLM ajustados, Generación de escenarios</td><td>Diseño de casos de 20 min a 7 s, con hasta 98,18 % de cobertura de escenarios</td><td>OE1</td></tr>
+<tr><td><strong>Tataje Tipacti (2025)</strong></td><td>Nacional / LatAm · Perú</td><td>Tesis de título profesional</td><td>T1, T2, T3</td><td>Selenium, Appium, Cucumber, XRAY (Jira)</td><td>−50 % en el tiempo de ejecución de pruebas y menos fallos en producción</td><td>OE2, OE3</td></tr>
+<tr><td><strong>Huayta Ormeño (2025)</strong></td><td>Nacional / LatAm · Perú</td><td>Tesis de título profesional</td><td>T1, T2, T3</td><td>Selenium, Serenity, Cucumber</td><td>Ahorro promedio de 20 minutos por flujo financiero automatizado</td><td>OE2</td></tr>
+<tr><td><strong>Riquelmo et al. (2026)</strong></td><td>Nacional / LatAm · Brasil</td><td>Artículo de simposio</td><td>T1, T2, T3</td><td>Selenium Grid, Appium, Jenkins (CI/CD)</td><td>−40 % en el tiempo de ejecución y +25 % de cobertura funcional</td><td>OE2</td></tr></tbody></table>
+<p class="nota">Temas: <strong>T1</strong> Automatización de pruebas web o API (Playwright, Selenium, Cypress) · <strong>T2</strong> Reducción del tiempo de pruebas o de regresión con automatización o integración continua (CI) · <strong>T3</strong> Pruebas de software en banca o fintech.</p>
+<p>Los 8 antecedentes coinciden en que la automatización de pruebas, sobre todo cuando se ejecuta en integración continua, reduce el tiempo de prueba: los que reportan un porcentaje lo ubican entre 40 % y 72 % (Elsner et al., 2022; Riquelmo et al., 2026; Tataje Tipacti, 2025), por encima de la meta 1 del proyecto (−27,5 % en la regresión). Los estudios que usan IA (Ferreira et al., 2025; Xue et al., 2024) muestran que un LLM acelera el diseño de casos, pero que lo generado necesita revisión. Ninguno combina en un mismo trabajo Playwright, GitHub Actions y un agente de IA aplicado a los flujos críticos de banca digital; esa es la brecha que aborda este proyecto.</p>
+
+<h2>2.2 Bases teóricas</h2>
+<p>Las bases teóricas se organizan según las variables del Capítulo I: la variable independiente (VI), «Agente de IA para QA (generador, automatizador, analizador de defectos, evaluador de requerimientos) + automatización Playwright / TypeScript en CI», y la variable dependiente (VD), «Eficiencia del proceso de pruebas: tiempo de diseño, tiempo de regresión, cobertura automatizada y DRE». Se apoyan en los programas de certificación del International Software Testing Qualifications Board (ISTQB), en normas ISO/IEC y en la documentación oficial de las herramientas del proyecto.</p>
+<h3>2.2.1 Variable independiente</h3>
+<p class="def">Agente de IA para QA (generador, automatizador, analizador de defectos, evaluador de requerimientos) + automatización Playwright / TypeScript en CI</p>
+<h4>Inteligencia artificial generativa y grandes modelos de lenguaje</h4>
+<p>La IA generativa es un «tipo de inteligencia artificial (IA) que utiliza el aprendizaje automático (AA) para generar contenidos nuevos que se asemejan a los creados por personas» (ISTQB, 2026c). Un gran modelo de lenguaje (LLM) es un «sistema de inteligencia artificial (IA) generativa entrenado con colecciones muy amplias de datos lingüísticos» (ISTQB, 2026c). El programa de certificación en pruebas de IA del ISTQB describe la IA generativa como los sistemas basados en IA especializados en crear contenido nuevo (ISTQB, 2026a).</p>
+<p>Estos modelos pueden producir alucinaciones: resultados que parecen correctos, pero que son falsos o irrelevantes para la tarea (ISTQB, 2026b). Por eso, en el proyecto todo lo que genera la IA pasa por revisión humana antes de usarse.</p>
+<h4>Agentes de IA</h4>
+<p>La norma ISO/IEC 22989 define al agente de IA como una entidad automatizada que percibe su entorno, responde a él y realiza acciones para alcanzar sus objetivos (ISO &amp; IEC, 2022). El ISTQB describe a los agentes basados en LLM como aplicaciones de IA generativa diseñadas para procesar tareas definidas de forma semiautónoma o autónoma (ISTQB, 2026b), y a la IA agéntica como la extensión de estas tecnologías mediante agentes autónomos que planifican, razonan y actúan para alcanzar objetivos (ISTQB, 2026a).</p>
+<p>En el proyecto, el agente de IA para QA cumple 4 funciones —generador de casos, automatizador de casos de pruebas, analizador de defectos y evaluador de requerimientos— y cada una responde a un problema específico del Capítulo I.</p>
+<h4>Ingeniería de instrucciones (prompts) y generación de casos de prueba con IA</h4>
+<p>Una instrucción (prompt) es la «entrada en lenguaje natural proporcionada para educir respuesta específica de la IA generativa y grandes modelos de lenguaje» (ISTQB, 2026c). Como la respuesta depende de cómo se redacta la instrucción, el programa CT-GenAI del ISTQB aborda la ingeniería de instrucciones aplicada a las tareas de prueba (ISTQB, 2026b).</p>
+<p>Según ese programa, los LLM ayudan a generar casos de prueba y a proponer objetivos de prueba a partir de requisitos e historias de usuario; también generan procedimientos manuales y scripts automatizados a partir de casos estructurados, y crean datos de prueba sintéticos representativos que preservan la privacidad (ISTQB, 2026b). Estudios industriales confirman este uso en pruebas de aceptación (Ferreira et al., 2025) y en software financiero (Xue et al., 2024).</p>
+<h4>Automatización de pruebas: pirámide, arquitectura y patrón Page Object</h4>
+<p>La automatización de pruebas es la «conversión de las actividades de prueba en operaciones automáticas» (ISTQB, 2026c). Entre sus beneficios, el ISTQB destaca el tiempo que se ahorra al reducir el trabajo manual repetitivo, como la ejecución de pruebas de regresión (ISTQB, 2024b).</p>
+<p>La pirámide de pruebas es un «modelo gráfico que representa la relación de la cantidad de pruebas por nivel, con más cantidad en la parte inferior que en la superior» (ISTQB, 2026c), y muestra que las pruebas pueden tener distinta granularidad (ISTQB, 2024b). En el proyecto, los casos automatizados se reparten entre pruebas de API y pruebas de extremo a extremo (E2E) de la interfaz.</p>
+<p>El programa CTAL-TAE propone una arquitectura genérica de automatización de pruebas (gTAA) con capacidades de generación, definición, ejecución y adaptación de pruebas; la adaptación conecta la automatización con el sistema bajo prueba mediante APIs, protocolos y servicios (ISTQB, 2024a). Para la interfaz, el patrón Page Object crea una clase por página, de modo que un cambio en la estructura del sistema se corrige en un solo lugar (ISTQB, 2024a); Playwright lo recomienda para simplificar la escritura y el mantenimiento de las pruebas (Microsoft, s. f.-b).</p>
+<h4>Playwright con TypeScript para pruebas E2E y de API</h4>
+<p>Playwright es un framework de Microsoft para automatizar pruebas web de extremo a extremo; además, permite acceder a la API REST de la aplicación para probarla directamente (Microsoft, s. f.-a). En una comparación experimental con Cypress y Selenium, fue la herramienta más rápida en la mayoría de los casos evaluados (Moń &amp; Pańczyk, 2025).</p>
+<p>En el proyecto, Playwright con TypeScript automatiza los 18 casos de los 3 flujos críticos, tanto en la interfaz como en la API.</p>
+<h4>Integración continua con GitHub Actions</h4>
+<p>La integración continua es un «procedimiento automatizado de desarrollo de software que fusiona, integra y prueba todos los cambios tan pronto como son confirmados» (ISTQB, 2026c). El ISTQB señala que, donde se usa integración continua, es buena práctica incluir pruebas de regresión automatizadas (ISTQB, 2024b), y que las pruebas automatizadas son candidatas ideales para ejecutarse en pipelines porque corren sin supervisión (ISTQB, 2024a).</p>
+<p>GitHub Actions es una plataforma de integración y entrega continua (CI/CD) que automatiza la construcción, las pruebas y el despliegue; sus flujos de trabajo (workflows) son procesos automatizados configurables que ejecutan uno o más trabajos (GitHub, s. f.-b), y pueden construir el código del repositorio y ejecutar sus pruebas (GitHub, s. f.-a). Playwright puede ejecutarse en cualquier proveedor de CI y ofrece un flujo de GitHub Actions que corre las pruebas en cada push y pull request (Microsoft, s. f.-c). La adopción de esta plataforma en proyectos reales ha sido estudiada a gran escala (Kinsman et al., 2021).</p>
+<h3>2.2.2 Variable dependiente</h3>
+<p class="def">Eficiencia del proceso de pruebas: tiempo de diseño, tiempo de regresión, cobertura automatizada y DRE</p>
+<h4>Calidad del producto de software (ISO/IEC 25010)</h4>
+<p>La norma ISO/IEC 25010:2023 define un modelo de calidad del producto aplicable a productos de software y de tecnologías de la información y comunicación; el modelo se compone de nueve características que se dividen en subcaracterísticas (ISO &amp; IEC, 2023). Frente a la edición de 2011, incorpora la seguridad física (safety) como característica y reemplaza la usabilidad y la portabilidad por la capacidad de interacción y la flexibilidad (ISO &amp; IEC, 2023).</p>
+<p>En el proyecto, las pruebas funcionales de UI y de API de los 3 flujos críticos evalúan principalmente la adecuación funcional, y la medición de tiempos de respuesta de la API se relaciona con la eficiencia de desempeño.</p>
+<h4>Proceso de pruebas (ISTQB e ISO/IEC/IEEE 29119)</h4>
+<p>El ISTQB organiza el proceso de pruebas en grupos de actividades: planificación, monitoreo y control, análisis, diseño, implementación, ejecución y cierre de las pruebas (ISTQB, 2024b). La norma ISO/IEC/IEEE 29119-1 establece los conceptos generales de las pruebas de software para toda la serie 29119 (ISO, IEC &amp; IEEE, 2022).</p>
+<p>En el proyecto, la IA interviene en el análisis y el diseño (evaluación de requerimientos y generación de casos), y la automatización en la implementación y la ejecución; por eso la eficiencia del proceso se mide en tiempo de diseño y en tiempo de regresión.</p>
+<h4>Pruebas de regresión</h4>
+<p>La prueba de regresión es un «tipo de prueba relacionada con el cambio para detectar si se han introducido o descubierto defectos en zonas no modificadas del software» (ISTQB, 2026c). Confirma que un cambio no causó consecuencias adversas y, como se repite tras cada cambio, es una fuerte candidata a la automatización (ISTQB, 2024b).</p>
+<p>En ParaBank, un ciclo de regresión manual dura 4 días; la meta 1 del proyecto lo reduce a ≤ 2,9 días (−27,5 %) con 18 de 60 casos automatizados.</p>
+<h4>Pruebas basadas en riesgo</h4>
+<p>La prueba basada en el riesgo es un «enfoque de prueba en el que la gestión, selección, priorización y uso de las actividades y recursos de la prueba se basan en los tipos y niveles de riesgo correspondientes» (ISTQB, 2026c). El ISTQB la describe como el enfoque en el que las actividades de prueba se seleccionan, priorizan y gestionan a partir del análisis y el control del riesgo (ISTQB, 2024b), y la norma ISO/IEC/IEEE 29119-1 la presenta como el enfoque recomendado para definir la estrategia de pruebas y priorizarlas (ISO, IEC &amp; IEEE, 2022).</p>
+<p>El proyecto aplica este enfoque al concentrar el alcance en los 3 flujos críticos de banca digital y al priorizar los casos que se automatizan según los riesgos de producto y de proyecto registrados.</p>
+<h4>Métricas del proceso de pruebas: detección de defectos, cobertura y tiempo</h4>
+<p>El ISTQB usa métricas de defectos para controlar las pruebas (ISTQB, 2024b); una de ellas es el porcentaje de detección de defectos (PDD), que divide los defectos encontrados por un nivel de prueba entre los encontrados por ese nivel y por cualquier otro medio posterior (ISTQB, 2026c). En el proyecto, el indicador de eficiencia de detección de defectos (DRE) se calcula de esa forma, con una meta ≥ 90 %.</p>
+<p>La cobertura es el «grado en que los elementos de cobertura especificados son practicados por un juego de pruebas, expresado como porcentaje» (ISTQB, 2026c); el proyecto la aplica a la automatización: 18 de 60 casos (30 %). Los indicadores de tiempo de diseño y de regresión miden el ahorro que el ISTQB atribuye a la automatización (ISTQB, 2024b).</p>
+<p>La Tabla 9 relaciona cada base teórica con su variable, los objetivos específicos y los indicadores del Capítulo I.</p>
+<p class="tabla-num">Tabla 9</p><p class="tabla-tit">Bases teóricas por variable, objetivo e indicador</p>
+<table class="c-bases"><thead><tr><th>Var.</th><th>Base teórica</th><th>Concepto clave</th><th>OE</th><th>Indicadores</th><th>Fuentes</th></tr></thead>
+<tbody><tr><td><strong>VI</strong></td><td>Inteligencia artificial generativa y grandes modelos de lenguaje</td><td>IA que genera contenido nuevo; los LLM se entrenan con grandes volúmenes de texto y pueden alucinar.</td><td>OE1, OE2, OE3</td><td>I1, I5</td><td>ISTQB, 2026a, 2026b, 2026c</td></tr>
+<tr><td><strong>VI</strong></td><td>Agentes de IA</td><td>Entidad automatizada que percibe su entorno y actúa para lograr objetivos; en pruebas, se apoya en un LLM.</td><td>OE1, OE2, OE3</td><td>I1, I4, I5</td><td>ISO &amp; IEC, 2022; ISTQB, 2026a, 2026b</td></tr>
+<tr><td><strong>VI</strong></td><td>Ingeniería de instrucciones (prompts) y generación de casos de prueba con IA</td><td>Instrucciones en lenguaje natural que guían al LLM para generar casos, scripts y datos sintéticos.</td><td>OE1, OE2</td><td>I1, I5</td><td>Ferreira et al., 2025; ISTQB, 2026b, 2026c; Xue et al., 2024</td></tr>
+<tr><td><strong>VI</strong></td><td>Automatización de pruebas: pirámide, arquitectura y patrón Page Object</td><td>Convertir actividades de prueba en operaciones automáticas, organizadas por niveles y con código mantenible.</td><td>OE2</td><td>I2, I3</td><td>ISTQB, 2024a, 2024b, 2026c; Microsoft, s. f.-b</td></tr>
+<tr><td><strong>VI</strong></td><td>Playwright con TypeScript para pruebas E2E y de API</td><td>Framework para pruebas E2E y de API; base técnica del automatizador de casos.</td><td>OE2</td><td>I2, I3</td><td>Microsoft, s. f.-a; Moń &amp; Pańczyk, 2025</td></tr>
+<tr><td><strong>VI</strong></td><td>Integración continua con GitHub Actions</td><td>Ejecutar automáticamente las pruebas en cada cambio; GitHub Actions es la plataforma de CI del proyecto.</td><td>OE2</td><td>I2</td><td>GitHub, s. f.-a, s. f.-b; ISTQB, 2024a, 2024b, 2026c; Kinsman et al., 2021; Microsoft, s. f.-c</td></tr>
+<tr><td><strong>VD</strong></td><td>Calidad del producto de software (ISO/IEC 25010)</td><td>Modelo de nueve características de calidad que orienta qué se prueba en cada flujo.</td><td>OE3</td><td>I4</td><td>ISO &amp; IEC, 2023</td></tr>
+<tr><td><strong>VD</strong></td><td>Proceso de pruebas (ISTQB e ISO/IEC/IEEE 29119)</td><td>Actividades del proceso de pruebas donde se mide el efecto de la IA y la automatización.</td><td>OE1, OE2</td><td>I1, I2</td><td>ISO, IEC &amp; IEEE, 2022; ISTQB, 2024b</td></tr>
+<tr><td><strong>VD</strong></td><td>Pruebas de regresión</td><td>Prueba que se repite en cada cambio; su duración es el indicador central del proyecto.</td><td>OE2</td><td>I2</td><td>ISTQB, 2024b, 2026c</td></tr>
+<tr><td><strong>VD</strong></td><td>Pruebas basadas en riesgo</td><td>Priorizar qué probar y qué automatizar según el riesgo de cada flujo.</td><td>OE2</td><td>I3</td><td>ISO, IEC &amp; IEEE, 2022; ISTQB, 2024b, 2026c</td></tr>
+<tr><td><strong>VD</strong></td><td>Métricas del proceso de pruebas: detección de defectos, cobertura y tiempo</td><td>Indicadores con los que se mide la VD: tiempos, cobertura automatizada y detección de defectos.</td><td>OE1, OE2, OE3</td><td>I1, I2, I3, I4</td><td>ISTQB, 2024b, 2026c</td></tr></tbody></table>
+
+<h2>2.3 Definición de términos</h2>
+<p>Las definiciones provienen del glosario del ISTQB en su versión en español (ISTQB, 2026c), salvo la de cobertura automatizada, que es una definición operacional del equipo basada en ese glosario.</p>
+<p class="term"><strong>Agente de IA.</strong> «Programa autónomo que orienta su actividad hacia la consecución de objetivos mediante observaciones y acciones» (ISTQB, 2026c). El glosario del ISTQB lo registra como «agente inteligente».</p>
+<p class="term"><strong>Cobertura automatizada.</strong> Porcentaje de los casos de prueba diseñados que se ejecutan de forma automatizada: casos automatizados / casos diseñados × 100. Definición operacional del equipo, basada en el término «cobertura»: «grado en que los elementos de cobertura especificados son practicados por un juego de pruebas, expresado como porcentaje» (ISTQB, 2026c).</p>
+<p class="term"><strong>Datos sintéticos.</strong> «Datos de prueba creados o generados sin utilizar datos de producción» (ISTQB, 2026c).</p>
+<p class="term"><strong>Defecto.</strong> «Imperfección o deficiencia en un producto de trabajo que implica que no cumpla con los requisitos o las especificaciones, o que dificulte su uso previsto» (ISTQB, 2026c).</p>
+<p class="term"><strong>DRE.</strong> Eficiencia de detección de defectos. «Es el número de defectos encontrados por un nivel de prueba, dividido por el número encontrado por ese nivel de prueba y cualquier otro medio posterior» (ISTQB, 2026c). El glosario del ISTQB lo registra como «porcentaje de detección de defectos (PDD)».</p>
+<p class="term"><strong>IA generativa.</strong> «Tipo de inteligencia artificial (IA) que utiliza el aprendizaje automático (AA) para generar contenidos nuevos que se asemejan a los creados por personas» (ISTQB, 2026c).</p>
+<p class="term"><strong>LLM.</strong> Gran modelo de lenguaje (large language model). «Sistema de inteligencia artificial (IA) generativa entrenado con colecciones muy amplias de datos lingüísticos» (ISTQB, 2026c).</p>
+<p class="term"><strong>Prompt.</strong> Instrucción. «Entrada en lenguaje natural proporcionada para educir respuesta específica de la IA generativa y grandes modelos de lenguaje» (ISTQB, 2026c).</p>
+<p class="term"><strong>Prueba basada en riesgo.</strong> «Enfoque de prueba en el que la gestión, selección, priorización y uso de las actividades y recursos de la prueba se basan en los tipos y niveles de riesgo correspondientes» (ISTQB, 2026c).</p>
+
+<section class="referencias">
+<h1>Referencias</h1>
+<p class="ref">Banco Central de Reserva del Perú [BCRP]. (2026). Reporte del Sistema Nacional de Pagos, marzo 2026. <a href="https://www.bcrp.gob.pe/docs/Publicaciones/reporte-del-sistema-nacional-de-pagos/2026/marzo/rspf-marzo-2026.pdf">https://www.bcrp.gob.pe/docs/Publicaciones/reporte-del-sistema-nacional-de-pagos/2026/marzo/rspf-marzo-2026.pdf</a></p>
+<p class="ref">Capgemini, Sogeti y OpenText. (2024). World Quality Report 2024-25 (16.ª ed.). <a href="https://opentext.com/resources/world-quality-report-2024-25">https://opentext.com/resources/world-quality-report-2024-25</a></p>
+<p class="ref">Cawich, I., Jiménez Gallardo, M. Á., &amp; Sosa Lagunes, L. (2026, 27 de julio). Inteligencia artificial: ¿motor de productividad o de desigualdad? Blog del BID – Análisis económico. Banco Interamericano de Desarrollo. <a href="https://www.iadb.org/es/blog/analisis-economico/inteligencia-artificial-motor-de-productividad-o-de-desigualdad">https://www.iadb.org/es/blog/analisis-economico/inteligencia-artificial-motor-de-productividad-o-de-desigualdad</a></p>
+<p class="ref">Deloitte. (2026). Pulso AI: empresas peruanas en la frontera cognitiva. Estudio de inteligencia artificial y cloud en Perú. Deloitte S-Latam. <a href="https://www.deloitte.com/content/dam/assets-zone4/latam/es/docs/services/consulting/2026/Pulso-AI-empresas-peruanas-en-la-frontera-cognitiva2026.pdf">https://www.deloitte.com/content/dam/assets-zone4/latam/es/docs/services/consulting/2026/Pulso-AI-empresas-peruanas-en-la-frontera-cognitiva2026.pdf</a></p>
+<p class="ref">Elsner, D., Wuersching, R., Schnappinger, M., Pretschner, A., Graber, M., Dammer, R., &amp; Reimer, S. (2022). Build system aware multi-language regression test selection in continuous integration. En Proceedings of the 44th International Conference on Software Engineering: Software Engineering in Practice (pp. 87–96). ACM. <a href="https://doi.org/10.1145/3510457.3513078">https://doi.org/10.1145/3510457.3513078</a></p>
+<p class="ref">EY Perú. (2026a, 15 de junio). Empresas en Perú adoptan IA con importantes brechas: 90% sin políticas aprobadas y 66% sin especialistas en el Directorio [Comunicado de prensa]. <a href="https://www.ey.com/es_pe/newsroom/2026/06/empresas-adoptan-ia-brechas">https://www.ey.com/es_pe/newsroom/2026/06/empresas-adoptan-ia-brechas</a></p>
+<p class="ref">EY Perú. (2026b). La IA ya está aquí. ¿Quién la gobierna? Resultados de la encuesta a Directores y Accionistas AI &amp; Boards 2026. EY. <a href="https://www.ey.com/content/dam/ey-unified-site/ey-com/es-pe/campaigns/board-matters/documents/ey-ia-ya-esta-aqui-quien-la-gobierna.pdf">https://www.ey.com/content/dam/ey-unified-site/ey-com/es-pe/campaigns/board-matters/documents/ey-ia-ya-esta-aqui-quien-la-gobierna.pdf</a></p>
+<p class="ref">Ferreira, M., Viegas, L., Faria, J. P., &amp; Lima, B. (2025). Acceptance test generation with large language models: An industrial case study. En 2025 IEEE/ACM International Conference on Automation of Software Test (AST) (pp. 1–11). IEEE. <a href="https://doi.org/10.1109/AST66626.2025.00007">https://doi.org/10.1109/AST66626.2025.00007</a></p>
+<p class="ref">GitHub. (s. f.-a). Continuous integration. GitHub Docs. Recuperado el 15 de diciembre de 2026, de <a href="https://docs.github.com/en/actions/get-started/continuous-integration">https://docs.github.com/en/actions/get-started/continuous-integration</a></p>
+<p class="ref">GitHub. (s. f.-b). Understanding GitHub Actions. GitHub Docs. Recuperado el 15 de diciembre de 2026, de <a href="https://docs.github.com/en/actions/get-started/understand-github-actions">https://docs.github.com/en/actions/get-started/understand-github-actions</a></p>
+<p class="ref">Gmyrek, P., Winkler, H., &amp; Garganta, S. (2024). Buffer or bottleneck? Employment exposure to generative AI and the digital divide in Latin America (ILO Working Paper No. 121). Organización Internacional del Trabajo y Banco Mundial. <a href="https://doi.org/10.54394/TFZY7681">https://doi.org/10.54394/TFZY7681</a></p>
+<p class="ref">Huayta Ormeño, N. P. (2025). Automation en quality assurance de flujos de productos de empresas financieras: Un enfoque práctico [Tesis de título profesional, Universidad Nacional San Luis Gonzaga]. Repositorio Institucional UNICA. <a href="https://hdl.handle.net/20.500.13028/7482">https://hdl.handle.net/20.500.13028/7482</a></p>
+<p class="ref">International Organization for Standardization &amp; International Electrotechnical Commission. (2022). Information technology — Artificial intelligence — Artificial intelligence concepts and terminology (ISO/IEC Standard No. 22989:2022). <a href="https://www.iso.org/standard/74296.html">https://www.iso.org/standard/74296.html</a></p>
+<p class="ref">International Organization for Standardization &amp; International Electrotechnical Commission. (2023). Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model (ISO/IEC Standard No. 25010:2023). <a href="https://www.iso.org/standard/78176.html">https://www.iso.org/standard/78176.html</a></p>
+<p class="ref">International Organization for Standardization, International Electrotechnical Commission, &amp; Institute of Electrical and Electronics Engineers. (2022). Software and systems engineering — Software testing — Part 1: General concepts (ISO/IEC/IEEE Standard No. 29119-1:2022). <a href="https://www.iso.org/standard/81291.html">https://www.iso.org/standard/81291.html</a></p>
+<p class="ref">International Software Testing Qualifications Board. (2024a). Certified Tester Advanced Level Test Automation Engineering syllabus (Versión 2.0). <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf">https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf</a></p>
+<p class="ref">International Software Testing Qualifications Board. (2024b). Certified Tester Foundation Level syllabus (Versión 4.0.1). <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf</a></p>
+<p class="ref">International Software Testing Qualifications Board. (2026a). Certified Tester AI Testing syllabus (Versión 2.0). <a href="https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf">https://istqb.org/wp-content/uploads/2026/05/ISTQB-_CTAI_Syllabus_v2.0_Release.pdf</a></p>
+<p class="ref">International Software Testing Qualifications Board. (2026b). Certified Tester Specialist Level syllabus – Testing with generative AI (CT-GenAI) (Versión 1.1). <a href="https://istqb.org/certifications/gen-ai/">https://istqb.org/certifications/gen-ai/</a></p>
+<p class="ref">International Software Testing Qualifications Board. (2026c). ISTQB® Glossary (Versión de la aplicación 4.8.2) [Glosario en línea]. Recuperado el 15 de diciembre de 2026, de <a href="https://glossary.istqb.org">https://glossary.istqb.org</a></p>
+<p class="ref">Jung, J., Katz, R., &amp; Valencia, R. (2026). Adopción de la inteligencia artificial en empresas de América Latina: análisis comparativo regional e internacional (Documentos de Proyectos LC/TS.2026/122). Comisión Económica para América Latina y el Caribe (CEPAL). <a href="https://repositorio.cepal.org/server/api/core/bitstreams/d1dd72fb-9b5e-4cbe-8c79-18726b55c663/content">https://repositorio.cepal.org/server/api/core/bitstreams/d1dd72fb-9b5e-4cbe-8c79-18726b55c663/content</a></p>
+<p class="ref">Kinsman, T., Wessel, M., Gerosa, M. A., &amp; Treude, C. (2021). How do software developers use GitHub Actions to automate their workflows? En 2021 IEEE/ACM 18th International Conference on Mining Software Repositories (MSR) (pp. 420–431). IEEE. <a href="https://doi.org/10.1109/MSR52588.2021.00054">https://doi.org/10.1109/MSR52588.2021.00054</a></p>
+<p class="ref">Krasner, H. (2022). The cost of poor software quality in the US: A 2022 report. Consortium for Information &amp; Software Quality (CISQ). <a href="https://www.it-cisq.org/the-cost-of-poor-quality-software-in-the-us-a-2022-report/">https://www.it-cisq.org/the-cost-of-poor-quality-software-in-the-us-a-2022-report/</a></p>
+<p class="ref">Microsoft. (s. f.-a). API testing. Playwright. Recuperado el 15 de diciembre de 2026, de <a href="https://playwright.dev/docs/api-testing">https://playwright.dev/docs/api-testing</a></p>
+<p class="ref">Microsoft. (s. f.-b). Page object models. Playwright. Recuperado el 15 de diciembre de 2026, de <a href="https://playwright.dev/docs/pom">https://playwright.dev/docs/pom</a></p>
+<p class="ref">Microsoft. (s. f.-c). Setting up CI. Playwright. Recuperado el 15 de diciembre de 2026, de <a href="https://playwright.dev/docs/ci-intro">https://playwright.dev/docs/ci-intro</a></p>
+<p class="ref">Microsoft. (2024, 15 de mayo). Estudio de Microsoft revela que el 70% de las grandes empresas peruanas incrementará su presupuesto de IA en los próximos dos años [Comunicado de prensa]. Microsoft News Center Latinoamérica. <a href="https://news.microsoft.com/source/latam/company-news-es/estudio-de-microsoft-revela-que-el-70-de-las-grandes-empresas-peruanas-incrementara-su-presupuesto-de-ia-en-los-proximos-dos-anos/">https://news.microsoft.com/source/latam/company-news-es/estudio-de-microsoft-revela-que-el-70-de-las-grandes-empresas-peruanas-incrementara-su-presupuesto-de-ia-en-los-proximos-dos-anos/</a></p>
+<p class="ref">Moń, M., &amp; Pańczyk, B. (2025). A comparative analysis of web application test automation tools. Journal of Computer Sciences Institute, 35, 159–165. <a href="https://doi.org/10.35784/jcsi.7119">https://doi.org/10.35784/jcsi.7119</a></p>
+<p class="ref">Riquelmo, J., da Silva, E. G., da Silva, M. T., Rodrigues, E. de M., &amp; Bernardino, M. (2026). Enabling scalable mobile test automation on Linux: A case study in a public financial institution. En Anais do Simpósio Brasileiro de Testes de Software Sistemático e Automatizado (SAST) (pp. 119–128). SBC. <a href="https://doi.org/10.5753/sast.2026.31217">https://doi.org/10.5753/sast.2026.31217</a></p>
+<p class="ref">Superintendencia de Banca, Seguros y AFP [SBS]. (2024). Boletín institucional n.° 2328. <a href="https://www.sbs.gob.pe/boletin/detalleboletin/idbulletin/2328/trk//coopac">https://www.sbs.gob.pe/boletin/detalleboletin/idbulletin/2328/trk//coopac</a></p>
+<p class="ref">Tataje Tipacti, G. A. (2025). Automatización del proceso de certificación de pruebas de software para mejorar la eficiencia y cobertura en un entorno multicanal: Caso un banco 2024 [Tesis de título profesional, Universidad Nacional San Luis Gonzaga]. Repositorio Institucional UNICA. <a href="https://hdl.handle.net/20.500.13028/8275">https://hdl.handle.net/20.500.13028/8275</a></p>
+<p class="ref">Tricentis. (2025, 28 de mayo). Tricentis expands to Latin America to accelerate advancements in AI-powered software testing [Comunicado de prensa]. <a href="https://www.tricentis.com/news/tricentis-expands-to-latin-america">https://www.tricentis.com/news/tricentis-expands-to-latin-america</a></p>
+<p class="ref">Xue, Z., Li, L., Tian, S., Chen, X., Li, P., Chen, L., Jiang, T., &amp; Zhang, M. (2024). LLM4Fin: Fully automating LLM-powered test case generation for FinTech software acceptance testing. En Proceedings of the 33rd ACM SIGSOFT International Symposium on Software Testing and Analysis (pp. 1643–1655). ACM. <a href="https://doi.org/10.1145/3650212.3680388">https://doi.org/10.1145/3650212.3680388</a></p>
+</section>
+
+<section class="anexo">
+<h1>Anexo · Matriz de consistencia</h1>
+<p class="tabla-num">Tabla 10</p><p class="tabla-tit">Matriz de consistencia</p>
+<table class="c-matriz"><thead><tr><th>Nivel</th><th>Problema</th><th>Objetivo</th><th>Hipótesis</th><th>Variables</th><th>Indicadores</th><th>Instrumento</th></tr></thead>
+<tbody><tr><td><strong>General</strong></td><td>¿En qué medida la implementación de un agente de IA, con automatización en Playwright + TypeScript, reduce el tiempo de diseño y ejecución de pruebas en los flujos críticos de banca digital de ParaBank?</td><td>Reducir el tiempo de diseño y ejecución de pruebas de los 3 flujos críticos de banca digital de ParaBank mediante un agente de IA con automatización en Playwright + TypeScript.</td><td>La implementación del agente de IA con automatización reduce el tiempo de regresión en al menos <strong>27,5 %</strong> (de 4 a ≤ 2,9 días) y el de diseño en al menos <strong>30 %</strong>.</td><td>VI: agente de IA + automatización · VD: eficiencia del proceso de pruebas</td><td>I1 – I5</td><td>Hoja de tiempos · reportes de CI · registro de defectos</td></tr>
+<tr><td><strong>Específico 1</strong></td><td>¿En qué medida el agente generador de casos y evaluador de requerimientos reduce el tiempo de diseño de casos de prueba?</td><td>Reducir el tiempo de diseño de casos de 20 h a 14 h (−30 %).</td><td>El generador de casos reduce el tiempo de diseño en al menos 30 %, con ≥ 80 % de casos aceptados en revisión.</td><td>Generador de casos + Evaluador de requerimientos</td><td>I1 Tiempo de diseño de casos · I5 Casos de IA aceptados en revisión</td><td>Hoja de tiempos + checklist de revisión · Checklist de revisión</td></tr>
+<tr><td><strong>Específico 2</strong></td><td>¿En qué medida la automatización de casos con Playwright y GitHub Actions reduce el tiempo del ciclo de regresión?</td><td>Automatizar el 30 % de los casos (18/60) y reducir la regresión de 4 a ≤ 2,9 días.</td><td>Con 18 de 60 casos ejecutados en CI, el ciclo de regresión baja al menos 27,5 %.</td><td>Automatizador de casos de pruebas</td><td>I2 Tiempo del ciclo de regresión · I3 Cobertura automatizada</td><td>Reportes de Playwright / GitHub Actions + hoja de tiempos · Reporte de Playwright</td></tr>
+<tr><td><strong>Específico 3</strong></td><td>¿En qué medida el agente analizador de defectos mejora la eficiencia de detección de defectos (DRE) antes de producción?</td><td>Alcanzar una eficiencia de detección de defectos (DRE) ≥ 90 %.</td><td>El analizador de defectos permite alcanzar una DRE ≥ 90 % (21,6 de 24 defectos esperados).</td><td>Analizador de defectos</td><td>I4 Eficiencia de detección (DRE)</td><td>Registro de defectos</td></tr></tbody></table>
+</section>
+
+</body>
+</html>

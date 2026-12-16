@@ -26,6 +26,14 @@
 - Stack: Playwright + TypeScript, GitHub Actions
 - Datos: solo sintéticos o anonimizados (el equipo genera datos sintéticos). Nunca datos reales de clientes ni secretos.
 
+## Decisiones del equipo (15/12/2026, retroalimentación de la Asesoría 1)
+
+- Metas conservadoras (observación C1): automatizar el **30 % de los casos** (18/60, Excel B6) y bajar el diseño **30 %** (14 min por caso, Excel B5). Regresión: meta 1 ≤ 2,9 días (−27,5 %); **meta final escalonada ≤ 1 día**, posterior al proyecto y sin plazo. El diseño no tiene meta final.
+- PERT sin cambios: automatización **65,33 h** (incluye el costo fijo de framework, page objects y CI) y re-test **3 h** (las 32,4 h de «Defectos esperados» son el escenario pesimista, RP4). La regresión de 14,5 h por ciclo se cubre con 4.1 + 4.3 = 30 h.
+- Feriados: no se consideran (se trabajan como días laborables); la ventana de capacidad no cambia.
+- Realidad problemática (observación C2): bloques de impactos y barreras de la IA en Latinoamérica y Perú (10 datos). Tricentis Perú queda fuera (solo notas de prensa).
+- El Capítulo I y sus correcciones viven en `docs/asesoria1/`: se regenera `asesoria1.md` (la versión entregada el 04/12 está en el commit 57bec03) y el «antes» de la tabla de correcciones sale de `docs/asesoria1/revision/excel-asesoria1-E1.json`. La portada (PDF y presentación) se mantiene como la entrega original.
+
 ## Cómo quiero que trabajes
 
 - Escribe en español, en Markdown, en la carpeta docs/ (una subcarpeta por asesoría: `docs/asesoria1/`, `docs/asesoria2/`, ...).
@@ -34,4 +42,4 @@
 - Orden de cada asesoría: `caso/` (fuentes: Excel, `.md` y `proyecto-datos.js`) → `scripts/principal/` (lo que se ejecuta) → `scripts/secundario/` (librerías y `generados/`) → `entregables/` (para el asesor) y `revision/` (interno).
 - Entregables con cifras (`docs/asesoria1/entregables/asesoria1.md` y `presentacion.html`) se generan desde `docs/asesoria1/caso/`. No editar el `.md` a mano: corregir la fuente y correr `node docs/asesoria1/scripts/principal/actualizar.js`; revisar `docs/asesoria1/revision/revision.generado.md` (cambios detectados y controles de consistencia).
 - Lo que se muestra al asesor (`.md` y presentación) no lleva material interno: ni alternativas descartadas, ni rutas de archivos, ni instrucciones de actualización.
-- Asesoría 2 (`docs/asesoria2/Asesoria2.md`): **no iniciar hasta que el equipo lo pida**. Incluirá las correcciones del asesor al Capítulo I (Asesoría 1), así que se reutilizarán `caso/`, `scripts/secundario/lector-fuentes.js` y los datos de la Asesoría 1.
+- Asesoría 2 (`docs/asesoria2/`): reservada **solo para contenido nuevo** (Capítulo II y avance de la solución); no iniciarlo hasta que el equipo lo pida. Las correcciones al Capítulo I se hacen en `docs/asesoria1/` (ver «Decisiones»); no se copian fuentes ni librerías a `docs/asesoria2/` (si hace falta, se leen desde `docs/asesoria1/`).

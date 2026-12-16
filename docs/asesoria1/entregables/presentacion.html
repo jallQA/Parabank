@@ -118,6 +118,8 @@ h2{font-size:clamp(28px,3.4vw,44px); line-height:1.15; margin:.35em 0 .25em; let
 details.refs{margin-top:16px; font-size:14px; color:var(--muted)}
 details.refs summary{cursor:pointer; font-weight:600}
 details.refs li{margin:4px 0}
+.obs{margin:0 0 16px; padding-left:20px; color:var(--muted); font-size:15px}
+.obs li{margin:4px 0}
 
 /* ---------- línea base / métricas ---------- */
 .lb-grid{display:grid; grid-template-columns:1fr; gap:22px; align-items:start}
@@ -265,6 +267,7 @@ code{font-family:Consolas, "Cascadia Code", monospace; font-size:.92em; backgrou
 
 <script src="../scripts/secundario/generados/excel.generado.js"></script>
 <script src="../scripts/secundario/generados/caso.generado.js"></script>
+<script src="../scripts/secundario/generados/foto-e1.generado.js"></script>
 <script src="../caso/proyecto-datos.js"></script>
 <script src="../scripts/secundario/calculos.js"></script>
 <script src="../scripts/secundario/contenido.js"></script>
@@ -277,7 +280,8 @@ code{font-family:Consolas, "Cascadia Code", monospace; font-size:.92em; backgrou
     return;
   }
   const X = window.EXCEL, CASO = window.CASO, CALC = window.CALCULOS, F = CALC.fmt;
-  let K = window.CONTENIDO.construir(window.PROYECTO, X, CALC, CASO);
+  const XA = window.EXCEL_E1 || null; // foto del Excel entregado: «antes» de las correcciones
+  let K = window.CONTENIDO.construir(window.PROYECTO, X, CALC, CASO, XA);
   const P = K.P; // datos del proyecto ya combinados con los documentos del caso
   const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -323,6 +327,16 @@ code{font-family:Consolas, "Cascadia Code", monospace; font-size:.92em; backgrou
       </div>
       <div class="pista rv" style="--i:6"><span class="flecha">↓</span> Desplázate o usa <kbd>↓</kbd> <kbd>↑</kbd> · <kbd>F</kbd> pantalla completa</div>
     </div>`; } });
+
+  // Correcciones aplicadas al Capítulo I (observaciones del asesor)
+  if (K.correcciones && K.correcciones.length) S.push({ id: 'correcciones', nav: 'Correcciones', html: () => `<div class="wrap">
+      ${cab('', 'Observaciones del asesor', 'Correcciones aplicadas al Capítulo I')}
+      <ul class="obs rv" style="--i:2">${(P.correcciones || []).map((o) => `<li><strong>${esc(o.id)}.</strong> ${esc(o.observacion)}</li>`).join('')}</ul>
+      <div class="card rv" style="--i:3;padding:10px 12px"><table>
+        <thead><tr><th>Obs.</th><th>Sección</th><th>Qué cambió</th><th>Antes (entrega de la Asesoría 1)</th><th>Ahora (corregido)</th></tr></thead>
+        <tbody>${K.correcciones.map((c) => `<tr><td><strong>${esc(c.id)}</strong></td><td style="white-space:nowrap">${esc(c.seccion)}</td><td>${esc(c.cambio)}</td><td class="small">${esc(c.antes)}</td><td><strong>${esc(c.despues)}</strong></td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>` });
 
   // 1. Título
   S.push({ id: 'titulo', nav: '1 · Título', html: () => {
@@ -579,7 +593,7 @@ code{font-family:Consolas, "Cascadia Code", monospace; font-size:.92em; backgrou
       const v = Number(valor);
       if (!(v > 0)) return;
       const P2 = Object.assign({}, P, { costoHora: Object.assign({}, P.costoHora, { valor: v }) });
-      const K2 = window.CONTENIDO.construir(P2, X, CALC, CASO);
+      const K2 = window.CONTENIDO.construir(P2, X, CALC, CASO, XA);
       document.getElementById('eco-res').innerHTML = rico(K2.justificacion.economicaResumen);
       document.getElementById('eco-tabla').innerHTML = ecoTabla(K2);
       dibujarROI(K2, false);
@@ -608,6 +622,15 @@ code{font-family:Consolas, "Cascadia Code", monospace; font-size:.92em; backgrou
         <div class="card rv" style="--i:11"><span class="et2">Variable dependiente</span>${esc(O.vd)}</div>
       </div>
     </div>`; } });
+
+  // Metas escalonadas de regresión
+  if (K.objetivos.escalonada && K.objetivos.escalonada.length) S.push({ id: 'metas', nav: '7 · Metas', html: () => `<div class="wrap">
+      ${cab(7, 'Metas escalonadas de regresión', 'Meta conservadora en este proyecto y meta final posterior')}
+      <div class="card rv" style="--i:2;padding:10px 12px"><table>
+        <thead><tr><th>Etapa</th><th>Casos automatizados</th><th>Regresión</th><th>Cálculo</th></tr></thead>
+        <tbody>${K.objetivos.escalonada.map((m) => `<tr><td><strong>${esc(m.etapa)}</strong></td><td style="white-space:nowrap">${esc(m.automatizacion)}</td><td style="white-space:nowrap"><strong>${esc(m.regresion)}</strong></td><td class="small">${esc(m.calculo)}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>` });
 
   S.push({ id: 'matriz', nav: '7 · Matriz', html: () => {
     const O = K.objetivos;

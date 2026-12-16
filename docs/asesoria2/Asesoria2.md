@@ -1,7 +1,7 @@
 # Qué presentar en la Asesoría 2
 
-- Sobre los tiempos de objetivos, mantener un tiempo conservador progresivo de acuerdo al objetivo final bajar a un 30% .
-- En el conexto que otros impactos generacon la integracion de IA en los equipos de calidad software.
+- Sobre los tiempos de objetivos, mantener un tiempo conservador progresivo de un 30% como primera meta. Considerarlo los objetivos referente a diseño de casos de prueba y en la automatizacion de prueba.
+- En el conexto actual que otros impactos generan la integracion de IA en los equipos de calidad software. Como por ejemplo indicar los impedimientos reales que aun no todos los equipo usen la automatizacion o la IA en el proceso calidad de software.
 
 ## Capítulo II · Marco teórico: 
 antecedentes (mínimo 8 de los últimos 5 años: 5 internacionales y 3 nacionales o latinoamericanos), bases teóricas y definición de términos, con citas APA.

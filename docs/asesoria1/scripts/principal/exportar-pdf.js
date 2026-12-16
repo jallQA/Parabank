@@ -13,6 +13,10 @@
  *    esquema (marcadores) del PDF en qué página cae cada título, y la 2.ª
  *    escribe esos números en el índice.
  *
+ * Reutilización (Asesoría 2): exporta armarHtml y las utilidades de impresión. La opción
+ *   «capitulos» de armarHtml agrega capítulos después del Capítulo I (índice, HTML, tablas
+ *   numeradas y referencias); sin esa opción la salida es la del Capítulo I.
+ *
  * Salidas:
  *   entregables/Proyecto_Final_AI_Powered_QE_ParaBank.pdf   entregable (para el asesor)
  *   revision/proyecto-final.generado.html                    HTML intermedio (interno)
@@ -32,6 +36,7 @@ const MOD = {
   calculos: path.join(SECUNDARIO, 'calculos.js'),
   contenido: path.join(SECUNDARIO, 'contenido.js'),
 };
+const FOTO_E1 = path.join(BASE, 'revision', 'excel-asesoria1-E1.json'); // «antes» de las correcciones
 const SALIDA = {
   pdf: path.join(BASE, 'entregables', 'Proyecto_Final_AI_Powered_QE_ParaBank.pdf'),
   html: path.join(BASE, 'revision', 'proyecto-final.generado.html'),
@@ -137,7 +142,7 @@ function tabla(n, titulo, cabeceras, filas, clase = '') {
 }
 const lista = (items, clase = '') => `<ul class="${clase}">${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
 
-function armarHtml(K, X, CALC, paginas) {
+function armarHtml(K, X, CALC, paginas, op = {}) {
   const { P, C } = K;
   const { num, h } = CALC.fmt;
   const por = P.portada, del = P.delimitacion;
@@ -146,7 +151,9 @@ function armarHtml(K, X, CALC, paginas) {
   const agentes = P.agentes.map((a) => a.nombre.charAt(0).toLowerCase() + a.nombre.slice(1));
 
   // Índice (los números de página llegan en la 2.ª pasada)
+  const hayCorr = !!(K.correcciones && K.correcciones.length);
   const indice = [
+    ...(hayCorr ? [{ t: 'Correcciones aplicadas al Capítulo I', n: 0 }] : []),
     { t: 'Capítulo I · Realidad problemática', n: 0 },
     { t: '1.1 Descripción de la realidad problemática', n: 1 },
     { t: '1.2 Evidencias y línea base', n: 1 },
@@ -156,11 +163,26 @@ function armarHtml(K, X, CALC, paginas) {
     { t: '1.6 Delimitación y viabilidad', n: 1 },
     { t: '1.7 Objetivos', n: 1 },
     { t: '1.8 Hipótesis', n: 1 },
+    ...((op.indiceExtra) || []),
     { t: 'Referencias', n: 0 },
     { t: 'Anexo · Matriz de consistencia', n: 0 },
   ];
   const pag = (t) => (paginas && paginas[normalizar(t)]) || '';
   const htmlIndice = indice.map((e) => `<div class="toc n${e.n}"><span>${esc(e.t)}</span><i></i><b>${pag(e.t)}</b></div>`).join('\n');
+
+  // Tablas numeradas en orden de aparición
+  let nTabla = 0;
+  const nt = () => ++nTabla;
+
+  // Correcciones aplicadas al Capítulo I
+  const tCorr = !hayCorr ? '' : tabla(nt(), 'Correcciones aplicadas al Capítulo I', ['Obs.', 'Sección', 'Qué cambió', 'Antes (entrega de la Asesoría 1)', 'Ahora (corregido)'],
+    K.correcciones.map((c) => [`<strong>${esc(c.id)}</strong>`, esc(c.seccion), esc(c.cambio), esc(c.antes), `<strong>${esc(c.despues)}</strong>`]), 'c-corr');
+  const correcciones = !hayCorr ? '' : `<section class="correcciones">
+<h1>Correcciones aplicadas al Capítulo I</h1>
+<p>Observaciones del asesor a la entrega de la Asesoría 1 y cambios realizados en este documento:</p>
+${lista((P.correcciones || []).map((o) => `<strong>${esc(o.id)}.</strong> ${esc(o.observacion)}`))}
+${tCorr}
+</section>`;
 
   // 1.1
   const realidad = K.realidad.niveles.map((nv) => `<h3>${esc(nv.nivel)}</h3>` + lista(nv.puntos.map((p) =>
@@ -168,20 +190,22 @@ function armarHtml(K, X, CALC, paginas) {
   const propuesta = `Con este propósito se propone un agente de IA para QA que cumple ${agentes.length} funciones —${esc(unirY(agentes))}— junto con la automatización de los casos en Playwright + TypeScript ejecutada en GitHub Actions. Todo lo que genera la IA pasa por revisión humana antes de usarse.`;
 
   // 1.2
-  const t1 = tabla(1, `Línea base del proceso de pruebas de ParaBank (pre-test)`, ['Indicador', 'Valor actual', 'Fuente', 'Periodo'],
+  const nLB = nt();
+  const t1 = tabla(nLB, `Línea base del proceso de pruebas de ParaBank (pre-test)`, ['Indicador', 'Valor actual', 'Fuente', 'Periodo'],
     K.lineaBase.filas.map((f) => [`<strong>${esc(f.dato)}</strong>`, esc(f.valor), fuente(f.fuente), esc(f.periodo)]), 'c-lb');
-  const t2 = tabla(2, 'Indicadores de resultado: línea base, meta y cálculo', ['ID', 'Indicador', 'Línea base', 'Meta', 'Cálculo', 'Instrumento'],
+  const nInd = nt();
+  const t2 = tabla(nInd, 'Indicadores de resultado: línea base, meta y cálculo', ['ID', 'Indicador', 'Línea base', 'Meta', 'Cálculo', 'Instrumento'],
     K.lineaBase.metricas.map((m) => [`<strong>${m.id}</strong>`, esc(m.indicador), esc(m.baseTxt), esc(m.metaTxt), fuente(m.calculo), esc(m.instrumento)]), 'c-ind');
 
   // 1.3
-  const t3 = tabla(3, 'Causas, problema central y efectos (árbol de problemas)', ['Causas', 'Problema central', 'Efectos'],
+  const t3 = tabla(nt(), 'Causas, problema central y efectos (árbol de problemas)', ['Causas', 'Problema central', 'Efectos'],
     [[lista(K.causas.causas.map(esc)), `<strong>${esc(K.causas.problema)}</strong>`, lista(K.causas.efectos.map(esc))]], 'c-arbol');
-  const t4 = tabla(4, `Diagrama de Ishikawa (6M) del efecto «${K.causas.ishikawaEfecto}»`, ['Categoría', 'Causas'],
+  const t4 = tabla(nt(), `Diagrama de Ishikawa (6M) del efecto «${K.causas.ishikawaEfecto}»`, ['Categoría', 'Causas'],
     K.causas.ishikawa.map((c) => [`<strong>${esc(c.categoria)}</strong>`, esc(c.causas.join(' · '))]), 'c-ishi');
 
   // 1.5
   const J = K.justificacion;
-  const t5 = tabla(5, 'Justificación económica', ['Concepto', 'Cálculo', 'Resultado'],
+  const t5 = tabla(nt(), 'Justificación económica', ['Concepto', 'Cálculo', 'Resultado'],
     J.economica.map((e) => [esc(e.concepto.replace(/,\s*Excel [A-Z]+\d+/, '')), fuente(e.calculo), `<strong>${esc(e.resultado)}</strong>`]), 'c-eco');
 
   // 1.6 (la viabilidad en horas sale del Excel y del PERT)
@@ -196,14 +220,21 @@ function armarHtml(K, X, CALC, paginas) {
 
   // 1.4, 1.7, 1.8
   const F = K.formulacion, O = K.objetivos;
+  const tEsc = !(O.escalonada && O.escalonada.length) ? '' : tabla(nt(), 'Metas escalonadas de regresión', ['Etapa', 'Casos automatizados', 'Regresión', 'Cálculo'],
+    O.escalonada.map((m) => [`<strong>${esc(m.etapa)}</strong>`, esc(m.automatizacion), `<strong>${esc(m.regresion)}</strong>`, esc(m.calculo)]), 'c-esc');
   const ol = (pref, items) => `<ol class="ids">${items.map((t, i) => `<li><strong>${pref}${i + 1}:</strong> ${negrita(t)}</li>`).join('')}</ol>`;
 
+  // Capítulos adicionales (Asesoría 2): sus tablas siguen la numeración del Capítulo I
+  const extra = op.capitulos ? op.capitulos({ nt, tabla, lista, esc, negrita }) : { html: '', referencias: [], css: '' };
+
   // Referencias (APA 7, orden alfabético)
-  const refs = [...K.realidad.referencias].sort((a, b) => a.apa.localeCompare(b.apa, 'es'))
+  // (APA: del mismo autor, las obras «s. f.» van antes que las fechadas)
+  const claveRef = (r) => r.apa.replace(/\(s\. f\./g, '(0000');
+  const refs = [...K.realidad.referencias, ...(extra.referencias || [])].sort((a, b) => claveRef(a).localeCompare(claveRef(b), 'es'))
     .map((r) => `<p class="ref">${esc(r.apa)} <a href="${esc(r.url)}">${esc(r.url)}</a></p>`).join('\n');
 
   // Anexo
-  const t6 = tabla(6, 'Matriz de consistencia', ['Nivel', 'Problema', 'Objetivo', 'Hipótesis', 'Variables', 'Indicadores', 'Instrumento'],
+  const t6 = tabla(nt(), 'Matriz de consistencia', ['Nivel', 'Problema', 'Objetivo', 'Hipótesis', 'Variables', 'Indicadores', 'Instrumento'],
     O.matriz.map((m) => [`<strong>${esc(m.nivel)}</strong>`, esc(m.problema), esc(m.objetivo), negrita(m.hipotesis), esc(m.variables), esc(m.indicadores), esc(m.instrumento)]), 'c-matriz');
 
   return `<!DOCTYPE html>
@@ -276,10 +307,13 @@ td ul { margin: 0; padding-left: 12pt; }
 .c-ishi td:nth-child(1) { width: 24%; }
 .c-eco td:nth-child(1) { width: 34%; } .c-eco td:nth-child(3) { width: 24%; }
 .c-matriz { font-size: 7.5pt; line-height: 1.22; }
+.c-corr { font-size: 8.5pt; } .c-corr td:nth-child(1) { width: 6%; } .c-corr td:nth-child(2) { width: 9%; }
+.c-esc { font-size: 9pt; } .c-esc td:nth-child(1) { width: 24%; } .c-esc td:nth-child(4) { width: 42%; }
+section.correcciones { break-after: page; }
 .c-matriz td, .c-matriz th { padding: 3pt 4pt; }
 .nota { font-size: 9pt; color: #555; }
 .ref { padding-left: 24pt; text-indent: -24pt; text-align: left; margin-bottom: 5pt; }
-</style>
+${extra.css || ''}</style>
 </head>
 <body>
 
@@ -302,6 +336,8 @@ td ul { margin: 0; padding-left: 12pt; }
 ${htmlIndice}
 </section>
 
+${correcciones}
+
 <h1>Capítulo I · Realidad problemática</h1>
 
 <h2>1.1 Descripción de la realidad problemática</h2>
@@ -310,7 +346,7 @@ ${realidad}
 <p>${propuesta}</p>
 
 <h2>1.2 Evidencias y línea base</h2>
-<p>La línea base describe el proceso actual de pruebas de los ${flujos.length} flujos críticos; las cifras de esfuerzo provienen del plan de estimación del equipo. Los indicadores de la Tabla 2 permiten comparar el antes (pre-test) y el después (post-test) de la intervención.</p>
+<p>La línea base describe el proceso actual de pruebas de los ${flujos.length} flujos críticos; las cifras de esfuerzo provienen del plan de estimación del equipo. Los indicadores de la Tabla ${nInd} permiten comparar el antes (pre-test) y el después (post-test) de la intervención.</p>
 ${t1}
 ${t2}
 <p class="nota">${esc(K.lineaBase.nota)} SUPUESTO: valor propuesto por el equipo, a validar durante la intervención.</p>
@@ -340,13 +376,14 @@ ${delimitacion}
 <p><strong>Objetivo general:</strong> ${esc(O.og)}</p>
 <p><strong>Objetivos específicos:</strong></p>
 ${ol('OE', O.oe)}
+${tEsc ? `<p>La meta del proyecto es conservadora; la reducción a la meta final se plantea de forma escalonada, después del proyecto:</p>\n${tEsc}` : ''}
 
 <h2>1.8 Hipótesis</h2>
 <p><strong>Hipótesis general:</strong> ${negrita(O.hg)}</p>
 <p><strong>Hipótesis específicas:</strong></p>
 ${ol('HE', O.he)}
 <p><strong>Variables:</strong></p>
-${lista([`<strong>Variable independiente (VI):</strong> ${esc(O.vi)}.`, `<strong>Variable dependiente (VD):</strong> ${esc(O.vd)}.`])}
+${lista([`<strong>Variable independiente (VI):</strong> ${esc(O.vi)}.`, `<strong>Variable dependiente (VD):</strong> ${esc(O.vd)}.`])}${extra.html ? '\n' + extra.html : ''}
 
 <section class="referencias">
 <h1>Referencias</h1>
@@ -371,7 +408,8 @@ function main() {
   }
   for (const m of Object.values(MOD)) delete require.cache[require.resolve(m)];
   const X = require(MOD.excel), CASO = require(MOD.caso), P0 = require(MOD.datos), CALC = require(MOD.calculos);
-  const K = require(MOD.contenido).construir(P0, X, CALC, CASO);
+  const XA = fs.existsSync(FOTO_E1) ? JSON.parse(fs.readFileSync(FOTO_E1, 'utf8')).entradas : null;
+  const K = require(MOD.contenido).construir(P0, X, CALC, CASO, XA);
   if (!P0.portada || !P0.delimitacion) throw new Error('Faltan «portada» o «delimitacion» en caso/proyecto-datos.js');
 
   const navegador = buscarNavegador();
@@ -393,4 +431,8 @@ function main() {
   if (paginas) console.log('Índice: ' + Object.entries(paginas).map(([t, p]) => `${t} → ${p}`).join(' | '));
 }
 
-try { main(); } catch (e) { console.error('ERROR: ' + e.message); process.exit(1); }
+module.exports = { BASE, MOD, FOTO_E1, esc, negrita, normalizar, fechaLarga, tabla, lista, armarHtml, buscarNavegador, imprimir, paginasDelEsquema };
+
+if (require.main === module) {
+  try { main(); } catch (e) { console.error('ERROR: ' + e.message); process.exit(1); }
+}

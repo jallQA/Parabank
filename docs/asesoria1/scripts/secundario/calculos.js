@@ -68,6 +68,15 @@
     const redDiseno = 1 - hDisenoIA / hDisenoSinIA;
     const pctAuto = casosAuto / casos;
 
+    // --- Meta final escalonada (posterior al proyecto) ---
+    let final = null;
+    if (P.metaFinal && P.metaFinal.regresionDias != null) {
+      const dF = P.metaFinal.regresionDias;
+      const hFinal = (hRegBase / lb.regresionDias) * dF;                       // horas de regresión permitidas
+      const manualMax = Math.max(0, Math.floor(((hFinal - sup.horasCorridaCI.valor) * 60) / e.minEjecManual));
+      final = { dias: dF, hFinal, manualMax, autoMin: casos - manualMax, pctAutoMin: (casos - manualMax) / casos, red: 1 - dF / lb.regresionDias };
+    }
+
     // --- Economía ---
     const ahorroCicloH = hRegBase - hRegMeta;
     const ahorroDisenoH = hDisenoSinIA - hDisenoIA;
@@ -94,7 +103,7 @@
       hDisenoIA, hDisenoSinIA, redDiseno, hAutomatizacion, hEjecManual, subtotal, retrabajo, esfuerzoTotal,
       defTotal, defAntes, defEscape, hRetest,
       actividades, E, M, sigma, E2s, capacidad, alcanza, hAutoPert,
-      hRegBase, hRegMeta, redReg, diasMeta, hPorDiaImplicito,
+      hRegBase, hRegMeta, redReg, diasMeta, hPorDiaImplicito, final,
       ahorroCicloH, ahorroCicloS: ahorroCicloH * costo,
       ahorroDisenoH, ahorroDisenoS: ahorroDisenoH * costo,
       invPertH, invPertS: invPertH * costo, invParamH, invParamS: invParamH * costo,

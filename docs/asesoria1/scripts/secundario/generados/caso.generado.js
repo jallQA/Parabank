@@ -1,7 +1,7 @@
 /* ARCHIVO GENERADO por docs/asesoria1/scripts/principal/actualizar.js desde caso/*.md — no editar a mano. */
 (function (root) {
   const CASO = {
-    "leido": "2026-12-04",
+    "leido": "2026-12-15",
     "archivos": [
       "plan.md",
       "politica-ia.md",
@@ -17,9 +17,10 @@
           "Estimación base (hoja «Esfuerzo de pruebas»)",
           "Enfoque: qué se automatiza y qué queda manual",
           "Criterios medibles",
-          "Métricas"
+          "Métricas",
+          "Indicadores del Capítulo I (I1–I5)"
         ],
-        "tablas": 5
+        "tablas": 6
       },
       "politica-ia.md": {
         "titulo": "Política de uso de IA · ParaBank (web + API)",
@@ -100,7 +101,7 @@
       "planSecciones": {
         "Alcance": "Entra: 3 flujos críticos, en web (UI) y API: (1) Registro en banca digital, (2) Apertura / creación de cuentas, (3) Transacciones bancarias: transferencias entre cuentas del mismo banco (confirmado 03/12/2026). 3 HU · 60 casos (ver cálculo abajo). Diseño, automatización, ejecución, gestión de defectos, re-test y regresión. Perfiles de usuario: cliente nuevo y cliente registrado. Pruebas de performance (incluidas el 03/12/2026): medición de tiempos de respuesta de la API de los 3 flujos con baja concurrencia, sin pruebas de carga ni de estrés porque el ambiente es público y compartido; 12,33 h en el PERT (SUPUESTO, ver wbs.md 4.4). · No entra: otros módulos de ParaBank fuera de los 3 flujos; perfil administrador; pruebas de carga/estrés, seguridad y visual (no están estimadas en el PERT); datos reales de clientes.",
         "Riesgos": "Ver riesgos.md (probabilidad × impacto). Riesgo de calidad residual del Excel: ~2,4 defectos podrían escapar (ver Métricas).",
-        "Enfoque": "Ver detalle abajo: niveles API + UI con Playwright + TypeScript, ejecución en GitHub Actions. 30 casos automatizados (50 %) / 30 manuales (50 %).",
+        "Enfoque": "Ver detalle abajo: niveles API + UI con Playwright + TypeScript, ejecución en GitHub Actions. 18 casos automatizados (30 %) / 42 manuales (70 %) (meta conservadora corregida tras la Asesoría 1).",
         "Ambientes y datos": "Ambiente de pruebas de la propuesta: https://parabank.parasoft.com/parabank/openaccount.htm (página del flujo de apertura de cuentas, sin autorización). URL base web: https://parabank.parasoft.com/parabank/ · Documentación de la API: https://parabank.parasoft.com/parabank/api-docs/index.html (Swagger UI; responde al 03/12/2026). La ruta base de los servicios se toma del Swagger al automatizar la API (3.1.2): /parabank/services/bank responde 404 en su raíz · Ejecución CI: GitHub Actions con Chromium (runner ubuntu-latest, SUPUESTO) · Cuentas de prueba: ambas modalidades: cuentas creadas en cada ejecución (cliente nuevo) y cuentas fijas precreadas con datos sintéticos (cliente registrado; credenciales en GitHub Secrets). · Datos: solo sintéticos, generados por el equipo con Faker (@faker-js/faker, elección provisional, puede cambiar); sin secretos en el repositorio.",
         "Criterios": "Entrada · Salida · Suspensión: ver tabla abajo (medibles).",
         "Roles y calendario": "Reparto equitativo (detalle por actividad en wbs.md): Jean Claude Ezquerra Ferruzo (JCE) → análisis y plan, diseño de Registro y de Cuentas, automatización UI, ejecución de Registro, scripts de performance, re-test y regresión (81,33 h). Javier Loarte Leiva (JLL) → estrategia QE, datos de prueba, diseño de Transacciones, automatización API, ejecución de Cuentas y Transacciones, gestión de defectos, ejecución de performance, coordinación e informe (78,25 h). Aprobación del test plan: ambos integrantes, después de las correcciones del asesor. Hitos (reprogramados el 03/12/2026): E1 04/12/2026 · E2 15/12/2026 · E3 29/12/2026 · E4 06/01/2027 · Final 13/01/2027. Capacidad: 32 h/sem del equipo (16 h c/u) × 6 semanas (07/12/2026 → 15/01/2027) = 192 h ≥ E + 2σ = 173,08 h → alcanza, con 18,92 h de margen.",
@@ -132,7 +133,7 @@
       {
         "id": "RP3",
         "tipo": "proyecto",
-        "descripcion": "Hitos ajustados → E1 se entrega el 04/12 (estaba al 23/11) y desplaza el resto; el cronograma termina el 13/01/2027 con solo 2,1 d lab. de holgura frente al cierre de la ventana (15/01) y no descuenta feriados (08/12, 25/12, 01/01 → +3 d lab., fin 18/01) → entregas tardías o apuro que baja la calidad. (Depende del caso.)",
+        "descripcion": "Hitos ajustados → E1 se entrega el 04/12 (estaba al 23/11) y desplaza el resto; el cronograma termina el 13/01/2027 con solo 2,1 d lab. de holgura frente al cierre de la ventana (15/01); los feriados (08/12, 25/12, 01/01) se trabajan como días laborables (decisión del equipo, 15/12/2026) → entregas tardías o apuro que baja la calidad. (Depende del caso.)",
         "p": 4,
         "i": 4,
         "pxi": 16,
@@ -162,7 +163,7 @@
       {
         "id": "RP4",
         "tipo": "proyecto",
-        "descripcion": "Estimación optimista → Re-test = 3 h en el PERT frente a 32,4 h en «Defectos esperados» (21,6 × 1,5 h); automatización 65,3 h PERT vs. 45 h paramétrica → E real mayor (188,98 h con 32,4 h) y la ruta crítica se alarga ≈ 9,2 d. (Depende del caso.)",
+        "descripcion": "Estimación optimista → Re-test = 3 h en el PERT frente a 32,4 h en «Defectos esperados» (21,6 × 1,5 h); automatización 65,3 h PERT vs. 27 h paramétrica (18 casos × 90 min) → E real mayor (188,98 h con 32,4 h) y la ruta crítica se alarga ≈ 9,2 d. (Depende del caso.)",
         "p": 4,
         "i": 3,
         "pxi": 12,
@@ -172,7 +173,7 @@
       {
         "id": "RP6",
         "tipo": "proyecto",
-        "descripcion": "Datos del caso casi cerrados (03/12/2026: URL web, documentación de la API, CI con Chromium, cuentas y Faker provisional) → quedan la ruta base de la API (por tomar del Swagger), el reparto API/UI de los 30 automatizados y la aprobación del test plan (ambos integrantes, después de las correcciones del asesor) → si no se cierran antes del 15/12, se bloquean 3.1 y 4.1. (Depende del caso.)",
+        "descripcion": "Datos del caso casi cerrados (03/12/2026: URL web, documentación de la API, CI con Chromium, cuentas y Faker provisional) → quedan la ruta base de la API (por tomar del Swagger), el reparto API/UI de los 18 automatizados y la aprobación del test plan (ambos integrantes, después de las correcciones del asesor) → si no se cierran antes del 15/12, se bloquean 3.1 y 4.1. (Depende del caso.)",
         "p": 4,
         "i": 3,
         "pxi": 12,
@@ -202,7 +203,7 @@
       {
         "id": "RP10",
         "tipo": "proyecto",
-        "descripcion": "Curva de aprendizaje de Playwright + TypeScript y de CI en GitHub Actions → automatización más lenta que los 90 min/caso del Excel → 3.1 se alarga (65,3 h). (Depende de la experiencia del equipo {PENDIENTE: nivel de experiencia de cada integrante en Playwright + TypeScript y GitHub Actions}.)",
+        "descripcion": "Curva de aprendizaje de Playwright + TypeScript y de CI en GitHub Actions → automatización más lenta que lo planificado en 3.1 del PERT (65,3 h para 18 casos ≈ 218 min/caso, con framework, page objects y CI; los 90 min/caso del Excel son solo la parte variable) → 3.1 se alarga. (Depende de la experiencia del equipo {PENDIENTE: nivel de experiencia de cada integrante en Playwright + TypeScript y GitHub Actions}.)",
         "p": 3,
         "i": 3,
         "pxi": 9,
@@ -222,7 +223,7 @@
       {
         "id": "RD2",
         "tipo": "producto",
-        "descripcion": "Cobertura insuficiente (solo 50 % automatizado, 30 casos manuales en 2 ciclos) → defectos escapan a regresión → el DRE queda bajo 90 % (el Excel espera 2,4 escapes de 24). (Depende del caso.)",
+        "descripcion": "Cobertura insuficiente (solo 30 % automatizado, 42 casos manuales en 2 ciclos) → defectos escapan a regresión → el DRE queda bajo 90 % (el Excel espera 2,4 escapes de 24). (Depende del caso.)",
         "p": 3,
         "i": 4,
         "pxi": 12,

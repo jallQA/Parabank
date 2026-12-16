@@ -2,7 +2,7 @@
 
 # Revisión de fuentes · Asesoría 1
 
-> Generado el 4/12/2026, 10:52:41 a. m.. Generación anterior: 3/12/2026, 8:13:31 p. m..
+> Generado el 15/12/2026, 2:41:58 p. m.. Generación anterior: 15/12/2026, 2:41:34 p. m..
 
 ## 1. Cambios desde la última generación
 
@@ -12,7 +12,7 @@
 | plan.md | sin cambios | 3 Línea base (flujos) · controles de casos, automatización, esfuerzo, re-test y DRE (3, 6, 7) |
 | politica-ia.md | sin cambios | Documento nuevo: todavía no alimenta ninguna sección; revisar si debe hacerlo |
 | propuesta-caso.md | sin cambios | Portada (equipo) · 2 Realidad (organización) · 3 Línea base · 4 Causas · 5 y 7 (agentes por problema) |
-| proyecto-datos.js | **modificado** | Título, citas, causas, costo por hora y supuestos (todas las secciones) |
+| proyecto-datos.js | sin cambios | Título, citas, causas, costo por hora y supuestos (todas las secciones) |
 | riesgos.md | sin cambios | 4 Causas (Ishikawa ↔ riesgos) |
 | wbs.md | sin cambios | Controles de E, E + 2σ y horas de automatización (6 Justificación económica) |
 
@@ -26,7 +26,7 @@
 | Riesgos | riesgos.md | 15 (10 de proyecto, 5 de producto) |
 | Actividades WBS / hitos | wbs.md | 31 filas · 5 hitos |
 
-## 3. Control de consistencia (39 ✔ · 0 ⚠)
+## 3. Control de consistencia (44 ✔ · 0 ⚠)
 
 |  | Fuente | Regla | Detalle | Secciones |
 | :-- | :-- | :-- | :-- | :-- |
@@ -46,15 +46,20 @@
 | ✔ | plan.md | «Alcance» menciona el flujo F3 («transferencias») | Transferencias entre cuentas del mismo banco | 3, 4 |
 | ✔ | plan.md | HU en «Alcance» | 1 mención(es) = 3 | 3 |
 | ✔ | plan.md | Casos en «Alcance» | 1 mención(es) = 60 | 3, 6 |
-| ✔ | plan.md | Casos automatizados en «Enfoque» | 1 mención(es) = 30 | 3, 7 |
+| ✔ | plan.md | Casos automatizados en «Enfoque» | 1 mención(es) = 18 | 3, 7 |
 | ✔ | plan.md | Meta DRE en criterios | 1 mención(es) = 90 | 3, 7 |
 | ✔ | plan.md | Estimación: total de casos | 60 | 3, 6 |
-| ✔ | plan.md | Estimación: horas de diseño | 10 | 3 |
-| ✔ | plan.md | Estimación: horas de automatización | 45 | 6 |
-| ✔ | plan.md | Estimación: horas de ejecución manual | 20 | 6 |
-| ✔ | plan.md | Estimación: esfuerzo de pruebas | 90 | 6 |
+| ✔ | plan.md | Estimación: horas de diseño | 14 | 3 |
+| ✔ | plan.md | Estimación: horas de automatización | 27 | 6 |
+| ✔ | plan.md | Estimación: horas de ejecución manual | 28 | 6 |
+| ✔ | plan.md | Estimación: esfuerzo de pruebas | 82,8 | 6 |
 | ✔ | plan.md | Estimación: horas de re-test | 32,4 | 6 |
-| ✔ | plan.md | Estimación: total pruebas + re-test | 122,4 | 6 |
+| ✔ | plan.md | Estimación: total pruebas + re-test | 115,2 | 6 |
+| ✔ | plan.md | Meta de I1 en «Indicadores del Capítulo I» | 14 | 3, 7 |
+| ✔ | plan.md | Meta de I2 en «Indicadores del Capítulo I» | 2,9 | 3, 7 |
+| ✔ | plan.md | Meta de I3 en «Indicadores del Capítulo I» | 30 | 3, 7 |
+| ✔ | plan.md | Meta de I4 en «Indicadores del Capítulo I» | 90 | 3, 7 |
+| ✔ | plan.md | Meta de I5 en «Indicadores del Capítulo I» | 80 | 3, 7 |
 | ✔ | wbs.md | Actividades nivel 3 = actividades del PERT | 18 en WBS · 18 en Excel | 6 |
 | ✔ | wbs.md | Suma de E (nivel 3) = PERT E del Excel | WBS 159,58 h · Excel 159,58 h | 6 |
 | ✔ | wbs.md | Cuadre de E | 1 mención(es) = 159,58 | 6 |

@@ -8,7 +8,7 @@
 | # | Supuesto | Por qué |
 | :---- | :---- | :---- |
 | S1 | **32 h/sem = total del equipo** (2 personas × 16 h = 3,2 h/día c/u, lun–vie). Equipo = 6,4 h/día laborable. | Confirmado por el equipo (03/12/2026). |
-| S2 | Inicio **mar 24/11/2026**. Sin feriados (08/12, 25/12 y 01/01 se tratan como laborables). | CLAUDE.md calcula desde el 24/11. Con esos 3 feriados el fin se corre 3 días lab. (13/01 → 18/01/2027). |
+| S2 | Inicio **mar 24/11/2026** (1.1.1, antes de la ventana de capacidad de S3, que se mantiene). Sin feriados: 08/12, 25/12 y 01/01 se tratan como laborables. | Decisión del equipo (15/12/2026): no se consideran feriados en el proceso; la ventana de capacidad no cambia (S3). |
 | S3 | Ventana de capacidad: **6 semanas, del 07/12/2026 al 15/01/2027** (30 días lab. × 6,4 h = 192 h). Empieza después de E1 (04/12). | Excel B32 = 6; confirmado por el equipo (03/12/2026). |
 | S4 | Dependencias (el Excel no las trae): plan → estrategia → {diseño ×3, datos} → {automatización UI, API} → ejecución ×3 → defectos → re-test → regresión → informe. Performance: scripts tras la automatización API → ejecución de performance → informe. La ejecución espera a la automatización porque `plan.md` exige «smoke automatizado pasa» como criterio de entrada. | Lógica de proceso + criterios de `plan.md`. |
 | S5 | Entregable de cada hito: E1 = análisis y plan · E2 = diseño de casos + datos · E3 = automatización · E4 = ejecución, defectos, re-test y performance · Final = regresión + informe. | Confirmado por el equipo (03/12/2026); performance se agregó a E4. |
@@ -96,7 +96,7 @@ Con recursos reales y E1 el 04/12, el proyecto termina el **13/01/2027**. Son 36
 
 **Lectura**
 - Los hitos se fijaron en la fecha de fin de su entregable en el cronograma, por eso su holgura de calendario es 0 d. El único margen es el del **Final**: 2,1 d lab. hasta el 15/01.
-- **Los feriados se comen ese margen**: 08/12, 25/12 y 01/01 son 3 d lab. → el Final pasaría al 18/01/2027, 1 d lab. fuera de la ventana. {PENDIENTE: ¿se trabaja en feriados o se adelantan tareas?}
+- **Feriados**: no se consideran en el proceso (decisión del equipo, 15/12/2026). 08/12, 25/12 y 01/01 se trabajan como días laborables, así que el margen del Final (2,1 d lab.) se mantiene.
 - **3.1.1 (33,33 h, JCE) es la tarea que más pesa**: cualquier atraso ahí mueve E3, E4 y el Final.
 
 ## Holgura frente a capacidad
@@ -115,6 +115,9 @@ Con recursos reales y E1 el 04/12, el proyecto termina el **13/01/2027**. Son 36
 
 ## Observaciones a revisar
 
-1. **Re-test subestimado en el PERT**: 3 h (fila 16) contra 21,6 defectos × 1,5 h = **32,4 h** en la hoja «Defectos esperados» (cifra tomada de `plan.md`, no recalculada aquí). Si se usa 32,4 h: E = 159,58 − 3 + 32,4 = **188,98 h**. Todavía entra en 192 h (holgura 3,02 h), pero no con 2σ. Como 4.2.2 está en la ruta crítica, el cronograma se alargaría ≈ 29,4 / 3,2 = 9,2 días lab. (fin ≈ 26/01/2027, fuera de la ventana).
+1. **Re-test subestimado en el PERT**: 3 h (fila 16) contra 21,6 defectos × 1,5 h = **32,4 h** en la hoja «Defectos esperados» (cifra tomada de `plan.md`, no recalculada aquí). Si se usa 32,4 h: E = 159,58 − 3 + 32,4 = **188,98 h**. Todavía entra en 192 h (holgura 3,02 h), pero no con 2σ. Como 4.2.2 está en la ruta crítica, el cronograma se alargaría ≈ 29,4 / 3,2 = 9,2 días lab. (fin ≈ 26/01/2027, fuera de la ventana). **Decisión del equipo (15/12/2026):** el PERT mantiene 3 h; las 32,4 h quedan como escenario pesimista, cubierto por RP4.
 2. **Hitos reprogramados (03/12/2026)** para la ventana de 6 semanas: E1 23/11 → 04/12 · E2 04/12 → 15/12 · E3 18/12 → 29/12 · E4 22/01 → 06/01 · Final 13/02 → 13/01.
 3. **Performance** entra con estimación SUPUESTO (S7). **Seguridad** sigue fuera de la estimación; si entra, hay que estimarla y añadirla al WBS.
+4. **Regresión con 30 % automatizado (meta 1)**: un ciclo de regresión necesita 42 × 20 ÷ 60 + 0,5 = 14,5 h y 4.3.1 tiene E = 12 h. Se cubre sin cambiar el PERT (decisión del equipo, 15/12/2026): 4.1 (18 h) ejecuta el ciclo 1, que necesita 42 × 20 ÷ 60 + 0,5 = 14,5 h, y le sobran 3,5 h; en total 4.1 + 4.3 = 18 + 12 = 30 h ≥ 2 ciclos × 14,5 h = 29 h (Excel «Esfuerzo de pruebas» B9 = 2 ciclos).
+5. **Automatización (3.1)**: se mantienen 65,33 h frente a las 27 h paramétricas de la hoja «Esfuerzo de pruebas» (18 × 90 min) (decisión del equipo, 15/12/2026). Además de los scripts, incluye el costo fijo de framework, page objects, datos y CI, que no baja al automatizar menos casos. Equivale a ≈ 218 min por caso (65,33 × 60 / 18); la alerta de RP10 se mide contra 3.1, no contra los 90 min por caso.
+6. **Diseño (2.1 = 18 h) frente a I1 (14 h)**: 2.1 incluye la evaluación de requerimientos con el agente evaluador, la generación con IA, la revisión cruzada y el checklist; I1 mide solo el tiempo de diseño de los casos (60 × 14 min ÷ 60 = 14 h). Confirmado por el equipo (15/12/2026).

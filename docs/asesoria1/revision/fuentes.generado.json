@@ -1,12 +1,12 @@
 {
-  "generado": "2026-12-04T15:52:41.955Z",
+  "generado": "2026-12-15T19:41:59.010Z",
   "archivos": {
-    "plan.md": "62ae5949c71a",
+    "plan.md": "d40c679b557f",
     "politica-ia.md": "e4ae10d5c1cd",
     "propuesta-caso.md": "a67b7ac7c263",
-    "riesgos.md": "266b3577498e",
-    "wbs.md": "73d162ece095",
-    "Plan_Estimacion_QA.xlsx": "2b60e06dfcb6",
-    "proyecto-datos.js": "24e7ba69552e"
+    "riesgos.md": "80faf0c7f404",
+    "wbs.md": "ab31cc72dddd",
+    "Plan_Estimacion_QA.xlsx": "6c001694d3c4",
+    "proyecto-datos.js": "58b5aa9a06bd"
   }
 }
