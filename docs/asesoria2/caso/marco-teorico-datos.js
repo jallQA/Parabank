@@ -21,10 +21,11 @@
     portadaFecha: '2026-12-15', // hito E2 (CLAUDE.md / wbs.md)
     periodo: { desde: 2021, hasta: 2026 },
     minimos: { total: 8, internacionales: 5, nacionales: 3 },
+    // corto: etiqueta breve para gráficos de la presentación (diagrama de Venn del slide 2.1)
     temas: [
-      { id: 'T1', nombre: 'Automatización de pruebas web o API (Playwright, Selenium, Cypress)' },
-      { id: 'T2', nombre: 'Reducción del tiempo de pruebas o de regresión con automatización o integración continua (CI)' },
-      { id: 'T3', nombre: 'Pruebas de software en banca o fintech' },
+      { id: 'T1', nombre: 'Automatización de pruebas web o API (Playwright, Selenium, Cypress)', corto: 'Automatización web / API' },
+      { id: 'T2', nombre: 'Reducción del tiempo de pruebas o de regresión con automatización o integración continua (CI)', corto: 'Menos tiempo de prueba / CI' },
+      { id: 'T3', nombre: 'Pruebas de software en banca o fintech', corto: 'Banca y fintech' },
     ],
 
     // ------------------------------------------------------------ 2.1 Antecedentes

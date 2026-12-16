@@ -2,7 +2,7 @@
 
 # Revisión de fuentes · Asesoría 2
 
-> Generado el 15/12/2026, 4:19:38 p. m.. Generación anterior: 15/12/2026, 4:17:10 p. m..
+> Generado el 16/12/2026, 5:35:10 p. m.. Generación anterior: 15/12/2026, 4:19:39 p. m..
 
 ## 1. Cambios desde la última generación
 
@@ -15,7 +15,7 @@
 | asesoria1/caso/proyecto-datos.js | sin cambios | Capítulo I (se arma desde docs/asesoria1): revisar también las cifras citadas en el Capítulo II |
 | asesoria1/caso/riesgos.md | sin cambios | Capítulo I (se arma desde docs/asesoria1): revisar también las cifras citadas en el Capítulo II |
 | asesoria1/caso/wbs.md | sin cambios | Capítulo I (se arma desde docs/asesoria1): revisar también las cifras citadas en el Capítulo II |
-| asesoria2/caso/marco-teorico-datos.js | sin cambios | Capítulo II (2.1 – 2.3 y referencias) |
+| asesoria2/caso/marco-teorico-datos.js | **modificado** | Capítulo II (2.1 – 2.3 y referencias) |
 
 ## 2. Control del Capítulo II (102 ✔ · 0 ⚠)
 

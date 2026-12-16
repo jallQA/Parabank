@@ -88,24 +88,72 @@ h2{font-size:clamp(28px,3.2vw,42px); line-height:1.15; margin:.35em 0 .25em; let
 .indice .card{padding:14px 16px; font-size:15px}
 .indice b{display:block; color:var(--accent); font-size:13px; letter-spacing:.06em; text-transform:uppercase}
 
-/* antecedentes */
-.ant-grid{display:grid; grid-template-columns:1.25fr 1fr; gap:22px}
-.col h3{margin:0 0 10px; font-size:14px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
-.mini{display:grid; gap:10px}
-.mini .card{padding:12px 16px; display:grid; gap:4px}
-.mini .cab{display:flex; justify-content:space-between; gap:10px; align-items:baseline}
-.mini .cab strong{font-size:16px}
-.mini p{margin:0; font-size:14px; color:var(--muted)}
-.detalle{display:grid; gap:12px}
-details.ant{padding:0; overflow:hidden}
-details.ant summary{list-style:none; cursor:pointer; padding:14px 18px; display:flex; flex-wrap:wrap; align-items:center; gap:10px}
-details.ant summary::-webkit-details-marker{display:none}
-details.ant summary::before{content:'▸'; color:var(--accent); transition:transform .2s}
-details.ant[open] summary::before{transform:rotate(90deg)}
-details.ant summary strong{font-size:17px}
-details.ant .cuerpo{padding:0 18px 16px 40px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 22px; font-size:15px}
-details.ant .cuerpo p{margin:0}
-details.ant .cuerpo .rel{grid-column:1 / -1; border-left:4px solid var(--accent); padding-left:12px}
+/* antecedentes: diagrama de Venn de los temas + filtros + detalle */
+:root{ --t1:#257de0; --t2:#00b894; --t3:#7c5cd6; --ia:#d6336c }
+@media (prefers-color-scheme: dark){ :root{ --t1:#338ced; --t2:#00a888; --t3:#9d86ee; --ia:#f06595 } }
+#ant, #vi, #vd{padding-top:calc(var(--barra) + 4vh); padding-bottom:6vh}
+.venn-grid{display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:26px; align-items:start}
+.venn svg{width:100%; height:calc(100vh - 280px); min-height:440px; max-height:820px; display:block; overflow:visible}
+.venn-dato{margin:0 0 10px}
+.venn .circ{fill-opacity:.09; stroke-width:2; opacity:0; transform-box:fill-box; transform-origin:center; transform:scale(.6); transition:opacity .7s, transform .9s cubic-bezier(.2,.75,.2,1)}
+.venn .circ.c1{fill:var(--t1); stroke:var(--t1)} .venn .circ.c2{fill:var(--t2); stroke:var(--t2); transition-delay:.15s} .venn .circ.c3{fill:var(--t3); stroke:var(--t3); transition-delay:.3s}
+.venn .tt{font-size:14px; font-weight:650; opacity:0; transition:opacity .6s .6s}
+.venn .pt{opacity:0; transform:translateY(10px); transition:opacity .5s, transform .6s cubic-bezier(.2,.75,.2,1); cursor:pointer; outline:none}
+.venn .pt text{font-size:13px; fill:var(--ink)}
+.venn .pt .mk{transition:filter .2s}
+.venn .pt .ia{fill:var(--ia); font-size:12px; font-weight:700}
+.venn .pt .halo{fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.5; opacity:0; transition:opacity .2s}
+.venn .pt:hover .halo, .venn .pt:focus-visible .halo, .venn .pt.sel .halo{opacity:1}
+.venn .estrella{opacity:0; transition:opacity .6s}
+.venn .estrella text{font-size:13.5px; font-weight:700; fill:var(--accent)}
+.venn .pulso{fill:none; stroke:var(--accent); stroke-width:2; opacity:0; transform-box:fill-box; transform-origin:center}
+.visible .venn .circ{opacity:1; transform:none} .visible .venn .tt{opacity:1} .visible .venn .pt{opacity:1; transform:none} .visible .venn .estrella{opacity:1}
+.visible .venn .pulso{animation:pulso 2.2s ease-out 2.6s 4}
+@keyframes pulso{0%{opacity:.8; transform:scale(1)} 100%{opacity:0; transform:scale(2.8)}}
+.venn.filtrando .pt{transition-delay:0s !important}
+.venn .pt.off{opacity:.13 !important}
+.mensaje{font-size:19px; line-height:1.4; border-left:5px solid var(--accent); padding:14px 18px}
+.mensaje strong{color:var(--accent)}
+.filtros{display:flex; gap:7px; flex-wrap:wrap; margin:14px 0 12px}
+.filtros button{border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:4px 12px; font-size:13.5px; cursor:pointer}
+.filtros button[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#fff}
+@media (prefers-color-scheme: dark){ .filtros button[aria-pressed="true"]{color:#0e131d} }
+.det-ant{height:272px; overflow:hidden; display:flex; flex-direction:column; gap:6px; padding:16px 18px}
+.det-ant h4{margin:0; font-size:17px}
+.det-ant .big{font-size:38px; font-weight:750; color:var(--accent); line-height:1.05; margin-top:4px}
+.det-ant p{margin:0; font-size:15px}
+.det-ant .vacio{margin:auto; text-align:center; color:var(--muted); font-size:15px}
+.leyenda{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:13px; color:var(--muted); margin-top:10px}
+.leyenda i{display:inline-block; width:10px; height:10px; margin-right:6px; vertical-align:0}
+/* antecedentes en detalle: un estudio a la vez */
+.barra-est{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px}
+.autores{display:flex; gap:6px; flex-wrap:wrap}
+.autores button{border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:4px 13px; font-size:14px; cursor:pointer; transition:background .25s, border-color .25s, color .25s}
+.autores button:hover{border-color:var(--accent)}
+.autores button[aria-current="true"]{background:var(--accent); border-color:var(--accent); color:#fff}
+@media (prefers-color-scheme: dark){ .autores button[aria-current="true"]{color:#0e131d} }
+.flechas{margin-left:auto; display:flex; gap:6px}
+.flechas button{width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--surface); cursor:pointer; font-size:19px; line-height:1}
+.flechas button:hover{border-color:var(--accent); color:var(--accent)}
+.escena{display:grid}
+.estudio{grid-area:1 / 1; transition:transform .55s cubic-bezier(.2,.75,.2,1), opacity .45s}
+.estudio.entra-der, .estudio.sale-der{transform:translateX(60px); opacity:0}
+.estudio.entra-izq, .estudio.sale-izq{transform:translateX(-60px); opacity:0}
+.estudio.saliendo{pointer-events:none}
+.cab-est{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:16px; align-items:stretch}
+.cab-est h3{margin:0; font-size:27px; line-height:1.15}
+.clave{display:flex; flex-direction:column; justify-content:center; border-left:5px solid var(--accent)}
+.clave .num{font-size:56px; font-weight:750; line-height:1; color:var(--accent); font-variant-numeric:tabular-nums}
+.clave .frase{font-size:19px; font-weight:600; line-height:1.35}
+.pasos{position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-top:20px}
+.pasos .linea{position:absolute; top:17px; left:18px; right:18px; height:3px; background:var(--accent); transform-origin:left; transform:scaleX(0); transition:transform 1.4s cubic-bezier(.3,.7,.2,1) .2s; border-radius:3px}
+.pasos.anim .linea{transform:none}
+.paso{position:relative; display:flex; flex-direction:column; opacity:0; transform:translateY(16px); transition:opacity .5s, transform .6s cubic-bezier(.2,.75,.2,1)}
+.pasos.anim .paso{opacity:1; transform:none}
+.paso .n{position:relative; z-index:1; display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; margin-bottom:10px; box-shadow:0 0 0 5px var(--bg)}
+@media (prefers-color-scheme: dark){ .paso .n{color:#0e131d} }
+.paso .card{flex:1; padding:14px 16px; font-size:14.5px}
+.paso.rel .card{border-color:var(--accent); background:var(--accent-soft)}
 .et2{display:block; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:2px}
 
 /* síntesis: gráfico + matriz */
@@ -131,27 +179,66 @@ th{font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
 .matriz tr.proy td{background:var(--accent-soft); font-weight:650}
 .sintesis{margin-top:18px; border-left:5px solid var(--accent); font-size:16.5px}
 
-/* bases */
-.bases{display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:12px}
-.base{display:flex; flex-direction:column; gap:8px; padding:16px 18px}
-.base h4{margin:0; font-size:16.5px}
-.base p{margin:0; font-size:14.5px}
-.base .fuentes{font-size:12.5px; color:var(--muted)}
-.base details summary{cursor:pointer; font-size:13px; color:var(--accent)}
-.base details p{margin-top:8px; font-size:14px; color:var(--muted)}
-.var{font-size:15px; margin:0 0 16px; padding:12px 16px; border-left:5px solid var(--accent)}
+/* bases: mapa conceptual de cada variable */
+.mapa-grid{display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:20px; align-items:start}
+.mapa{position:relative; height:clamp(420px, calc(100vh - 420px), 620px)}
+.mapa svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none}
+.mapa path{fill:none; stroke:var(--line); stroke-width:2.2; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset .7s ease-out, stroke .3s, opacity .3s}
+.visible .mapa path{stroke-dashoffset:0}
+.mapa path.on{stroke:var(--accent); stroke-width:3}
+.mapa path.off{opacity:.25}
+.nodo{position:absolute; width:190px; padding:10px 12px; border-radius:14px; background:var(--surface); border:1.5px solid var(--line); box-shadow:var(--shadow);
+  font-size:13.5px; font-weight:600; line-height:1.3; text-align:center; cursor:pointer; transform:translate(-50%,-50%) scale(.6); opacity:0;
+  transition:transform .5s cubic-bezier(.3,1.4,.5,1), opacity .4s, border-color .25s, background .25s}
+.visible .mapa .nodo{transform:translate(-50%,-50%); opacity:1}
+.nodo:hover{border-color:var(--accent)}
+.nodo:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.mapa .nodo.on{border-color:var(--accent); background:var(--accent-soft); transform:translate(-50%,-50%) scale(1.06)}
+.mapa .nodo.off{opacity:.35}
+.nodo .oe{display:block; font-size:11px; font-weight:500; color:var(--muted); margin-top:4px}
+.centro{position:absolute; left:50%; top:50%; width:250px; padding:14px 16px; border-radius:18px; background:var(--accent); color:#fff; text-align:center; font-size:13px; line-height:1.35;
+  box-shadow:var(--shadow); transform:translate(-50%,-50%) scale(.5); opacity:0; transition:transform .6s cubic-bezier(.3,1.5,.5,1), opacity .4s}
+@media (prefers-color-scheme: dark){ .centro{color:#0e131d} }
+.visible .mapa .centro{transform:translate(-50%,-50%); opacity:1}
+.centro b{display:block; font-size:22px; letter-spacing:.04em}
+.panel-base{height:clamp(420px, calc(100vh - 420px), 620px); overflow:auto; display:flex; flex-direction:column; gap:10px}
+.panel-base h3{margin:0; font-size:19px; line-height:1.25}
+.panel-base p{margin:0; font-size:14.5px}
+.panel-base .fuentes{font-size:12.5px; color:var(--muted)}
+.panel-base details summary{cursor:pointer; font-size:14px; color:var(--accent)}
+.panel-base details p{margin-top:8px}
+.panel-base .vacio{margin:auto; text-align:center; color:var(--muted)}
+.panel-base .entra{display:flex; flex-direction:column; gap:10px; animation:entra .45s cubic-bezier(.2,.75,.2,1)}
+@keyframes entra{from{opacity:0; transform:translateX(16px)} to{opacity:1; transform:none}}
+.oe-ind{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:12px}
+.oe-ind .chip{transition:background .3s, color .3s, border-color .3s, transform .3s}
+.oe-ind .chip.on{background:var(--accent); border-color:var(--accent); color:#fff; transform:scale(1.08)}
+@media (prefers-color-scheme: dark){ .oe-ind .chip.on{color:#0e131d} }
+.oe-ind .sep{width:1px; height:20px; background:var(--line); margin:0 6px}
 
 /* trazabilidad */
 .traza td:first-child{font-weight:700; white-space:nowrap}
 .traza td{font-size:14px}
 .traza td:nth-child(3){white-space:nowrap}
 
-/* términos */
+/* términos: tarjetas que giran */
 .terms{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
-.term{padding:14px 16px; display:flex; flex-direction:column; gap:6px}
-.term h4{margin:0; font-size:17px; display:flex; justify-content:space-between; gap:8px; align-items:baseline}
-.term p{margin:0; font-size:14px}
-.term .nota{color:var(--muted); font-size:12.5px}
+.flip{perspective:1000px; height:190px; padding:0; border:0; background:none; text-align:left; cursor:pointer; border-radius:var(--radius)}
+.flip:focus-visible{outline:3px solid var(--accent); outline-offset:3px}
+.flip .in{position:relative; display:block; width:100%; height:100%; transition:transform .7s cubic-bezier(.3,.7,.2,1); transform-style:preserve-3d}
+.flip.vuelta .in{transform:rotateY(180deg)}
+.flip .cara{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; display:flex; flex-direction:column; padding:16px 18px; border-radius:var(--radius); background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow)}
+.flip .frente{justify-content:center; gap:8px}
+.flip .frente .nom{font-size:clamp(22px,2vw,28px); font-weight:700; line-height:1.15; letter-spacing:-.01em}
+.flip .frente .orig{font-size:13.5px; color:var(--muted)}
+.flip .frente .chip{align-self:flex-start}
+.flip .gira{position:absolute; bottom:10px; right:14px; font-size:13px; color:var(--muted)}
+.flip:hover .gira{color:var(--accent)}
+.flip .atras{transform:rotateY(180deg); background:var(--accent-soft); gap:6px; overflow:auto}
+.flip .atras strong.t{font-size:15px}
+.flip .atras .p{display:block; font-size:14px}
+.flip .atras .nota{color:var(--muted); font-size:12.5px}
+.terms-acc{display:flex; justify-content:space-between; align-items:center; gap:12px; margin:-10px 0 12px}
 
 /* referencias */
 .refs{columns:2; column-gap:28px; font-size:13.5px}
@@ -160,8 +247,12 @@ th{font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
 code{font-family:Consolas, "Cascadia Code", monospace; font-size:.92em; background:var(--surface-2); padding:1px 6px; border-radius:6px}
 
 @media (max-width: 900px){
-  .ant-grid,.sint-grid,.indice,.terms{grid-template-columns:1fr}
-  details.ant .cuerpo{grid-template-columns:1fr}
+  .venn-grid,.sint-grid,.indice,.terms,.cab-est,.pasos,.mapa-grid{grid-template-columns:1fr}
+  .venn svg{height:auto; min-height:0}
+  .mapa{height:auto; display:flex; flex-direction:column; gap:8px}
+  .mapa svg{display:none}
+  .mapa .nodo, .mapa .centro{position:static; width:auto; transform:none !important; opacity:1}
+  .panel-base{height:auto; min-height:200px}
   .refs{columns:1}
   #puntos,#barra .marca{display:none}
 }
@@ -232,34 +323,170 @@ code{font-family:Consolas, "Cascadia Code", monospace; font-size:.92em; backgrou
       </div>
     </div>` });
 
-  // 2.1 Antecedentes: vista general
-  const mini = (a) => `<div class="card"><div class="cab"><strong>${esc(a.autor)} (${esc(a.anio)})</strong><div class="chips">${temaChips(a)}</div></div>
-    <span class="small">${esc(a.pais)} · ${esc(a.tipo)}</span><p>${esc(a.resumen)}</p></div>`;
-  S.push({ id: 'ant', nav: '2.1 Antecedentes', html: () => `<div class="wrap">
-      ${cab('2.1', 'Antecedentes', `${todos.length} estudios sobre ${A.temas.length} temas`, A.intro)}
-      <div class="ant-grid">
-        <div class="col rv" style="--i:3"><h3>Internacionales (${A.internacionales.length})</h3><div class="mini">${A.internacionales.map(mini).join('')}</div></div>
-        <div class="col rv" style="--i:4"><h3>Nacionales y latinoamericanos (${A.nacionales.length})</h3><div class="mini">${A.nacionales.map(mini).join('')}</div>
-          <p class="small" style="margin-top:14px">${A.temas.map((t) => `<strong>${esc(t.id)}</strong> ${esc(t.nombre)}`).join('<br>')}</p></div>
+  // 2.1 Antecedentes: diagrama de Venn de los temas, con filtros y detalle al hacer clic
+  const esNac = (a) => A.nacionales.includes(a);
+  const apellido = (a) => a.autor.replace(/ et al\./, '').split(/ y /)[0];
+  const FILTROS = [
+    { id: 'todos', txt: 'Todos', pasa: () => true },
+    { id: 'ia', txt: 'Usa IA', pasa: (a) => a.usaIA },
+    { id: 'pct', txt: 'Reporta % de ahorro', pasa: (a) => a.reduccionTiempo != null },
+    { id: 'pw', txt: 'Playwright o GitHub Actions', pasa: (a) => a.herramientas.some((h) => /playwright|github actions/i.test(h)) },
+  ];
+  S.push({ id: 'ant', nav: '2.1 Antecedentes', html: () => {
+    const anios = todos.map((a) => +a.anio);
+    const centro = todos.filter((a) => A.temas.every((t) => a.temas.includes(t.id)));
+    const nIA = centro.filter((a) => a.usaIA).length;
+    const soloNac = centro.length > 0 && centro.every(esNac);
+    const mensaje = centro.length
+      ? `Solo <strong>${centro.length} estudios</strong> cruzan los ${A.temas.length} temas${soloNac ? ', todos nacionales o latinoamericanos,' : ''} y <strong>${nIA === 0 ? 'ninguno usa IA' : `solo ${nIA} ${nIA === 1 ? 'usa' : 'usan'} IA`}</strong>. Este proyecto se ubica en ese cruce, con IA.`
+      : `<strong>Ningún estudio</strong> cruza los ${A.temas.length} temas. Este proyecto se ubica en ese cruce, con IA.`;
+    return `<div class="wrap">
+      ${cab('2.1', 'Antecedentes', `${todos.length} estudios, ${A.temas.length} temas: ¿dónde se cruzan?`)}
+      <div class="venn-grid">
+        <div class="venn rv" id="venn" style="--i:3"></div>
+        <div class="rv" style="--i:4">
+          <p class="small venn-dato">Publicados entre ${Math.min(...anios)} y ${Math.max(...anios)}: ${A.internacionales.length} internacionales y ${A.nacionales.length} nacionales o latinoamericanos.</p>
+          <div class="card mensaje">${mensaje}</div>
+          <div class="filtros" role="group" aria-label="Filtrar estudios">${FILTROS.map((f) => `<button type="button" data-f="${f.id}" aria-pressed="${f.id === 'todos'}">${esc(f.txt)} (${todos.filter(f.pasa).length})</button>`).join('')}</div>
+          <div class="card det-ant" id="detAnt" aria-live="polite"><div class="vacio">Haz clic en un estudio del diagrama<br>para ver su resultado</div></div>
+          <div class="leyenda">
+            <span><i style="background:var(--ink);border-radius:50%"></i>Internacional (${A.internacionales.length})</span>
+            <span><i style="background:var(--s-inv);transform:rotate(45deg) scale(.9)"></i>Nacional o latinoamericano (${A.nacionales.length})</span>
+            <span style="color:var(--ia);font-weight:700">✦IA usa IA</span>
+          </div>
+        </div>
       </div>
-    </div>` });
+    </div>`; } });
 
-  // 2.1.1 y 2.1.2: detalle (objetivo, metodología, resultados, relación)
-  const detalle = (lista) => lista.map((a, k) => `<details class="card ant rv" style="--i:${k + 3}"${k === 0 ? ' open' : ''}>
-      <summary><strong>${esc(a.autor)} (${esc(a.anio)})</strong><span class="small">${esc(a.pais)} · ${esc(a.tipo)}</span>${temaChips(a)}</summary>
-      <div class="cuerpo">
-        <p><span class="et2">Objetivo</span>${esc(a.objetivo.charAt(0).toUpperCase() + a.objetivo.slice(1))}</p>
-        <p><span class="et2">Metodología</span>${esc(a.metodologia)}</p>
-        <p><span class="et2">Resultados</span>${esc(a.resultados)}</p>
-        <p><span class="et2">Vínculo</span><span class="chips">${a.variables.map((v) => `<span class="chip t">${esc(v)}</span>`).join('')}${oeChips(a)}</span></p>
-        <p class="rel"><span class="et2">Relación con el proyecto</span>${rico(a.relacion)}</p>
-      </div></details>`).join('');
+  function venn() {
+    const cont = document.getElementById('venn');
+    if (!cont) return;
+    const ids = A.temas.map((t) => t.id);                       // T1, T2, T3
+    const C = { [ids[0]]: { x: 300, y: 200 }, [ids[1]]: { x: 500, y: 200 }, [ids[2]]: { x: 400, y: 365 } }, R = 165;
+    const zona = (key) => ({                                     // ancla de cada región del diagrama
+      [ids[0]]: { x: 215, y: 140 }, [ids[1]]: { x: 585, y: 140 }, [ids[2]]: { x: 400, y: 470 },
+      [`${ids[0]},${ids[1]}`]: { x: 400, y: 120 }, [`${ids[0]},${ids[2]}`]: { x: 290, y: 330 }, [`${ids[1]},${ids[2]}`]: { x: 510, y: 330 },
+      [ids.join(',')]: { x: 414, y: 236 },
+    })[key];
+    const grupos = {};
+    todos.forEach((a, k) => { const key = ids.filter((t) => a.temas.includes(t)).join(','); (grupos[key] = grupos[key] || []).push(k); });
+    let pts = '', orden = 0;
+    Object.entries(grupos).forEach(([key, ks]) => {
+      const an = zona(key);
+      ks.forEach((k, j) => {
+        const paso = key === ids.join(',') ? 24 : 27;
+        const a = todos[k], y = an.y + (j - (ks.length - 1) / 2) * paso, mx = an.x - 52;
+        const etq = `${apellido(a)} ${a.anio}`;
+        const mk = esNac(a)
+          ? `<rect class="mk" x="${mx - 7}" y="${y - 7}" width="14" height="14" rx="2" transform="rotate(45 ${mx} ${y})" fill="var(--s-inv)"/>`
+          : `<circle class="mk" cx="${mx}" cy="${y}" r="7" fill="var(--ink)"/>`;
+        pts += `<g class="pt" data-k="${k}" tabindex="0" role="button" aria-label="${esc(`${a.autor} (${a.anio}), ${a.pais}`)}" style="transition-delay:${1 + orden++ * 0.12}s">
+          <rect class="halo" x="${mx - 14}" y="${y - 13}" width="${etq.length * 7.3 + (a.usaIA ? 58 : 34)}" height="26" rx="13"/>${mk}
+          <text x="${mx + 12}" y="${y + 4.5}">${esc(etq)}${a.usaIA ? ' <tspan class="ia">✦IA</tspan>' : ''}</text></g>`;
+      });
+    });
+    const ce = zona(ids.join(',')), ey = ce.y + ((grupos[ids.join(',')] || []).length + 1) / 2 * 24, ex = ce.x - 52;
+    const estrella = `<g class="estrella" style="transition-delay:${1.2 + orden * 0.12}s">
+        <circle class="pulso" cx="${ex}" cy="${ey}" r="13"/>
+        <text x="${ex}" y="${ey + 7}" text-anchor="middle" style="font-size:21px">★</text>
+        <text x="${ex + 14}" y="${ey + 5}">Este proyecto <tspan style="fill:var(--ia)">✦IA</tspan></text></g>`;
+    const circs = ids.map((t, i) => `<circle class="circ c${i + 1}" cx="${C[t].x}" cy="${C[t].y}" r="${R}"/>`).join('');
+    const tit = (t, i, x, y) => `<text class="tt" x="${x}" y="${y}" text-anchor="middle" style="fill:var(--t${i + 1})"><title>${esc(t.nombre)}</title>${esc(t.id)} · ${esc(t.corto || t.nombre)}</text>`;
+    const T_ = A.temas;
+    cont.innerHTML = `<svg viewBox="125 2 552 566" role="img" aria-label="Diagrama de Venn de los antecedentes según los temas ${esc(ids.join(', '))}">
+      ${circs}${tit(T_[0], 0, C[ids[0]].x - 60, C[ids[0]].y - R - 14)}${tit(T_[1], 1, C[ids[1]].x + 60, C[ids[1]].y - R - 14)}${tit(T_[2], 2, C[ids[2]].x, C[ids[2]].y + R + 26)}
+      ${pts}${estrella}</svg>`;
+
+    // detalle y filtros
+    const det = document.getElementById('detAnt');
+    const vacio = det.innerHTML;
+    let sel = null, filtro = FILTROS[0];
+    const pinta = (k) => {
+      if (k == null) { det.innerHTML = vacio; return; }
+      const a = todos[k];
+      det.innerHTML = `<h4>${esc(a.autor)} (${esc(a.anio)})</h4><span class="small">${esc(a.pais)} · ${esc(a.tipo)}</span>
+        ${a.reduccionTiempo != null ? `<div class="big">−${num(a.reduccionTiempo, 1)} %</div><span class="small">de tiempo de prueba</span>` : ''}
+        <p>${esc(a.resumen)}</p>
+        <div class="chips" style="margin-top:4px">${temaChips(a)}${oeChips(a)}${a.usaIA ? '<span class="chip" style="color:var(--ia);border-color:var(--ia);font-weight:700">✦ IA</span>' : ''}</div>`;
+    };
+    const elegir = (k) => { sel = k; cont.querySelectorAll('.pt').forEach((g) => g.classList.toggle('sel', +g.dataset.k === k)); pinta(k); };
+    cont.querySelectorAll('.pt').forEach((g) => {
+      const k = +g.dataset.k;
+      g.addEventListener('click', () => elegir(k));
+      g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegir(k); } });
+      g.addEventListener('mouseenter', () => { if (!g.classList.contains('off')) pinta(k); });
+      g.addEventListener('mouseleave', () => pinta(sel));
+    });
+    document.querySelectorAll('.filtros button').forEach((b) => b.addEventListener('click', () => {
+      filtro = FILTROS.find((f) => f.id === b.dataset.f);
+      cont.classList.add('filtrando');
+      document.querySelectorAll('.filtros button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+      cont.querySelectorAll('.pt').forEach((g) => {
+        const ok = filtro.pasa(todos[+g.dataset.k]);
+        g.classList.toggle('off', !ok); g.setAttribute('tabindex', ok ? '0' : '-1');
+      });
+      if (sel != null && !filtro.pasa(todos[sel])) elegir(null);
+    }));
+  }
+
+  // 2.1.1 y 2.1.2: un estudio a la vez (objetivo → metodología → resultados → relación)
+  const PASOS = [['Objetivo', (a) => esc(a.objetivo.charAt(0).toUpperCase() + a.objetivo.slice(1))], ['Metodología', (a) => esc(a.metodologia)],
+    ['Resultados', (a) => esc(a.resultados)], ['Relación con el proyecto', (a) => rico(a.relacion)]];
+  const estudioHTML = (a) => `<div class="cab-est">
+      <div class="card"><h3>${esc(a.autor)} (${esc(a.anio)})</h3><div class="small" style="margin:4px 0 10px">${esc(a.pais)} · ${esc(a.tipo)}</div>
+        <div class="chips">${temaChips(a)}${a.variables.map((v) => `<span class="chip t">${esc(v)}</span>`).join('')}${oeChips(a)}${a.usaIA ? '<span class="chip" style="color:var(--ia);border-color:var(--ia);font-weight:700">✦ IA</span>' : ''}</div>
+        <div class="small" style="margin-top:10px">${a.herramientas.map(esc).join(' · ')}</div></div>
+      <div class="card clave"><span class="et2">Resultado clave</span>${a.reduccionTiempo != null
+        ? `<div class="num" data-cuenta="${a.reduccionTiempo}">−${num(a.reduccionTiempo, 1)} %</div><div class="small" style="margin-top:6px">${esc(a.resumen)}</div>`
+        : `<div class="frase">${esc(a.resumen)}</div>`}</div>
+    </div>
+    <div class="pasos"><div class="linea"></div>${PASOS.map(([t, f], j) => `<div class="paso${j === 3 ? ' rel' : ''}" style="transition-delay:${0.35 + j * 0.3}s"><span class="n">${j + 1}</span><div class="card"><span class="et2">${t}</span>${f(a)}</div></div>`).join('')}</div>`;
+  const navEstudiosHTML = (lista) => `
+      <div class="barra-est rv" style="--i:2">
+        <div class="autores" role="group" aria-label="Estudios">${lista.map((a, i) => `<button type="button" data-i="${i}" aria-current="${i === 0}">${esc(a.autor.replace(/ et al\./, ''))}</button>`).join('')}</div>
+        <div class="flechas"><button type="button" data-d="-1" aria-label="Estudio anterior">‹</button><button type="button" data-d="1" aria-label="Estudio siguiente">›</button></div>
+      </div>
+      <div class="escena rv" style="--i:3" aria-live="polite"><div class="estudio">${estudioHTML(lista[0])}</div></div>`;
   S.push({ id: 'ant-int', nav: '2.1.1 Internacionales', html: () => `<div class="wrap">
-      ${cab('2.1.1', 'Antecedentes internacionales', 'Objetivo, metodología, resultados y relación con el proyecto', 'Abre cada estudio para ver el detalle.')}
-      <div class="detalle">${detalle(A.internacionales)}</div></div>` });
+      ${cab('2.1.1', 'Antecedentes internacionales', 'Objetivo, metodología, resultados y relación con el proyecto', 'Recorre los estudios con ‹ › o con las teclas ← →.')}
+      ${navEstudiosHTML(A.internacionales)}</div>` });
   S.push({ id: 'ant-nac', nav: '2.1.2 Nacionales y LatAm', html: () => `<div class="wrap">
-      ${cab('2.1.2', 'Antecedentes nacionales y latinoamericanos', 'Banca y finanzas en Perú y Brasil', 'Abre cada estudio para ver el detalle.')}
-      <div class="detalle">${detalle(A.nacionales)}</div></div>` });
+      ${cab('2.1.2', 'Antecedentes nacionales y latinoamericanos', 'Banca y finanzas en Perú y Brasil', 'Recorre los estudios con ‹ › o con las teclas ← →.')}
+      ${navEstudiosHTML(A.nacionales)}</div>` });
+
+  const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function contar(el) {                                          // contador 0 → cifra del estudio
+    const fin = +el.dataset.cuenta;
+    if (sinMovimiento) return;
+    const t0 = performance.now() + 350, dur = 1300;
+    const paso = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / dur)); el.textContent = `−${num(fin * (1 - Math.pow(1 - k, 3)), 1)} %`; if (k < 1) requestAnimationFrame(paso); };
+    requestAnimationFrame(paso);
+  }
+  const animarEstudio = (n) => { n.querySelector('.pasos').classList.add('anim'); const c = n.querySelector('[data-cuenta]'); if (c) contar(c); };
+  const navs = {};                                               // id del slide → avanzar(±1), para las teclas ← →
+  function navEstudios(id, lista) {
+    const sec = document.getElementById(id), escena = sec.querySelector('.escena');
+    let idx = 0;
+    const ir = (i) => {
+      const nuevo = (i + lista.length) % lista.length;
+      if (nuevo === idx) return;
+      const dir = i > idx ? 1 : -1;
+      idx = nuevo;
+      const viejo = escena.querySelector('.estudio:not(.saliendo)');
+      if (viejo) { viejo.classList.add('saliendo', dir > 0 ? 'sale-izq' : 'sale-der'); setTimeout(() => viejo.remove(), 560); }
+      const n = document.createElement('div');
+      n.className = `estudio ${dir > 0 ? 'entra-der' : 'entra-izq'}`;
+      n.innerHTML = estudioHTML(lista[idx]);
+      escena.appendChild(n);
+      requestAnimationFrame(() => requestAnimationFrame(() => { n.classList.remove('entra-der', 'entra-izq'); animarEstudio(n); }));
+      sec.querySelectorAll('.autores button').forEach((b) => b.setAttribute('aria-current', +b.dataset.i === idx));
+    };
+    sec.querySelectorAll('.autores button').forEach((b) => b.addEventListener('click', () => ir(+b.dataset.i)));
+    sec.querySelectorAll('.flechas button').forEach((b) => b.addEventListener('click', () => ir(idx + +b.dataset.d)));
+    navs[id] = (d) => ir(idx + d);
+    const obs = new IntersectionObserver((ents) => { if (ents[0].isIntersecting) { animarEstudio(escena.querySelector('.estudio')); obs.disconnect(); } }, { threshold: 0.3 });
+    obs.observe(sec);
+  }
 
   // Síntesis: reducción de tiempo reportada frente a la meta 1 + matriz de cobertura (brecha)
   S.push({ id: 'sintesis', nav: '2.1 Síntesis y brecha', html: () => {
@@ -317,20 +544,49 @@ code{font-family:Consolas, "Cascadia Code", monospace; font-size:.92em; backgrou
     void svg;
   }
 
-  // 2.2 Bases teóricas
-  const tarjetas = (lista) => lista.map((b, k) => `<div class="card base rv" style="--i:${k + 3}">
-      <h4>${esc(b.titulo)}</h4><p>${esc(b.concepto)}</p>
-      <div class="chips">${oeChips(b)}</div>
-      <details><summary>Leer la base teórica</summary>${b.parrafos.map((p) => `<p>${rico(p)}</p>`).join('')}</details>
-      <span class="fuentes">${esc(b.fuentes.join('; '))}</span></div>`).join('');
+  // 2.2 Bases teóricas: mapa conceptual (variable al centro, bases alrededor) + lectura + OE e indicadores
+  const posMapa = (n) => Array.from({ length: n }, (_, k) => { const ang = (-90 + (360 / n) * k) * Math.PI / 180; return { x: 50 + 37 * Math.cos(ang), y: 50 + 39 * Math.sin(ang) }; });
+  const mapaHTML = (clave, texto, lista) => {
+    const pos = posMapa(lista.length);
+    return `<div class="mapa-grid">
+      <div class="rv" style="--i:2">
+        <div class="mapa"><svg aria-hidden="true">${pos.map((_, k) => `<path pathLength="1" data-k="${k}" style="transition-delay:${0.45 + k * 0.12}s, 0s, 0s"/>`).join('')}</svg>
+          <div class="centro"><b>${clave}</b>${esc(texto)}</div>
+          ${lista.map((b, k) => `<button type="button" class="nodo" data-k="${k}" style="left:${pos[k].x}%;top:${pos[k].y}%;transition-delay:${0.7 + k * 0.12}s, ${0.7 + k * 0.12}s, 0s, 0s">${esc(b.titulo)}<span class="oe">${b.oe.map(esc).join(' · ')}</span></button>`).join('')}
+        </div>
+        <div class="oe-ind">${M.trazabilidad.oe.map((o) => `<span class="chip" data-id="${esc(o.id)}" title="${esc(o.texto.replace(/\*\*/g, ''))}">${esc(o.id)}</span>`).join('')}<span class="sep"></span>${M.trazabilidad.indicadores.map((i) => `<span class="chip" data-id="${esc(i.id)}" title="${esc(i.nombre)}">${esc(i.id)} · ${esc(i.nombre)}</span>`).join('')}</div>
+      </div>
+      <div class="card panel-base rv" style="--i:3" aria-live="polite"><div class="vacio">Haz clic en una base del mapa<br>para leerla</div></div>
+    </div>`;
+  };
   S.push({ id: 'vi', nav: '2.2.1 Variable independiente', html: () => `<div class="wrap">
-      ${cab('2.2.1', 'Bases teóricas · variable independiente', 'IA generativa, agentes y automatización en CI')}
-      <div class="card var rv" style="--i:2"><span class="et2">VI</span>${esc(B.vi)}</div>
-      <div class="bases">${tarjetas(B.VI)}</div></div>` });
+      ${cab('2.2.1', 'Bases teóricas · variable independiente', 'IA generativa, agentes y automatización en CI', 'Haz clic en una base para leerla y ver qué objetivo e indicador sustenta.')}
+      ${mapaHTML('VI', B.vi, B.VI)}</div>` });
   S.push({ id: 'vd', nav: '2.2.2 Variable dependiente', html: () => `<div class="wrap">
-      ${cab('2.2.2', 'Bases teóricas · variable dependiente', 'Calidad, proceso de pruebas, regresión, riesgo y métricas')}
-      <div class="card var rv" style="--i:2"><span class="et2">VD</span>${esc(B.vd)}</div>
-      <div class="bases">${tarjetas(B.VD)}</div></div>` });
+      ${cab('2.2.2', 'Bases teóricas · variable dependiente', 'Calidad, proceso de pruebas, regresión, riesgo y métricas', 'Haz clic en una base para leerla y ver qué objetivo e indicador sustenta.')}
+      ${mapaHTML('VD', B.vd, B.VD)}</div>` });
+
+  function mapa(id, clave, lista) {
+    const sec = document.getElementById(id), m = sec.querySelector('.mapa'), svg = m.querySelector('svg'), panel = sec.querySelector('.panel-base');
+    const pos = posMapa(lista.length);
+    const lineas = () => {                                       // en píxeles, para que el trazo no se deforme
+      const W = m.clientWidth, H = m.clientHeight;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.querySelectorAll('path').forEach((p, k) => p.setAttribute('d', `M${W / 2},${H / 2} L${(pos[k].x / 100) * W},${(pos[k].y / 100) * H}`));
+    };
+    lineas();
+    addEventListener('resize', lineas);
+    sec.querySelectorAll('.nodo').forEach((nd) => nd.addEventListener('click', () => {
+      const k = +nd.dataset.k, b = lista[k], ids = [...b.oe, ...b.indicadores];
+      sec.querySelectorAll('.nodo').forEach((x) => { x.classList.toggle('on', x === nd); x.classList.toggle('off', x !== nd); x.style.transitionDelay = '0s'; });
+      svg.querySelectorAll('path').forEach((p) => { p.classList.toggle('on', +p.dataset.k === k); p.classList.toggle('off', +p.dataset.k !== k); });
+      sec.querySelectorAll('.oe-ind .chip').forEach((c) => c.classList.toggle('on', ids.includes(c.dataset.id)));
+      panel.innerHTML = `<div class="entra"><span class="et2">${clave} · base ${k + 1} de ${lista.length}</span><h3>${esc(b.titulo)}</h3>
+        <p style="font-size:16px">${esc(b.concepto)}</p><div class="chips">${oeChips(b)}</div>
+        <details><summary>Leer la base teórica</summary>${b.parrafos.map((p) => `<p>${rico(p)}</p>`).join('')}</details>
+        <span class="fuentes">${esc(b.fuentes.join('; '))}</span></div>`;
+    }));
+  }
 
   // Trazabilidad con el Capítulo I
   S.push({ id: 'traza', nav: 'Trazabilidad', html: () => {
@@ -345,11 +601,17 @@ code{font-family:Consolas, "Cascadia Code", monospace; font-size:.92em; backgrou
     </div>`; } });
 
   // 2.3 Términos
+  // Tarjetas que giran: al frente el término, atrás su definición
+  const origenTerm = (t) => t.operacional
+    ? '<span class="chip">definición operacional</span>'
+    : `<span class="orig">${t.istqb && t.istqb.toLowerCase() !== t.termino.toLowerCase() ? `Glosario ISTQB: «${esc(t.istqb)}»` : 'Glosario ISTQB'}</span>`;
   S.push({ id: 'terminos', nav: '2.3 Términos', html: () => `<div class="wrap">
-      ${cab('2.3', 'Definición de términos', '', T.intro)}
-      <div class="terms">${T.lista.map((t, k) => `<div class="card term rv" style="--i:${k + 2}">
-        <h4>${esc(t.termino)}${t.operacional ? '<span class="chip">operacional</span>' : ''}</h4>
-        <p>${rico(t.definicion)}</p>${t.nota ? `<p class="nota">${rico(t.nota)}</p>` : ''}</div>`).join('')}</div>
+      ${cab('2.3', 'Definición de términos', `${T.lista.length} términos clave`, T.intro)}
+      <div class="terms-acc rv" style="--i:2"><span class="small">Haz clic en una tarjeta para ver su definición.</span><button class="btn" type="button" id="girarTodas" aria-pressed="false">Ver todas las definiciones</button></div>
+      <div class="terms">${T.lista.map((t, k) => `<button type="button" class="flip rv" style="--i:${k + 3}" aria-pressed="false" aria-label="${esc(t.termino)}: ver definición"><span class="in">
+        <span class="cara frente"><span class="nom">${esc(t.termino)}</span>${origenTerm(t)}<span class="gira" aria-hidden="true">↻</span></span>
+        <span class="cara atras"><strong class="t">${esc(t.termino)}</strong><span class="p">${rico(t.definicion)}</span>${t.nota ? `<span class="p nota">${rico(t.nota)}</span>` : ''}</span>
+      </span></button>`).join('')}</div>
     </div>` });
 
   // Referencias
@@ -363,6 +625,23 @@ code{font-family:Consolas, "Cascadia Code", monospace; font-size:.92em; backgrou
   app.innerHTML = S.map((s, i) => `<section class="slide" id="${s.id}" aria-label="${esc(s.nav)}">${s.html()}
     <div class="pie"><span>${esc(meta.sistema.nombre)} · ${esc(meta.entrega)} · Capítulo II</span><span>${String(i + 1).padStart(2, '0')} / ${String(S.length).padStart(2, '0')}</span></div></section>`).join('');
   grafico();
+  venn();
+  navEstudios('ant-int', A.internacionales);
+  navEstudios('ant-nac', A.nacionales);
+  mapa('vi', 'VI', B.VI);
+  mapa('vd', 'VD', B.VD);
+
+  // términos: girar una tarjeta o todas
+  const flips = [...document.querySelectorAll('.flip')];
+  const girar = (f, v) => { f.classList.toggle('vuelta', v); f.setAttribute('aria-pressed', v); };
+  flips.forEach((f) => f.addEventListener('click', () => girar(f, !f.classList.contains('vuelta'))));
+  const btnTodas = document.getElementById('girarTodas');
+  btnTodas.addEventListener('click', () => {
+    const v = btnTodas.getAttribute('aria-pressed') !== 'true';
+    flips.forEach((f, k) => setTimeout(() => girar(f, v), k * 70));
+    btnTodas.setAttribute('aria-pressed', v);
+    btnTodas.textContent = v ? 'Ver solo los términos' : 'Ver todas las definiciones';
+  });
 
   const nav = document.getElementById('puntos');
   nav.innerHTML = S.map((s) => `<button data-id="${s.id}" aria-label="${esc(s.nav)}"><span>${esc(s.nav)}</span></button>`).join('');
@@ -399,11 +678,14 @@ code{font-family:Consolas, "Cascadia Code", monospace; font-size:.92em; backgrou
   const actual = () => { let idx = 0; secciones.forEach((s, i) => { if (s.getBoundingClientRect().top <= innerHeight * 0.4) idx = i; }); return idx; };
   addEventListener('keydown', (e) => {
     if (/input|textarea|select/i.test(document.activeElement.tagName) || document.body.classList.contains('cap1')) return;
+    // Espacio sobre un botón, un resumen o un estudio del diagrama los activa en lugar de cambiar de diapositiva
+    if (e.key === ' ' && document.activeElement.matches('button, summary, [role="button"]')) return;
     const ir = (i) => { e.preventDefault(); secciones[Math.max(0, Math.min(secciones.length - 1, i))].scrollIntoView(); };
     if (['ArrowDown', 'PageDown', ' '].includes(e.key)) ir(actual() + 1);
     else if (['ArrowUp', 'PageUp'].includes(e.key)) ir(actual() - 1);
     else if (e.key === 'Home') ir(0);
     else if (e.key === 'End') ir(secciones.length - 1);
+    else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && navs[secciones[actual()].id]) { e.preventDefault(); navs[secciones[actual()].id](e.key === 'ArrowRight' ? 1 : -1); }
     else if (e.key === 'f' || e.key === 'F') pantallaCompleta();
   });
   function pantallaCompleta() {

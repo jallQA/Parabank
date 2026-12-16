@@ -424,15 +424,18 @@
       "temas": [
         {
           "id": "T1",
-          "nombre": "Automatización de pruebas web o API (Playwright, Selenium, Cypress)"
+          "nombre": "Automatización de pruebas web o API (Playwright, Selenium, Cypress)",
+          "corto": "Automatización web / API"
         },
         {
           "id": "T2",
-          "nombre": "Reducción del tiempo de pruebas o de regresión con automatización o integración continua (CI)"
+          "nombre": "Reducción del tiempo de pruebas o de regresión con automatización o integración continua (CI)",
+          "corto": "Menos tiempo de prueba / CI"
         },
         {
           "id": "T3",
-          "nombre": "Pruebas de software en banca o fintech"
+          "nombre": "Pruebas de software en banca o fintech",
+          "corto": "Banca y fintech"
         }
       ],
       "temaNombre": {
