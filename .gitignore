@@ -1,0 +1,8 @@
+# Configuración local de Claude Code (personal, no se comparte)
+.claude/settings.local.json
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Cada carpeta tiene su propio .gitignore (replica-web/, ai-testing-framework/, web/, movil/, reportes/)

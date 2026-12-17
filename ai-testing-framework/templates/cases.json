@@ -1,0 +1,21 @@
+{
+  "hu": "HU-XX",
+  "technique_rationale": [
+    {"req": "REQ-1", "technique": "BVA", "why": "Amount: mayor que 0 y con 2 decimales como máximo (límite inferior 0.01)"}
+  ],
+  "cases": [
+    {
+      "id": "TC-HUXX-CA02-01",
+      "title": "Transferir el monto mínimo permitido entre cuentas propias",
+      "req": ["REQ-1"],
+      "technique": "BVA",
+      "priority": "High",
+      "given": ["el cliente inició sesión y tiene las cuentas 12345 y 12346"],
+      "when": ["transfiere 0.01 de la cuenta 12345 a la cuenta 12346"],
+      "then": ["ve \"Transfer Complete!\" y \"$0.01 has been transferred from account #12345 to account #12346.\""],
+      "data": {"usuario": "john", "origen": "12345", "destino": "12346", "monto": "0.01"},
+      "labels": ["transferencias"],
+      "reuse": {"decision": "new", "key": null}
+    }
+  ]
+}

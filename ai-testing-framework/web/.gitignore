@@ -1,0 +1,23 @@
+node_modules/
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+/reports/
+
+# playwright-bdd: specs generados por bddgen
+/.features-gen/
+
+# Artefactos de depuración del MCP de Playwright
+/.playwright-mcp/
+
+# Variables de entorno reales (plantilla: .env.example)
+/.env
+/.env.*
+!/.env.example
+
+# Mocks temporales de la app (modo mock)
+/.mock/

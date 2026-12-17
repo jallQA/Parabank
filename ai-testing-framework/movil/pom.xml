@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Automatización móvil de ParaBank (ESQUELETO: aún no hay app .apk/.app).
+  Appium (java-client) + Cucumber-JVM + TestNG, reporte Allure en ../reportes/allure-results/movil.
+  Requisitos: JDK 17+ y Maven 3.9+; servidor Appium 4 (Node >= 24.15) con el driver de la plataforma.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>pe.parabank</groupId>
+  <artifactId>parabank-ai-testing-movil</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+  <name>ParaBank · automatización móvil</name>
+
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+    <appium-java-client.version>11.1.0</appium-java-client.version>
+    <!-- java-client 11.1.0 admite Selenium [4.50.0, 5.0) -->
+    <selenium.version>4.55.0</selenium.version>
+    <!-- 7.34.9: última línea con cucumber-testng no deprecado (en 8.x se marca para eliminación) -->
+    <cucumber.version>7.34.9</cucumber.version>
+    <testng.version>7.12.0</testng.version>
+    <allure.version>3.2.0</allure.version>
+    <slf4j.version>2.0.20</slf4j.version>
+
+    <!-- 3.5.x: última que ejecuta suites testng.xml (3.6+ corre TestNG sobre JUnit Platform sin suites) -->
+    <surefire.version>3.5.6</surefire.version>
+    <compiler.version>3.16.0</compiler.version>
+
+    <!-- Filtro de escenarios: mvn test -Dcucumber.filter.tags="@HU-04 and @movil" -->
+    <cucumber.filter.tags>not @pendiente</cucumber.filter.tags>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>io.cucumber</groupId>
+        <artifactId>cucumber-bom</artifactId>
+        <version>${cucumber.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>io.qameta.allure</groupId>
+        <artifactId>allure-bom</artifactId>
+        <version>${allure.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <!-- Appium (trae selenium-api/remote; las esperas explícitas viven en selenium-support) -->
+    <dependency>
+      <groupId>io.appium</groupId>
+      <artifactId>java-client</artifactId>
+      <version>${appium-java-client.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.seleniumhq.selenium</groupId>
+      <artifactId>selenium-support</artifactId>
+      <version>${selenium.version}</version>
+      <scope>test</scope>
+    </dependency>
+
+    <!-- Cucumber-JVM ejecutado por TestNG -->
+    <dependency>
+      <groupId>io.cucumber</groupId>
+      <artifactId>cucumber-java</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.cucumber</groupId>
+      <artifactId>cucumber-testng</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.testng</groupId>
+      <artifactId>testng</artifactId>
+      <version>${testng.version}</version>
+      <scope>test</scope>
+    </dependency>
+
+    <!-- Allure: solo el adaptador de Cucumber (agregar allure-testng duplicaría los resultados) -->
+    <dependency>
+      <groupId>io.qameta.allure</groupId>
+      <artifactId>allure-cucumber7-jvm</artifactId>
+      <scope>test</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-simple</artifactId>
+      <version>${slf4j.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>${compiler.version}</version>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>${surefire.version}</version>
+        <configuration>
+          <argLine>-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8</argLine>
+          <suiteXmlFiles>
+            <suiteXmlFile>testng.xml</suiteXmlFile>
+          </suiteXmlFiles>
+          <systemPropertyVariables>
+            <cucumber.filter.tags>${cucumber.filter.tags}</cucumber.filter.tags>
+            <allure.results.directory>${project.basedir}/../reportes/allure-results/movil</allure.results.directory>
+          </systemPropertyVariables>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

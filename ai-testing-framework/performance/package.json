@@ -1,0 +1,24 @@
+{
+  "name": "parabank-ai-testing-performance",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pruebas de performance de ParaBank con k6 v2.4+ (TypeScript nativo), dashboard web de k6 y Allure",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "smoke": "node scripts/run.mjs --perfil smoke",
+    "carga": "node scripts/run.mjs --perfil carga",
+    "estres": "node scripts/run.mjs --perfil estres",
+    "picos": "node scripts/run.mjs --perfil picos",
+    "resistencia": "node scripts/run.mjs --perfil resistencia",
+    "escenario": "node scripts/run.mjs",
+    "verificar": "node scripts/verificar.mjs",
+    "reporte": "npm --prefix ../reportes run generar",
+    "limpiar": "node -e \"require('fs').rmSync('resultados',{recursive:true,force:true})\""
+  },
+  "devDependencies": {
+    "@types/k6": "^2.4.1",
+    "typescript": "^7.0.2"
+  }
+}
