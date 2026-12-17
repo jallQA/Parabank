@@ -29,5 +29,9 @@
   "devDependencies": {
     "@playwright/test": "^1.49.1",
     "concurrently": "^9.1.2"
+  },
+  "allowScripts": {
+    "better-sqlite3": true,
+    "@scarf/scarf": false
   }
 }
