@@ -2,6 +2,7 @@ import { test as base, createBdd } from 'playwright-bdd';
 import { InicioPage } from '../pages/inicio.page';
 import { RegistroPage } from '../pages/registro.page';
 import { PanelLateralPage } from '../pages/common/panel-lateral.page';
+import { ErrorPage } from '../pages/common/error.page';
 import { ResumenCuentasPage } from '../pages/resumen-cuentas.page';
 import { ActividadCuentaPage } from '../pages/actividad-cuenta.page';
 import { RegistroFlow } from '../flows/registro.flow';
@@ -15,6 +16,7 @@ type MisFixtures = {
   inicioPage: InicioPage;
   registroPage: RegistroPage;
   panelLateralPage: PanelLateralPage;
+  errorPage: ErrorPage;
   resumenCuentasPage: ResumenCuentasPage;
   actividadCuentaPage: ActividadCuentaPage;
   // ---------- Flows ----------
@@ -34,6 +36,7 @@ export const test = base.extend<MisFixtures>({
   // registroPage depende de `dialogos` para vigilar los diálogos desde la primera acción en la página.
   registroPage: async ({ page, dialogos }, use) => { void dialogos; await use(new RegistroPage(page)); },
   panelLateralPage: async ({ page }, use) => { await use(new PanelLateralPage(page)); },
+  errorPage: async ({ page }, use) => { await use(new ErrorPage(page)); },
   resumenCuentasPage: async ({ page }, use) => { await use(new ResumenCuentasPage(page)); },
   actividadCuentaPage: async ({ page }, use) => { await use(new ActividadCuentaPage(page)); },
   // ---------- Flows ----------
