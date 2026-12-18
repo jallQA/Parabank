@@ -42,7 +42,7 @@ load: manual
 - **Nunca** leas, imprimas ni edites `.env*` del framework: si falta una variable, pídesela al QA indicando el nombre.
 
 ## Integración y ramas (git) — estándar de configuración
-Lo aplica la skill `integrar-automatizacion` tras confirmar la automatización. Las ramas y el PR son de **este** repositorio.
+Lo aplica la skill `integrar-automatizacion` tras confirmar la automatización; la revisión independiente del PR y la integración las hace el subagente **`automation-integrator`** (`ai-testing-framework/agents/automation-integrator.md`). Las ramas y el PR son de **este** repositorio.
 - **Nunca se integra en `main`.** `main` representa **PROD**: solo se promueve a `main` con **aprobación humana explícita del pase a PROD**.
 - **Rama de integración**: `qa/automation` (o `develop` si el equipo ya la usa). Acumula las automatizaciones ya revisadas a la espera del pase a PROD; se crea desde `main` si no existe.
 - **Rama de trabajo por entrega**: `automation/<ID>` (p. ej. `automation/HU-04`), creada **desde la rama de integración**. Allí viven los cambios de `automatizar-casos`/`qa-healer` de esa ronda.
@@ -50,6 +50,21 @@ Lo aplica la skill `integrar-automatizacion` tras confirmar la automatización. 
 - **Commits**: Conventional Commits en español (`test(automation): …`); solo archivos de `ai-testing-framework/web/` y `ai-testing-framework/movil/` (nunca `.env*`, `movil.properties`, `node_modules/`, `.features-gen/`, `target/` ni apps). Terminan con la línea de atribución configurada para el repositorio.
 - **Simulación por defecto**: primero se muestra el plan (ramas, archivos, PR) y solo se crea/commitea/mergea con **confirmación explícita del QA**. El merge a la rama de integración puede hacerlo el QA o el agente (con confirmación); el merge a `main`/PROD **nunca** lo hace el agente.
 - **CI (futuro)**: GitHub Actions en `.github/workflows/` de la raíz (aún no creado). `sync_agents` no toca esa carpeta.
+
+### Datos de configuración del repositorio (17/12/2026)
+| Dato | Valor |
+|---|---|
+| Repositorio | GitHub `jallQA/Parabank`, remoto `origin` |
+| PROD | `main`. Nunca es destino de commits, merges ni PR del agente |
+| Rama de integración | `qa/automation`. **Aún no existe**: se crea desde `main` en la primera integración (HU-01) |
+| Rama de trabajo | `automation/<ID>` desde `qa/automation`: `automation/HU-01`, `automation/HU-02`, `automation/HU-03`, `automation/HU-04` |
+| PR | `automation/<ID>` → `qa/automation`; título `test(automation): <ID> <resumen>` |
+| Apertura del PR | La CLI `gh` no está instalada en el equipo de trabajo: tras el `push`, el PR se abre en `https://github.com/jallQA/Parabank/compare/qa/automation...automation/<ID>?expand=1`. Si se instala `gh`: `gh pr create --base qa/automation --head automation/<ID>` |
+| Revisión del PR | Subagente `automation-integrator`, con el veredicto APPROVED / CHANGES_REQUESTED y los criterios C-1 a C-9 |
+| Merge a `qa/automation` | Lo hace el QA, o el agente con confirmación explícita y aparte |
+| Pase a PROD (`qa/automation` → `main`) | Solo con aprobación humana explícita; el agente nunca lo ejecuta. Aprueba: **Javier Loarte Leiva o Jean Claude Ezquerra Ferruzo** (cualquiera de los dos; decisión del equipo del 18/12/2026). El merge a `main` lo hace quien aprueba, por PR |
+| Registro | `ai-testing-framework/testcases/<ID>/integration.md`, con el estado «en integración — pendiente aprobación del pase a PROD» |
+| Protección de ramas en GitHub | Pendiente: proteger `main` y `qa/automation` (merge solo por PR) cuando el equipo lo decida |
 
 ## Convenciones comunes (web, API y móvil)
 - Tags: en la línea de la característica `@<flujo> @web`, `@<flujo> @api` o `@<flujo> @movil` (se heredan); en cada escenario `@<HU>` (p. ej. `@HU-04`), `@TC-HUxx-CAyy-nn` (p. ej. `@TC-HU04-CA02-01`) y `@smoke` / `@regresion` según `automation.md`.

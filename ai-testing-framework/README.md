@@ -59,7 +59,7 @@ Jira «Parabank: HU-XX · …» ──fetch_hu HU-XX──► backlog/HU-XX.md  
         ▼  skill orquestar-qa (o cada skill por separado)
 analizar-hu → redactar-spec → spec-reviewer 👤 → estrategia-qa → qa-reviewer 👤 → disenar-casos → qa-reviewer
 → refinar-casos 👤 → estrategia-automatizacion 👤 → automatizar-casos (web/API/móvil) · performance-k6 → qa-healer
-→ integrar-automatizacion (rama de integración, nunca main) → publicar-testplan (Jira) · publicar-xray (en pausa)
+→ integrar-automatizacion + automation-integrator (revisa el PR; rama qa/automation, nunca main) → publicar-testplan (Jira) · publicar-xray (en pausa)
 ```
 👤 = aprobación humana: `node ai-testing-framework/aiqe.mjs history approve <ID> <spec|qa-plan|test-cases> --by "Nombre"`. Una aprobación **caduca** si cambia la HU o el artefacto aprobado.
 
