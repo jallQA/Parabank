@@ -75,6 +75,7 @@ npm run reporte                                    # Allure unificado
 | 2 | 10 pasan · 23 fallan | Entorno: la API respondió **401** a todas las llamadas porque `INTERNAL_API_KEY` en `web/.env.dev` no coincide con la clave con la que corre la API (se comprobó con `GET /customers/12212`: 200 con la clave de desarrollo documentada en `replica-web/README.md`, 401 sin ella). Afecta a los 14 casos API y a los 5 UI que crean precondiciones o verifican por API (CA01-01, CA07-01, CA07-02, CA11-01, CA17-09) |
 | 3 | **27 pasan · 6 fallan** (1,1 min, 4 workers) | Con `INTERNAL_API_KEY` pasada por la línea de comandos (`dotenv` no sobrescribe variables del proceso). Los 6 fallos son los esperados (R-1) |
 | 4 | **27 pasan · 6 fallan** (44,5 s, 4 workers) | Con `web/.env.dev` corregido por el QA, sin variables en la línea de comandos: ninguna respuesta 401. Mismos 6 fallos esperados (R-1) |
+| 5 | **27 pasan · 6 fallan** (1,4 min) | 18/12/2026, tras corregir H-2 (revisión de `automation-integrator`): la ruta `--env qa` de «no quedó creado» valida el rechazo con `ErrorPage` («Error!» / «The username and password could not be verified.») y el panel sin sesión. Probada contra la réplica con `ENV=qa`: CA04-01 y CA06-01 pasan por la ruta nueva. Sin cambios en dev: mismos 6 fallos esperados |
 
 Totales de la corrida 3: UI/E2E web 19 → 14 pasan y 5 fallan (CA04-19, CA04-20, CA10-01, CA07-02, CA13-01) · API 14 → 13 pasan y 1 falla (CA15-02) · total 33 → 27 pasan (14 + 13) y 6 fallan (5 + 1).
 

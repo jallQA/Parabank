@@ -37,6 +37,15 @@ npm run reporte                     # reporte Allure unificado (web + móvil)
 ```
 Ambientes: `dev` = réplica local (`replica-web/`, levantar con `npm run dev` allí) · `qa` = sitio público de Parasoft.
 
+## Variables de entorno
+En `.env.<ambiente>` de esta carpeta (no versionado; plantilla en `.env.example`). Para la réplica local (`.env.dev`):
+```
+BASE_URL=http://localhost:8080/parabank
+API_BASE_URL=http://localhost:3000/parabank/services/bank
+INTERNAL_API_KEY=<la misma clave con la que corre tu API de la réplica>
+```
+`INTERNAL_API_KEY` se envía en la cabecera `X-Internal-Key`; si no coincide con la de la API, todas las llamadas responden 401. Una variable definida en la línea de comandos tiene prioridad sobre el archivo.
+
 ## Tags
 - En la línea de `Característica`: `@<flujo> @web` o `@<flujo> @api` (los heredan todos los escenarios).
 - En cada escenario: `@<HU> @TC-HUxx-CAyy-nn` y `@smoke` / `@regresion`.

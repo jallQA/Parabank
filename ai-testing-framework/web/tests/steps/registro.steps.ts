@@ -197,14 +197,15 @@ Then('el cliente {string} con la contraseña {string} quedó creado', async ({ c
 });
 
 /**
- * Réplica (dev): login por API → 401. Sitio público (qa, sin API): intento iniciar sesión por pantalla y no
- * ingreso a "Accounts Overview".
+ * Réplica (dev): login por API → 401. Sitio público (qa, sin API): intento iniciar sesión por pantalla; ParaBank
+ * responde con la página "Error!" ("The username and password could not be verified.") y el panel sigue sin sesión.
+ * Se valida el rechazo en positivo (no la ausencia de "Accounts Overview"), para no evaluar antes de que termine la navegación.
  */
-Then('el cliente {string} con la contraseña {string} no quedó creado', async ({ clientesClient, contexto, $testInfo, panelLateralPage, page }, usuario: string, clave: string) => {
+Then('el cliente {string} con la contraseña {string} no quedó creado', async ({ clientesClient, contexto, $testInfo, panelLateralPage, errorPage }, usuario: string, clave: string) => {
   if (environment.nombre === 'qa') {
     await panelLateralPage.iniciarSesion(contexto.resolver(usuario), clave);
-    await page.waitForLoadState();
-    await expect(page.getByRole('heading', { name: 'Accounts Overview' })).toHaveCount(0);
+    await errorPage.validarError('The username and password could not be verified.');
+    await panelLateralPage.validarLoginVisible();
     return;
   }
   expect(await loginApi(clientesClient, contexto, $testInfo, usuario, clave)).toBe(401);
