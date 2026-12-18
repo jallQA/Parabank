@@ -18,7 +18,10 @@ export const environment = {
     // Puede estar vacío al solo verificar (tsc, bddgen, --list, MCP); se exige al navegar (requerirBaseUrl).
     baseUrl: sinBarraFinal(process.env.BASE_URL),
     // Opcional: solo lo usan los escenarios @api (skill automation-api).
+    // Réplica: http://localhost:3000/parabank/services/bank
     apiBaseUrl: sinBarraFinal(process.env.API_BASE_URL),
+    // Clave de la cabecera X-Internal-Key de la API interna de la réplica (SE-7). Nunca se imprime ni se versiona.
+    internalApiKey: (process.env.INTERNAL_API_KEY ?? '').trim(),
 };
 
 /** BASE_URL del ambiente; falla con un mensaje claro si no está configurada. */
