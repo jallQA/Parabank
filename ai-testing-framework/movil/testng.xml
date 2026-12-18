@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Suite TestNG que ejecuta los escenarios Cucumber de móvil. Un dispositivo = un hilo. -->
+<suite name="ParaBank movil" parallel="none">
+  <test name="Cucumber movil">
+    <classes>
+      <class name="pe.parabank.movil.runners.CucumberTestNgRunner"/>
+    </classes>
+  </test>
+</suite>

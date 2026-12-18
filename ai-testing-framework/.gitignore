@@ -1,0 +1,15 @@
+# Credenciales (plantilla: .env.example)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+
+# SO
+.DS_Store
+Thumbs.db
+
+# backlog/, history/, specs/ y testcases/ SÍ se versionan: son datos sintéticos del proyecto y la evidencia
+# de trazabilidad HU → CA → caso → automatización (a diferencia de la base AGENTQE, donde eran datos de empresa).

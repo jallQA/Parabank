@@ -1,0 +1,35 @@
+{
+  "name": "parabank-ai-testing-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automatización web y API de ParaBank: Playwright + playwright-bdd (Gherkin de Cucumber) + POM por flujos, reporte Allure",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "bdd": "bddgen",
+    "typecheck": "tsc --noEmit",
+    "verificar": "tsc --noEmit && bddgen",
+    "test": "node scripts/run.mjs",
+    "test:hu": "node scripts/run.mjs --hu",
+    "test:flujo": "node scripts/run.mjs --flujo",
+    "test:tags": "node scripts/run.mjs --tags",
+    "test:web": "node scripts/run.mjs --tags @web",
+    "test:api": "node scripts/run.mjs --tags @api",
+    "test:smoke": "node scripts/run.mjs --tags @smoke",
+    "test:regresion": "node scripts/run.mjs --tags @regresion",
+    "test:framework": "node scripts/run.mjs --tags @framework",
+    "test:mock": "node scripts/test-mock.mjs",
+    "reporte": "npm --prefix ../reportes run generar",
+    "limpiar": "rimraf .features-gen playwright-report test-results reports ../reportes/allure-results/web"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "allure-playwright": "^3.16.0",
+    "dotenv": "^18.0.10",
+    "playwright-bdd": "^9.2.1",
+    "rimraf": "^6.1.5",
+    "typescript": "^7.0.2"
+  }
+}

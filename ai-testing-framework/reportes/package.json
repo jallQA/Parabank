@@ -1,0 +1,19 @@
+{
+  "name": "parabank-ai-testing-reportes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reporte unificado Allure Report 3 (web + móvil + performance). Funciona en Windows, Mac y Linux; no requiere Java.",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "generar": "node scripts/generar.mjs",
+    "generar:archivo": "node scripts/generar.mjs --archivo",
+    "abrir": "allure open allure-report",
+    "ver": "npm run generar && npm run abrir",
+    "limpiar": "node -e \"for (const d of ['allure-results','allure-report','allure-report-archivo']) require('fs').rmSync(d,{recursive:true,force:true})\""
+  },
+  "devDependencies": {
+    "allure": "^3.34.1"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "servers": {
+    "playwright-test": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/ai-testing-framework/web/node_modules/@playwright/test/cli.js",
+        "run-test-mcp-server",
+        "-c",
+        "${workspaceFolder}/ai-testing-framework/web/playwright.config.ts"
+      ]
+    }
+  }
+}

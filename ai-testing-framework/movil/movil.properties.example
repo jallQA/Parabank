@@ -1,0 +1,18 @@
+# Copia este archivo como movil.properties (no se versiona) y completa los valores.
+# También pueden ir como variables de entorno (tienen prioridad).
+
+# android | ios   (ios solo en macOS con Xcode)
+PLATFORM=android
+# Servidor Appium 4 (appium --port 4723)
+APPIUM_URL=http://127.0.0.1:4723
+# Ruta a la app: apps/parabank.apk (Android) o apps/ParaBank.app (simulador iOS)
+APP_PATH=apps/parabank.apk
+DEVICE_NAME=Android Emulator
+# Solo iOS (opcional)
+# PLATFORM_VERSION=18.0
+NEW_COMMAND_TIMEOUT=120
+
+# Evidencia en Allure: acciones (captura por acción + por paso, por defecto) | pasos | fallos
+EVIDENCIA=acciones
+# Video del escenario: on (por defecto) | retain-on-failure | off   (iOS requiere ffmpeg en el Mac)
+VIDEO=on
