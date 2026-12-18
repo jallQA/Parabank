@@ -4,7 +4,7 @@ load: always
 
 # Flujo de trabajo (orquestación)
 
-**Arquitectura (dic 2026):** un solo **bucle** conduce el flujo cargando la **skill** de cada etapa (el *cómo*) y usando **tools** (`ai-testing-framework/tools/*.py`: compuertas y `--apply` = límites duros, el *qué*). Solo se invocan **subagentes** donde aporta de verdad: revisión independiente con contexto fresco (`spec-reviewer`, `qa-reviewer`) y autocorrección en paralelo con contexto descartable (`qa-healer`). La skill `orquestar-qa` es el conductor.
+**Arquitectura (dic 2026):** un solo **bucle** conduce el flujo cargando la **skill** de cada etapa (el *cómo*) y usando **tools** (`ai-testing-framework/tools/*.py`: compuertas y `--apply` = límites duros, el *qué*). Solo se invocan **subagentes** donde aporta de verdad: revisión independiente con contexto fresco (`spec-reviewer`, `qa-reviewer`, `automation-integrator` para el PR de la automatización) y autocorrección en paralelo con contexto descartable (`qa-healer`). La skill `orquestar-qa` es el conductor.
 
 ```
 HU (backlog/) ─► [skill analizar-hu] ─► ¿READY y sin preguntas bloqueantes? ──no──► Preguntas al PO ─► HU corregida ─┐
@@ -25,7 +25,7 @@ HU (backlog/) ─► [skill analizar-hu] ─► ¿READY y sin preguntas bloquean
                                                                 │  falla por cambios en la app
                                 [👥 subagente qa-healer] (MCP: diagnostica y autocorrige, separa defectos)
                                                                 │
-   [skill integrar-automatizacion] (revisa el PR → integra en rama de integración, NUNCA main) ─► 👤 APRUEBA pase a PROD
+   [skill integrar-automatizacion] + [👥 subagente automation-integrator] (revisa el PR → integra en qa/automation, NUNCA main) ─► 👤 APRUEBA pase a PROD
                                                                 │
                            [skill publicar-testplan] (simulación → 👤 confirma → --apply) ─► Jira: Plan de Pruebas
                                                                    (skill publicar-xray en pausa)
@@ -79,7 +79,7 @@ Todos entran en la revisión y en la aprobación de la etapa `spec`: si cambian,
 - "Automatiza los casos" → skill `automatizar-casos` (pregunta web/api/móvil; usa `automation-web`/`automation-api`/`automation-movil`; frameworks en `ai-testing-framework/context/automation.md` y `automation-movil.md`)
 - "Prueba de performance / carga de HU-04" → skill `performance-k6` (k6; solo smoke en el sitio público)
 - "Corrige los scripts que fallan" → subagente `qa-healer` (`ai-testing-framework/testcases/<ID>/healing.md`)
-- "Revisa el PR e integra la automatización" → skill `integrar-automatizacion` (integra en rama de integración —nunca `main`— y registra `ai-testing-framework/testcases/<ID>/integration.md`; el pase a PROD es aprobación humana)
+- "Revisa el PR e integra la automatización" → skill `integrar-automatizacion` con el subagente `automation-integrator` (revisión independiente del PR; integra en `qa/automation` —nunca `main`— y registra `ai-testing-framework/testcases/<ID>/integration.md`; el pase a PROD es aprobación humana)
 - "Publica el Plan de Pruebas en Jira" → skill `publicar-testplan` (Plan + subtareas de estrategia y casos; estados En curso/Listo/Inactivo; campo Resultado)
 - "Publica los casos en Xray" → skill `publicar-xray` (**en pausa**; solo si se retoma Xray)
 - Ni las skills ni los subagentes aprueban por el humano ni publican sin su confirmación.
