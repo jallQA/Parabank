@@ -1,0 +1,234 @@
+{
+  "plan": "APQ-302",
+  "estrategia": "APQ-303",
+  "cases": {
+    "TC-HU01-CA01-01": {
+      "key": "APQ-304"
+    },
+    "TC-HU01-CA03-01": {
+      "key": "APQ-305"
+    },
+    "TC-HU01-CA04-01": {
+      "key": "APQ-306"
+    },
+    "TC-HU01-CA04-02": {
+      "key": "APQ-307"
+    },
+    "TC-HU01-CA04-03": {
+      "key": "APQ-308"
+    },
+    "TC-HU01-CA04-04": {
+      "key": "APQ-309"
+    },
+    "TC-HU01-CA04-05": {
+      "key": "APQ-310"
+    },
+    "TC-HU01-CA04-06": {
+      "key": "APQ-311"
+    },
+    "TC-HU01-CA04-07": {
+      "key": "APQ-312"
+    },
+    "TC-HU01-CA04-08": {
+      "key": "APQ-313"
+    },
+    "TC-HU01-CA04-09": {
+      "key": "APQ-314"
+    },
+    "TC-HU01-CA04-10": {
+      "key": "APQ-315"
+    },
+    "TC-HU01-CA04-11": {
+      "key": "APQ-316"
+    },
+    "TC-HU01-CA04-12": {
+      "key": "APQ-317"
+    },
+    "TC-HU01-CA04-13": {
+      "key": "APQ-318"
+    },
+    "TC-HU01-CA04-14": {
+      "key": "APQ-319"
+    },
+    "TC-HU01-CA04-15": {
+      "key": "APQ-320"
+    },
+    "TC-HU01-CA04-16": {
+      "key": "APQ-321"
+    },
+    "TC-HU01-CA04-17": {
+      "key": "APQ-322"
+    },
+    "TC-HU01-CA04-18": {
+      "key": "APQ-323"
+    },
+    "TC-HU01-CA04-19": {
+      "key": "APQ-324"
+    },
+    "TC-HU01-CA04-20": {
+      "key": "APQ-325"
+    },
+    "TC-HU01-CA05-01": {
+      "key": "APQ-326"
+    },
+    "TC-HU01-CA06-01": {
+      "key": "APQ-327"
+    },
+    "TC-HU01-CA06-02": {
+      "key": "APQ-328"
+    },
+    "TC-HU01-CA10-01": {
+      "key": "APQ-329"
+    },
+    "TC-HU01-CA10-02": {
+      "key": "APQ-330"
+    },
+    "TC-HU01-CA10-03": {
+      "key": "APQ-331"
+    },
+    "TC-HU01-CA10-04": {
+      "key": "APQ-332"
+    },
+    "TC-HU01-CA10-05": {
+      "key": "APQ-333"
+    },
+    "TC-HU01-CA10-06": {
+      "key": "APQ-334"
+    },
+    "TC-HU01-CA10-07": {
+      "key": "APQ-335"
+    },
+    "TC-HU01-CA10-08": {
+      "key": "APQ-336"
+    },
+    "TC-HU01-CA10-09": {
+      "key": "APQ-337"
+    },
+    "TC-HU01-CA10-10": {
+      "key": "APQ-338"
+    },
+    "TC-HU01-RN02-01": {
+      "key": "APQ-339"
+    },
+    "TC-HU01-RN02-02": {
+      "key": "APQ-340"
+    },
+    "TC-HU01-RN02-03": {
+      "key": "APQ-341"
+    },
+    "TC-HU01-RN02-04": {
+      "key": "APQ-342"
+    },
+    "TC-HU01-RN02-05": {
+      "key": "APQ-343"
+    },
+    "TC-HU01-RN02-06": {
+      "key": "APQ-344"
+    },
+    "TC-HU01-RN02-07": {
+      "key": "APQ-345"
+    },
+    "TC-HU01-CA07-01": {
+      "key": "APQ-346"
+    },
+    "TC-HU01-CA07-02": {
+      "key": "APQ-347"
+    },
+    "TC-HU01-CA07-03": {
+      "key": "APQ-348"
+    },
+    "TC-HU01-CA11-01": {
+      "key": "APQ-349"
+    },
+    "TC-HU01-CA11-02": {
+      "key": "APQ-350"
+    },
+    "TC-HU01-CA11-03": {
+      "key": "APQ-351"
+    },
+    "TC-HU01-CA02-01": {
+      "key": "APQ-352"
+    },
+    "TC-HU01-CA12-01": {
+      "key": "APQ-353"
+    },
+    "TC-HU01-CA13-01": {
+      "key": "APQ-354"
+    },
+    "TC-HU01-CA13-02": {
+      "key": "APQ-355"
+    },
+    "TC-HU01-CA13-03": {
+      "key": "APQ-356"
+    },
+    "TC-HU01-CA09-01": {
+      "key": "APQ-357"
+    },
+    "TC-HU01-CA17-01": {
+      "key": "APQ-358"
+    },
+    "TC-HU01-CA17-03": {
+      "key": "APQ-359"
+    },
+    "TC-HU01-CA17-04": {
+      "key": "APQ-360"
+    },
+    "TC-HU01-CA17-05": {
+      "key": "APQ-361"
+    },
+    "TC-HU01-CA17-06": {
+      "key": "APQ-362"
+    },
+    "TC-HU01-CA17-07": {
+      "key": "APQ-363"
+    },
+    "TC-HU01-CA17-08": {
+      "key": "APQ-364"
+    },
+    "TC-HU01-CA17-09": {
+      "key": "APQ-365"
+    },
+    "TC-HU01-CA14-01": {
+      "key": "APQ-366"
+    },
+    "TC-HU01-CA15-01": {
+      "key": "APQ-367"
+    },
+    "TC-HU01-CA15-02": {
+      "key": "APQ-368"
+    },
+    "TC-HU01-CA15-03": {
+      "key": "APQ-369"
+    },
+    "TC-HU01-CA16-01": {
+      "key": "APQ-370"
+    },
+    "TC-HU01-CA16-02": {
+      "key": "APQ-371"
+    },
+    "TC-HU01-CA16-03": {
+      "key": "APQ-372"
+    },
+    "TC-HU01-CA16-04": {
+      "key": "APQ-373"
+    },
+    "TC-HU01-CA16-05": {
+      "key": "APQ-374"
+    },
+    "TC-HU01-CA16-06": {
+      "key": "APQ-375"
+    },
+    "TC-HU01-CA16-07": {
+      "key": "APQ-376"
+    },
+    "TC-HU01-CA16-08": {
+      "key": "APQ-377"
+    },
+    "TC-HU01-CA16-09": {
+      "key": "APQ-378"
+    },
+    "TC-HU01-RN12-01": {
+      "key": "APQ-379"
+    }
+  }
+}

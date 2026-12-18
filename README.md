@@ -18,15 +18,22 @@ Archivos generados en la raíz por el framework (no editar a mano; se regeneran 
 
 | Parte | Stack | Estado |
 | :-- | :-- | :-- |
-| Agentes: 15 skills + 3 subagentes (Claude Code y GitHub Copilot) | Markdown; herramientas en Python con lanzador `aiqe.mjs` (Windows y Mac) | Listo; 23 pruebas de las herramientas en verde |
-| Web y API | Playwright 1.66 + playwright-bdd 9 (Gherkin de Cucumber) + TypeScript 7 + Page Objects | Listo; verificación contra el sitio público en verde. Sin casos de HU automatizados aún |
+| Agentes: 15 skills + 4 subagentes del flujo (Claude Code y GitHub Copilot): `spec-reviewer`, `qa-reviewer`, `qa-healer` y `automation-integrator` (17/12; revisa el PR de la automatización e integra en `qa/automation`, nunca en `main`). Los 8 agentes heredados del material del curso se retiraron el 18/12 (duplicaban skills y usaban rutas antiguas): cada etapa se ejecuta con su skill | Markdown; herramientas en Python con lanzador `aiqe.mjs` (Windows y Mac) | Listo; 23 pruebas de las herramientas en verde |
+| Web y API | Playwright 1.66 + playwright-bdd 9 (Gherkin de Cucumber) + TypeScript 7 + Page Objects | Listo; verificación contra el sitio público en verde. HU-01: 33 casos automatizados (19 UI/E2E + 14 API) en el flujo `registro`; en la réplica, 27 pasan y 6 fallan por defectos de la réplica (17/12) |
 | Móvil | Appium java-client 11.1 + Cucumber-JVM 7.34.9 + TestNG 7.12 (Java 17+, Maven) | Esqueleto: compila y ejecuta, sin app |
 | Performance | k6 v2.4.0 (TypeScript) por flujo/HU; dashboard de k6 + Allure | Infraestructura lista; los escenarios los genera la skill `performance-k6` tras refinar las HU (especificación validada el 17/12 con un smoke en verde). Umbrales y perfiles: SUPUESTO a validar. Carga solo contra la réplica |
 | Reporte | Allure Report 3: unifica web, móvil y performance; captura por cada acción, por paso y video de cada prueba. Se abre servido (`npm run ver`) o como HTML único compartible (`npm run generar:archivo`) | Listo |
-| Jira Cloud | Plan de Pruebas con subtareas (estrategia, casos, Resultado) | Activo; conexión verificada el 17/12 (solo lectura). Pendientes: `JIRA_PROJECT` y `JIRA_RESULTADO_FIELD`; ajustar `JIRA_STATUS_INACTIVO` a «En Espera» |
+| Jira Cloud | Plan de Pruebas con subtareas (estrategia, casos, Resultado) | Activo. Plan de Pruebas de HU-01 publicado el 17/12 (APQ-302, estrategia y 76 casos en Listo). Estado inactivo = «En Espera» (el workflow no tiene «Inactivo»). Pendiente: `JIRA_RESULTADO_FIELD` |
 | Xray Cloud | Publicación de casos (Manual / Gherkin) | En pausa (conexión mantenida) |
 
-Relación con los agentes previstos en el caso: evaluador de requerimientos = `analizar-hu` + `spec-reviewer`; generador de casos = `disenar-casos` + `refinar-casos`; automatizador = `automatizar-casos` (web, API, móvil); analizador de defectos = `qa-healer` (separa scripts rotos de defectos reales).
+Relación con los agentes previstos en el caso: evaluador de requerimientos = `analizar-hu` + `spec-reviewer`; generador de casos = `disenar-casos` + `refinar-casos`; automatizador = `automatizar-casos` (web, API, móvil); analizador de defectos = `qa-healer` (separa scripts rotos de defectos reales). Integración: `integrar-automatizacion` + `automation-integrator` (estándar de ramas y datos del repositorio en `ai-testing-framework/context/automation.md`).
+
+### Avance por HU
+
+| HU | Análisis → spec → estrategia → casos | Automatización | Integración (git) | Jira (Plan de Pruebas) |
+| :-- | :-- | :-- | :-- | :-- |
+| HU-01 Registro (APQ-11) | Spec, plan y casos aprobados por jallQA el 17/12; 76 casos (`testcases/HU-01/`) | Alternativa B: 33 casos (43,4 %). Réplica: 27 pasan · 6 fallan (defectos REQ-5, REQ-6, REQ-11, REQ-15, REQ-19), sin scripts rotos (`automation-impl.md`) | `automation-integrator`: APPROVED con observaciones. 18/12: PR #5 (base), #6 (HU-01) y #7 (H-2) mergeados en `qa/automation`; en integración, pendiente del pase a PROD (`integration.md`) | APQ-302 · estrategia APQ-303 · casos APQ-304 a APQ-379, en Listo. Campo Resultado sin cargar |
+| HU-02 a HU-04 | Pendiente | — | — | — |
 
 ### Trazabilidad
 
@@ -42,11 +49,13 @@ Jira APQ «Parabank: HU-xx · …» ─fetch_hu HU-xx─► ai-testing-framework
 
 | Tema | Pendiente | Dueño |
 | :-- | :-- | :-- |
-| Jira Cloud | En `ai-testing-framework/.env`: definir `JIRA_PROJECT` (será APQ) y `JIRA_RESULTADO_FIELD` cuando se tengan, y cambiar `JIRA_STATUS_INACTIVO` a «En Espera»; luego `node ai-testing-framework/aiqe.mjs verificar_jira`. En los tickets: corregir «Flujo crítico» (el `1.` se volvió `#`) y alinear Prioridad (Medium en el campo, «Alta» en la descripción) | Equipo |
+| Jira Cloud | En `ai-testing-framework/.env`: definir `JIRA_RESULTADO_FIELD` (candidato: `customfield_10072` «Resultado de Prueba»; opciones «Exitoso» / «Fallido») y luego cargar los resultados de HU-01 con `testplan result` (27 Exitoso, 6 Fallido; los 43 manuales al ejecutarse). Si se quiere el nombre «Inactivo», crear el estado en el workflow y cambiar `JIRA_STATUS_INACTIVO`. En los tickets: corregir «Flujo crítico» (el `1.` se volvió `#`) y alinear Prioridad (Medium en el campo, «Alta» en la descripción) | Equipo |
 | Performance | Generar los escenarios con la skill `performance-k6` cuando las HU estén refinadas; validar umbrales y perfiles (SUPUESTO); instalar k6 ≥ 2.4.0 (local: 1.7.1) | Equipo |
 | HU | Refinar HU-01 a HU-04 en Jira (Definition of Ready en `ai-testing-framework/context/hu-quality-criteria.md`) | Equipo |
-| Automatización | Recorrer el flujo de agentes por HU y automatizar los casos aceptados (meta: 30 % de los casos, 18/60) | Equipo |
+| Automatización | HU-01 hecha (33 casos). Recorrer el flujo de agentes con HU-02 a HU-04 y automatizar los casos aceptados (meta: 30 % de los casos, 18/60) | Equipo |
+| Defectos HU-01 | Reportar los 5 defectos de la réplica (REQ-5 mínimo de contraseña; REQ-6 y REQ-15 Username sin distinguir mayúsculas; REQ-11 formulario visible con sesión; REQ-19 falta «Passwords did not match.» con una contraseña vacía), con la evidencia de Allure | Equipo |
 | Móvil | Conseguir la app (.apk / .app); actualizar Node a la última 24 LTS para Appium 4 | Equipo |
+| Integración (git) | Pase a PROD (`qa/automation` → `main`): lo aprueba Javier Loarte Leiva o Jean Claude Ezquerra Ferruzo (cualquiera; 18/12). Proteger `main` y `qa/automation` en GitHub (merge solo por PR). La rama `qa/automation` existe desde el 18/12 (creada desde `main`). HU-01: en `qa/automation` desde el 18/12 (PR #5, #6 y #7, este último con la corrección de H-2); decidir cómo versionar los artefactos del flujo y los cambios del framework | Equipo |
 | CI | Workflows de GitHub Actions en `.github/workflows/` | A futuro |
 | Dudas de la Asesoría 1 (03/12) | Resueltas el 15/12 (ver [CLAUDE.md](CLAUDE.md), «Decisiones»): meta de regresión y feriados. Siguen abiertas: reparto de los casos automatizados entre API y UI; PV, EV y AC reales del valor ganado; origen de valores del Excel («Defectos esperados» y diferencias entre «Esfuerzo de pruebas» y el PERT); experiencia del equipo en Playwright + TypeScript y GitHub Actions (riesgo RP10) | Equipo |
 

@@ -1,0 +1,3235 @@
+{
+  "hu": "HU-01",
+  "technique_rationale": [
+    {
+      "req": "REQ-1",
+      "technique": "EP",
+      "why": "Una clase válida: todos los campos válidos y Username nuevo."
+    },
+    {
+      "req": "REQ-2",
+      "technique": "EP",
+      "why": "techniques ep-table: 1 clase válida + 16 inválidas (vacío y solo espacios en los 8 campos de texto obligatorios); CA-05 combina todas. Filas Password/Confirm por tabla de decisión."
+    },
+    {
+      "req": "REQ-3",
+      "technique": "EP",
+      "why": "Clases con y sin espacios alrededor en texto (se recortan) y en contraseña (se guarda tal cual)."
+    },
+    {
+      "req": "REQ-4",
+      "technique": "DT",
+      "why": "Tabla de decisión de contraseñas de la estrategia (filas 5 y 7); «distinta» incluye solo espacios alrededor."
+    },
+    {
+      "req": "REQ-5",
+      "technique": "BVA",
+      "why": "techniques bva --min 4: valores 3, 4 y 5 (los del máximo no aplican: no hay longitud máxima, Q3). EP para espacios a ambos lados, a un lado e internos (Q16). DT filas 3, 5 y 6."
+    },
+    {
+      "req": "REQ-6",
+      "technique": "EP",
+      "why": "Clases de Username existente: igual, solo mayúsculas, con espacios; precondición por API con p1 e intento con p2."
+    },
+    {
+      "req": "REQ-7",
+      "technique": "DT",
+      "why": "Username existe × tipo de error de formulario (RN-01, RN-03, RN-08); la fila «sin error» es CA-07."
+    },
+    {
+      "req": "REQ-8",
+      "technique": "EP",
+      "why": "Verificación agregada a un caso por causa de error: CA-04 (obligatorio), CA-06 (contraseñas distintas), CA-10 (contraseña corta), CA-11 (Username repetido con otro error) y CA-07-01, que revisa los 9 campos uno por uno tras el error de Username existente (fusionado con el antiguo CA08-01)."
+    },
+    {
+      "req": "REQ-9",
+      "technique": "EP",
+      "why": "Clase única: registro recién hecho."
+    },
+    {
+      "req": "REQ-10",
+      "technique": "EP",
+      "why": "Clase válida «SSN ya usado»."
+    },
+    {
+      "req": "REQ-11",
+      "technique": "ST",
+      "why": "techniques states --switch 1 sobre SinSesión/ConSesión: registro → abrir registro, login → abrir registro (sin formulario) y logout → vuelve la opción \"Register\" (refinamiento con el QA)."
+    },
+    {
+      "req": "REQ-12",
+      "technique": "ST",
+      "why": "Ruta registro → logout → login (1-switch)."
+    },
+    {
+      "req": "REQ-13",
+      "technique": "EP",
+      "why": "Clases HTML, SQL y Unicode en First Name y Username (visibles) y un valor por clase repartido en los demás campos (verificados por GET /customers/{id}); la clase SQL de First Name va junto con la comprobación de BD intacta (CA17-09)."
+    },
+    {
+      "req": "REQ-14",
+      "technique": "EP",
+      "why": "Clase válida por API, con validación del esquema de api.yaml."
+    },
+    {
+      "req": "REQ-15",
+      "technique": "EP",
+      "why": "Mismas clases que REQ-6, por API; en 2 de las 3 el cliente previo se crea por pantalla (cruce pantalla → API, R-2) y en CA-07 por API (cruce API → pantalla)."
+    },
+    {
+      "req": "REQ-16",
+      "technique": "EP",
+      "why": "Una clase inválida por cada uno de los 9 campos obligatorios de la API."
+    },
+    {
+      "req": "REQ-17",
+      "technique": "EP",
+      "why": "Clase válida «vacío» del campo opcional Phone #."
+    },
+    {
+      "req": "REQ-18",
+      "technique": "EP",
+      "why": "Clases válidas atípicas (letras en SSN y Zip, texto en Phone, 255 caracteres); sin BVA porque no hay máximo."
+    },
+    {
+      "req": "REQ-19",
+      "technique": "DT",
+      "why": "Tabla de decisión de contraseñas (filas 2, 3 y 4)."
+    },
+    {
+      "req": "REQ-20",
+      "technique": "EP",
+      "why": "Clase «contraseña corta no vacía» por API: un representante (3 caracteres)."
+    }
+  ],
+  "cases": [
+    {
+      "id": "TC-HU01-CA01-01",
+      "title": "Registro exitoso con todos los campos válidos inicia la sesión",
+      "req": [
+        "REQ-1"
+      ],
+      "technique": "EP",
+      "priority": "High",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "completo todos los campos con datos válidos y un Username que no existe, con Password y Confirm iguales, y presiono \"Register\""
+      ],
+      "then": [
+        "veo el título \"Welcome hu01_ca01_01_{ts}\" y el mensaje \"Your account was created successfully. You are now logged in.\"",
+        "el panel lateral muestra \"Welcome Ana Prueba\" y el menú \"Account Services\" en lugar del formulario de login",
+        "el login por API con \"hu01_ca01_01_{ts}\" / \"Clave123\" responde 200 (réplica)",
+        "(sitio público) cierro sesión, inicio sesión (HU-02) con \"hu01_ca01_01_{ts}\" / \"Clave123\" e ingreso a \"Accounts Overview\""
+      ],
+      "data": {
+        "ambiente": "réplica y sitio público (@smoke)",
+        "username": "hu01_ca01_01_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA03-01",
+      "title": "Registro exitoso con Phone # vacío",
+      "req": [
+        "REQ-17"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "completo todos los campos obligatorios con datos válidos, dejo Phone # vacío y presiono \"Register\""
+      ],
+      "then": [
+        "veo el título \"Welcome hu01_ca03_01_{ts}\" y el mensaje \"Your account was created successfully. You are now logged in.\""
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca03_01_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA04-01",
+      "title": "First Name vacío muestra \"First name is required.\"",
+      "req": [
+        "REQ-2",
+        "REQ-8"
+      ],
+      "technique": "EP",
+      "priority": "High",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "dejo First Name vacío, completo correctamente el resto y presiono \"Register\""
+      ],
+      "then": [
+        "veo \"First name is required.\" junto a First Name",
+        "sigo en la página de registro",
+        "los campos de texto conservan lo ingresado (admite el valor recortado, SE-2) y Password y Confirm aparecen vacíos",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca04_01_{ts}\" / \"Clave123\" responde 401: no se creó el cliente (réplica)",
+        "(sitio público) intento iniciar sesión (HU-02) con \"hu01_ca04_01_{ts}\" / \"Clave123\" y no ingreso a \"Accounts Overview\": no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica y sitio público (@smoke)",
+        "username": "hu01_ca04_01_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA04-02",
+      "title": "First Name solo espacios muestra \"First name is required.\"",
+      "req": [
+        "REQ-2"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "dejo First Name solo espacios, completo correctamente el resto y presiono \"Register\""
+      ],
+      "then": [
+        "veo \"First name is required.\" junto a First Name",
+        "sigo en la página de registro",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca04_02_{ts}\" / \"Clave123\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca04_02_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "   ",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA04-03",
+      "title": "Last Name vacío muestra \"Last name is required.\"",
+      "req": [
+        "REQ-2"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "dejo Last Name vacío, completo correctamente el resto y presiono \"Register\""
+      ],
+      "then": [
+        "veo \"Last name is required.\" junto a Last Name",
+        "sigo en la página de registro",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca04_03_{ts}\" / \"Clave123\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca04_03_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA04-04",
+      "title": "Last Name solo espacios muestra \"Last name is required.\"",
+      "req": [
+        "REQ-2"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "dejo Last Name solo espacios, completo correctamente el resto y presiono \"Register\""
+      ],
+      "then": [
+        "veo \"Last name is required.\" junto a Last Name",
+        "sigo en la página de registro",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca04_04_{ts}\" / \"Clave123\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca04_04_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "   ",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA04-05",
+      "title": "Address vacío muestra \"Address is required.\"",
+      "req": [
+        "REQ-2"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "dejo Address vacío, completo correctamente el resto y presiono \"Register\""
+      ],
+      "then": [
+        "veo \"Address is required.\" junto a Address",
+        "sigo en la página de registro",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca04_05_{ts}\" / \"Clave123\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca04_05_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA04-06",
+      "title": "Address solo espacios muestra \"Address is required.\"",
+      "req": [
+        "REQ-2"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "dejo Address solo espacios, completo correctamente el resto y presiono \"Register\""
+      ],
+      "then": [
+        "veo \"Address is required.\" junto a Address",
+        "sigo en la página de registro",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca04_06_{ts}\" / \"Clave123\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca04_06_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "   ",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA04-07",
+      "title": "City vacío muestra \"City is required.\"",
+      "req": [
+        "REQ-2"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "dejo City vacío, completo correctamente el resto y presiono \"Register\""
+      ],
+      "then": [
+        "veo \"City is required.\" junto a City",
+        "sigo en la página de registro",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca04_07_{ts}\" / \"Clave123\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca04_07_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA04-08",
+      "title": "City solo espacios muestra \"City is required.\"",
+      "req": [
+        "REQ-2"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "dejo City solo espacios, completo correctamente el resto y presiono \"Register\""
+      ],
+      "then": [
+        "veo \"City is required.\" junto a City",
+        "sigo en la página de registro",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca04_08_{ts}\" / \"Clave123\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca04_08_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "   ",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA04-09",
+      "title": "State vacío muestra \"State is required.\"",
+      "req": [
+        "REQ-2"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "dejo State vacío, completo correctamente el resto y presiono \"Register\""
+      ],
+      "then": [
+        "veo \"State is required.\" junto a State",
+        "sigo en la página de registro",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca04_09_{ts}\" / \"Clave123\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca04_09_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA04-10",
+      "title": "State solo espacios muestra \"State is required.\"",
+      "req": [
+        "REQ-2"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "dejo State solo espacios, completo correctamente el resto y presiono \"Register\""
+      ],
+      "then": [
+        "veo \"State is required.\" junto a State",
+        "sigo en la página de registro",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca04_10_{ts}\" / \"Clave123\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca04_10_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "   ",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA04-11",
+      "title": "Zip Code vacío muestra \"Zip Code is required.\"",
+      "req": [
+        "REQ-2"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "dejo Zip Code vacío, completo correctamente el resto y presiono \"Register\""
+      ],
+      "then": [
+        "veo \"Zip Code is required.\" junto a Zip Code",
+        "sigo en la página de registro",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca04_11_{ts}\" / \"Clave123\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca04_11_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA04-12",
+      "title": "Zip Code solo espacios muestra \"Zip Code is required.\"",
+      "req": [
+        "REQ-2"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "dejo Zip Code solo espacios, completo correctamente el resto y presiono \"Register\""
+      ],
+      "then": [
+        "veo \"Zip Code is required.\" junto a Zip Code",
+        "sigo en la página de registro",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca04_12_{ts}\" / \"Clave123\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca04_12_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "   ",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA04-13",
+      "title": "SSN vacío muestra \"Social Security Number is required.\"",
+      "req": [
+        "REQ-2"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "dejo SSN vacío, completo correctamente el resto y presiono \"Register\""
+      ],
+      "then": [
+        "veo \"Social Security Number is required.\" junto a SSN",
+        "sigo en la página de registro",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca04_13_{ts}\" / \"Clave123\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca04_13_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": ""
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA04-14",
+      "title": "SSN solo espacios muestra \"Social Security Number is required.\"",
+      "req": [
+        "REQ-2"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "dejo SSN solo espacios, completo correctamente el resto y presiono \"Register\""
+      ],
+      "then": [
+        "veo \"Social Security Number is required.\" junto a SSN",
+        "sigo en la página de registro",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca04_14_{ts}\" / \"Clave123\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca04_14_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "   "
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA04-15",
+      "title": "Username vacío muestra \"Username is required.\"",
+      "req": [
+        "REQ-2"
+      ],
+      "technique": "EP",
+      "priority": "High",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "dejo Username vacío, completo correctamente el resto y presiono \"Register\""
+      ],
+      "then": [
+        "veo \"Username is required.\" junto a Username",
+        "sigo en la página de registro y no aparece \"Welcome\" (SUPUESTO de verificación sin Username o sin Password, §4 de la estrategia)"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA04-16",
+      "title": "Username solo espacios muestra \"Username is required.\"",
+      "req": [
+        "REQ-2"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "dejo Username solo espacios, completo correctamente el resto y presiono \"Register\""
+      ],
+      "then": [
+        "veo \"Username is required.\" junto a Username",
+        "sigo en la página de registro y no aparece \"Welcome\" (SUPUESTO de verificación sin Username o sin Password, §4 de la estrategia)"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "   ",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA04-17",
+      "title": "Password y Confirm vacíos muestran solo sus mensajes de obligatorio (fila 1)",
+      "req": [
+        "REQ-2"
+      ],
+      "technique": "DT",
+      "priority": "High",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "completo el resto con datos válidos, dejo Password y Confirm vacíos y presiono \"Register\""
+      ],
+      "then": [
+        "veo \"Password is required.\" junto a Password",
+        "veo \"Password confirmation is required.\" junto a Confirm",
+        "no veo \"Passwords did not match.\" ni el mensaje de contraseña corta",
+        "sigo en la página de registro y no aparece \"Welcome\" (SUPUESTO de verificación sin Username o sin Password, §4 de la estrategia)"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca04_17_{ts}",
+        "password": "",
+        "confirm": "",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA04-18",
+      "title": "Password y Confirm con solo espacios cuentan como vacíos (fila 1, RN-02)",
+      "req": [
+        "REQ-2",
+        "REQ-3"
+      ],
+      "technique": "DT",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "completo el resto con datos válidos, escribo solo espacios en Password y en Confirm y presiono \"Register\""
+      ],
+      "then": [
+        "veo \"Password is required.\" junto a Password",
+        "veo \"Password confirmation is required.\" junto a Confirm",
+        "no veo \"Passwords did not match.\" ni el mensaje de contraseña corta (Q24)",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca04_18_{ts}\" / \"    \" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca04_18_{ts}",
+        "password": "    ",
+        "confirm": "    ",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA04-19",
+      "title": "Password vacío con Confirm completado muestra dos mensajes (fila 2)",
+      "req": [
+        "REQ-19"
+      ],
+      "technique": "DT",
+      "priority": "High",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "completo el resto con datos válidos, dejo Password vacío, escribo un valor en Confirm y presiono \"Register\""
+      ],
+      "then": [
+        "veo solo \"Password is required.\" junto a Password (sin mensaje de contraseña corta, Q24)",
+        "veo \"Passwords did not match.\" junto a Confirm",
+        "no veo \"Password confirmation is required.\"",
+        "sigo en la página de registro y no aparece \"Welcome\" (SUPUESTO de verificación sin Username o sin Password, §4 de la estrategia)"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca04_19_{ts}",
+        "password": "",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA04-20",
+      "title": "Confirm vacío con Password completado muestra dos mensajes (fila 4)",
+      "req": [
+        "REQ-19"
+      ],
+      "technique": "DT",
+      "priority": "High",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "completo el resto con datos válidos, escribo una contraseña válida en Password, dejo Confirm vacío y presiono \"Register\""
+      ],
+      "then": [
+        "veo \"Password confirmation is required.\" y \"Passwords did not match.\" junto a Confirm",
+        "no veo mensajes junto a Password",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca04_20_{ts}\" / \"Clave123\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca04_20_{ts}",
+        "password": "Clave123",
+        "confirm": "",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA05-01",
+      "title": "Formulario vacío muestra a la vez los 10 mensajes de obligatorio",
+      "req": [
+        "REQ-2"
+      ],
+      "technique": "EP",
+      "priority": "High",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "presiono \"Register\" sin completar ningún campo"
+      ],
+      "then": [
+        "veo a la vez, cada uno junto a su campo: \"First name is required.\", \"Last name is required.\", \"Address is required.\", \"City is required.\", \"State is required.\", \"Zip Code is required.\", \"Social Security Number is required.\", \"Username is required.\", \"Password is required.\" y \"Password confirmation is required.\"",
+        "no veo \"Passwords did not match.\"",
+        "sigo en la página de registro y no aparece \"Welcome\" (SUPUESTO de verificación sin Username o sin Password, §4 de la estrategia)"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "todos_los_campos": "(vacíos)"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA06-01",
+      "title": "Contraseñas distintas muestran \"Passwords did not match.\" (fila 7)",
+      "req": [
+        "REQ-4",
+        "REQ-8"
+      ],
+      "technique": "DT",
+      "priority": "High",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "completo todos los campos con datos válidos, escribo en Confirm un valor distinto de Password y presiono \"Register\""
+      ],
+      "then": [
+        "veo \"Passwords did not match.\" junto a Confirm",
+        "no veo mensajes junto a Password",
+        "los campos de texto conservan lo ingresado (admite el valor recortado, SE-2) y Password y Confirm aparecen vacíos",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca06_01_{ts}\" / \"Clave123\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca06_01_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave124",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA06-02",
+      "title": "Contraseñas que solo difieren en espacios alrededor son distintas (fila 7, RN-02)",
+      "req": [
+        "REQ-4",
+        "REQ-3"
+      ],
+      "technique": "DT",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "completo todos los campos con datos válidos, escribo Password \" abcd \" y Confirm \"abcd\" y presiono \"Register\""
+      ],
+      "then": [
+        "veo \"Passwords did not match.\" junto a Confirm",
+        "no veo mensajes junto a Password (\" abcd \" tiene 4 caracteres sin espacios alrededor)",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca06_02_{ts}\" / \" abcd \" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca06_02_{ts}",
+        "password": " abcd ",
+        "confirm": "abcd",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA10-01",
+      "title": "Contraseña \"abc\" se rechaza: 3 caracteres, justo debajo del mínimo",
+      "req": [
+        "REQ-5",
+        "REQ-8"
+      ],
+      "technique": "BVA",
+      "priority": "High",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "completo los datos válidos con Password y Confirm iguales a \"abc\" y presiono \"Register\""
+      ],
+      "then": [
+        "veo un mensaje no vacío en `#customer.password.errors` (el texto literal se fija en QA-15, Q15)",
+        "no veo \"Password is required.\", \"Password confirmation is required.\" ni \"Passwords did not match.\" (fila 6)",
+        "sigo en la página de registro",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca10_01_{ts}\" / \"abc\" responde 401: no se creó el cliente",
+        "los campos de texto conservan lo ingresado (admite el valor recortado, SE-2) y Password y Confirm aparecen vacíos"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca10_01_{ts}",
+        "password": "abc",
+        "confirm": "abc",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA10-02",
+      "title": "Contraseña \"abcd\" se acepta: 4 caracteres, el mínimo",
+      "req": [
+        "REQ-5"
+      ],
+      "technique": "BVA",
+      "priority": "High",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "completo los datos válidos con Password y Confirm iguales a \"abcd\" y presiono \"Register\""
+      ],
+      "then": [
+        "veo el título \"Welcome hu01_ca10_02_{ts}\" y el mensaje \"Your account was created successfully. You are now logged in.\""
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca10_02_{ts}",
+        "password": "abcd",
+        "confirm": "abcd",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA10-03",
+      "title": "Contraseña \"abcde\" se acepta: 5 caracteres, justo sobre el mínimo",
+      "req": [
+        "REQ-5"
+      ],
+      "technique": "BVA",
+      "priority": "High",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "completo los datos válidos con Password y Confirm iguales a \"abcde\" y presiono \"Register\""
+      ],
+      "then": [
+        "veo el título \"Welcome hu01_ca10_03_{ts}\" y el mensaje \"Your account was created successfully. You are now logged in.\""
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca10_03_{ts}",
+        "password": "abcde",
+        "confirm": "abcde",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA10-04",
+      "title": "Contraseña \" abc \" se rechaza: 3 caracteres sin los espacios de ambos lados",
+      "req": [
+        "REQ-5"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "completo los datos válidos con Password y Confirm iguales a \" abc \" y presiono \"Register\""
+      ],
+      "then": [
+        "veo un mensaje no vacío en `#customer.password.errors` (el texto literal se fija en QA-15, Q15)",
+        "no veo \"Password is required.\", \"Password confirmation is required.\" ni \"Passwords did not match.\" (fila 6)",
+        "sigo en la página de registro",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca10_04_{ts}\" / \" abc \" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca10_04_{ts}",
+        "password": " abc ",
+        "confirm": " abc ",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA10-05",
+      "title": "Contraseña \" abcd \" se acepta: 4 caracteres sin los espacios de ambos lados",
+      "req": [
+        "REQ-5"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "completo los datos válidos con Password y Confirm iguales a \" abcd \" y presiono \"Register\""
+      ],
+      "then": [
+        "veo el título \"Welcome hu01_ca10_05_{ts}\" y el mensaje \"Your account was created successfully. You are now logged in.\""
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca10_05_{ts}",
+        "password": " abcd ",
+        "confirm": " abcd ",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA10-06",
+      "title": "Contraseña \" abc\" se rechaza: espacio a un solo lado, 3 caracteres sin él",
+      "req": [
+        "REQ-5"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "completo los datos válidos con Password y Confirm iguales a \" abc\" y presiono \"Register\""
+      ],
+      "then": [
+        "veo un mensaje no vacío en `#customer.password.errors` (el texto literal se fija en QA-15, Q15)",
+        "no veo \"Password is required.\", \"Password confirmation is required.\" ni \"Passwords did not match.\" (fila 6)",
+        "sigo en la página de registro",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca10_06_{ts}\" / \" abc\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca10_06_{ts}",
+        "password": " abc",
+        "confirm": " abc",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA10-07",
+      "title": "Contraseña \"abcd \" se acepta: espacio a un solo lado, 4 caracteres sin él",
+      "req": [
+        "REQ-5"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "completo los datos válidos con Password y Confirm iguales a \"abcd \" y presiono \"Register\""
+      ],
+      "then": [
+        "veo el título \"Welcome hu01_ca10_07_{ts}\" y el mensaje \"Your account was created successfully. You are now logged in.\""
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca10_07_{ts}",
+        "password": "abcd ",
+        "confirm": "abcd ",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA10-08",
+      "title": "Contraseña \"ab c\" se acepta: el espacio interno cuenta y suma 4 caracteres, Q16",
+      "req": [
+        "REQ-5"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "completo los datos válidos con Password y Confirm iguales a \"ab c\" y presiono \"Register\""
+      ],
+      "then": [
+        "veo el título \"Welcome hu01_ca10_08_{ts}\" y el mensaje \"Your account was created successfully. You are now logged in.\""
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca10_08_{ts}",
+        "password": "ab c",
+        "confirm": "ab c",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA10-09",
+      "title": "Contraseña corta con Confirm vacío muestra tres mensajes (fila 3)",
+      "req": [
+        "REQ-5",
+        "REQ-19"
+      ],
+      "technique": "DT",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "completo el resto con datos válidos, escribo \"abc\" en Password, dejo Confirm vacío y presiono \"Register\""
+      ],
+      "then": [
+        "veo un mensaje no vacío en `#customer.password.errors` (el texto literal se fija en QA-15, Q15)",
+        "veo \"Password confirmation is required.\" y \"Passwords did not match.\" junto a Confirm",
+        "no veo \"Password is required.\"",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca10_09_{ts}\" / \"abc\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca10_09_{ts}",
+        "password": "abc",
+        "confirm": "",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA10-10",
+      "title": "Contraseña corta y distinta de Confirm muestra ambos mensajes (fila 5)",
+      "req": [
+        "REQ-5",
+        "REQ-4"
+      ],
+      "technique": "DT",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "completo el resto con datos válidos, escribo \"abc\" en Password y \"abd\" en Confirm y presiono \"Register\""
+      ],
+      "then": [
+        "veo un mensaje no vacío en `#customer.password.errors` (el texto literal se fija en QA-15, Q15)",
+        "veo \"Passwords did not match.\" junto a Confirm",
+        "no veo \"Password is required.\" ni \"Password confirmation is required.\"",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca10_10_{ts}\" / \"abc\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca10_10_{ts}",
+        "password": "abc",
+        "confirm": "abd",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-RN02-01",
+      "title": "SSN con letras se acepta",
+      "req": [
+        "REQ-18"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "completo los datos válidos con SSN igual a \"texto-libre\" y presiono \"Register\""
+      ],
+      "then": [
+        "veo el título \"Welcome hu01_rn02_01_{ts}\" y el mensaje \"Your account was created successfully. You are now logged in.\""
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_rn02_01_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "texto-libre"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-RN02-02",
+      "title": "Zip Code con letras se acepta",
+      "req": [
+        "REQ-18"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "completo los datos válidos con Zip Code igual a \"ABC\" y presiono \"Register\""
+      ],
+      "then": [
+        "veo el título \"Welcome hu01_rn02_02_{ts}\" y el mensaje \"Your account was created successfully. You are now logged in.\""
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_rn02_02_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "ABC",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-RN02-03",
+      "title": "Phone # con texto se acepta",
+      "req": [
+        "REQ-18"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "completo los datos válidos con Phone # igual a \"n/a\" y presiono \"Register\""
+      ],
+      "then": [
+        "veo el título \"Welcome hu01_rn02_03_{ts}\" y el mensaje \"Your account was created successfully. You are now logged in.\""
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_rn02_03_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "n/a",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-RN02-04",
+      "title": "First Name de 255 caracteres se acepta (SE-13)",
+      "req": [
+        "REQ-18"
+      ],
+      "technique": "EP",
+      "priority": "Low",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "completo los datos válidos con First Name igual a \"255 × A\" y presiono \"Register\""
+      ],
+      "then": [
+        "veo el título \"Welcome hu01_rn02_04_{ts}\" y el mensaje \"Your account was created successfully. You are now logged in.\""
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_rn02_04_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-RN02-05",
+      "title": "Se quitan los espacios alrededor de First Name y Last Name",
+      "req": [
+        "REQ-3"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "me registro con First Name \"  Ana  \", Last Name \" Pérez \" y el resto de datos válidos"
+      ],
+      "then": [
+        "el panel lateral muestra \"Welcome Ana Pérez\""
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_rn02_05_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "  Ana  ",
+        "lastName": " Pérez ",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-RN02-06",
+      "title": "La contraseña se guarda tal cual, con sus espacios",
+      "req": [
+        "REQ-3"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "me registré con Username \"hu01_rn02_06_{ts}\" y Password \" Clave 1 \" y cerré sesión"
+      ],
+      "when": [
+        "inicio sesión (HU-02) con \"hu01_rn02_06_{ts}\" y la contraseña \" Clave 1 \""
+      ],
+      "then": [
+        "ingreso a \"Accounts Overview\""
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_rn02_06_{ts}",
+        "password": " Clave 1 ",
+        "confirm": " Clave 1 ",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-RN02-07",
+      "title": "La contraseña sin sus espacios no permite ingresar",
+      "req": [
+        "REQ-3"
+      ],
+      "technique": "EP",
+      "priority": "Low",
+      "given": [
+        "me registré con Username \"hu01_rn02_07_{ts}\" y Password \" Clave 1 \" y cerré sesión"
+      ],
+      "when": [
+        "inicio sesión (HU-02) con \"hu01_rn02_07_{ts}\" y la contraseña \"Clave 1\" (sin los espacios)"
+      ],
+      "then": [
+        "no ingreso a \"Accounts Overview\" (el mensaje de error es de HU-02)"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_rn02_07_{ts}",
+        "password": " Clave 1 ",
+        "confirm": " Clave 1 ",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA07-01",
+      "title": "Username ya registrado (igual) muestra \"This username already exists.\" y conserva los 9 campos de texto con las contraseñas vacías",
+      "req": [
+        "REQ-6",
+        "REQ-8"
+      ],
+      "technique": "EP",
+      "priority": "High",
+      "given": [
+        "existe un cliente con el Username \"hu01_ca07_01_{ts}\" y la contraseña \"Previa123\" (creado por API)",
+        "estoy en la página de registro sin sesión iniciada"
+      ],
+      "when": [
+        "me registro con el Username \"hu01_ca07_01_{ts}\", la contraseña \"Intento456\", espacios alrededor en Address, City y Phone # y el resto de datos válidos"
+      ],
+      "then": [
+        "veo \"This username already exists.\" junto a Username",
+        "el panel lateral sigue mostrando el formulario de login (no se inició sesión)",
+        "First Name, Last Name, Address, City, State, Zip Code, Phone #, SSN y Username conservan lo ingresado, uno por uno (Address, City y Phone # pueden verse recortados, SE-2)",
+        "Password y Confirm aparecen vacíos",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca07_01_{ts}\" / \"Intento456\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca07_01_{ts}",
+        "password": "Intento456",
+        "confirm": "Intento456",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": " Calle Ficticia 123 ",
+        "city": "  Lima  ",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": " 999000111 ",
+        "ssn": "000-00-0000",
+        "username_previo": "hu01_ca07_01_{ts}",
+        "password_previo": "Previa123"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA07-02",
+      "title": "Username ya registrado (solo difiere en mayúsculas) muestra \"This username already exists.\"",
+      "req": [
+        "REQ-6"
+      ],
+      "technique": "EP",
+      "priority": "High",
+      "given": [
+        "existe un cliente con el Username \"hu01_ca07_02_{ts}\" y la contraseña \"Previa123\" (creado por API)",
+        "estoy en la página de registro sin sesión iniciada"
+      ],
+      "when": [
+        "me registro con el Username \"HU01_CA07_02_{ts}\", la contraseña \"Intento456\" y el resto de datos válidos"
+      ],
+      "then": [
+        "veo \"This username already exists.\" junto a Username",
+        "el panel lateral sigue mostrando el formulario de login (no se inició sesión)",
+        "el login por API (`POST /parabank/services/bank/login`) con \"HU01_CA07_02_{ts}\" / \"Intento456\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "HU01_CA07_02_{ts}",
+        "password": "Intento456",
+        "confirm": "Intento456",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000",
+        "username_previo": "hu01_ca07_02_{ts}",
+        "password_previo": "Previa123"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA07-03",
+      "title": "Username ya registrado (con espacios al inicio y al final) muestra \"This username already exists.\"",
+      "req": [
+        "REQ-6"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "existe un cliente con el Username \"hu01_ca07_03_{ts}\" y la contraseña \"Previa123\" (creado por API)",
+        "estoy en la página de registro sin sesión iniciada"
+      ],
+      "when": [
+        "me registro con el Username \"  hu01_ca07_03_{ts}  \", la contraseña \"Intento456\" y el resto de datos válidos"
+      ],
+      "then": [
+        "veo \"This username already exists.\" junto a Username",
+        "el panel lateral sigue mostrando el formulario de login (no se inició sesión)",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca07_03_{ts}\" / \"Intento456\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "  hu01_ca07_03_{ts}  ",
+        "password": "Intento456",
+        "confirm": "Intento456",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000",
+        "username_previo": "hu01_ca07_03_{ts}",
+        "password_previo": "Previa123"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA11-01",
+      "title": "Username repetido con Confirm distinto (RN-03): no aparece el mensaje de Username",
+      "req": [
+        "REQ-7",
+        "REQ-8"
+      ],
+      "technique": "DT",
+      "priority": "High",
+      "given": [
+        "existe un cliente con el Username \"hu01_ca11_01_{ts}\" y la contraseña \"Previa123\" (creado por API)",
+        "estoy en la página de registro sin sesión iniciada"
+      ],
+      "when": [
+        "me registro con ese Username, confirm distinto y el resto de datos válidos"
+      ],
+      "then": [
+        "veo \"Passwords did not match.\" junto a Confirm",
+        "no veo \"This username already exists.\"",
+        "el panel lateral sigue mostrando el formulario de login (no se inició sesión)",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca11_01_{ts}\" / \"Intento456\" responde 401: no se creó el cliente",
+        "los campos de texto conservan lo ingresado (admite el valor recortado, SE-2) y Password y Confirm aparecen vacíos"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca11_01_{ts}",
+        "password": "Intento456",
+        "confirm": "Intento457",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000",
+        "username_previo": "hu01_ca11_01_{ts}",
+        "password_previo": "Previa123"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA11-02",
+      "title": "Username repetido con First Name vacío (RN-01): no aparece el mensaje de Username",
+      "req": [
+        "REQ-7"
+      ],
+      "technique": "DT",
+      "priority": "Medium",
+      "given": [
+        "existe un cliente con el Username \"hu01_ca11_02_{ts}\" y la contraseña \"Previa123\" (creado por API)",
+        "estoy en la página de registro sin sesión iniciada"
+      ],
+      "when": [
+        "me registro con ese Username, first name vacío y el resto de datos válidos"
+      ],
+      "then": [
+        "veo \"First name is required.\" junto a First Name",
+        "no veo \"This username already exists.\"",
+        "el panel lateral sigue mostrando el formulario de login (no se inició sesión)",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca11_02_{ts}\" / \"Intento456\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca11_02_{ts}",
+        "password": "Intento456",
+        "confirm": "Intento456",
+        "firstName": "",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000",
+        "username_previo": "hu01_ca11_02_{ts}",
+        "password_previo": "Previa123"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA11-03",
+      "title": "Username repetido con contraseña corta (RN-08): no aparece el mensaje de Username",
+      "req": [
+        "REQ-7"
+      ],
+      "technique": "DT",
+      "priority": "Medium",
+      "given": [
+        "existe un cliente con el Username \"hu01_ca11_03_{ts}\" y la contraseña \"Previa123\" (creado por API)",
+        "estoy en la página de registro sin sesión iniciada"
+      ],
+      "when": [
+        "me registro con ese Username, contraseña corta y el resto de datos válidos"
+      ],
+      "then": [
+        "veo un mensaje no vacío en `#customer.password.errors` (el texto literal se fija en QA-15, Q15)",
+        "no veo \"This username already exists.\"",
+        "el panel lateral sigue mostrando el formulario de login (no se inició sesión)",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca11_03_{ts}\" / \"abc\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca11_03_{ts}",
+        "password": "abc",
+        "confirm": "abc",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000",
+        "username_previo": "hu01_ca11_03_{ts}",
+        "password_previo": "Previa123"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA02-01",
+      "title": "La cuenta inicial es una única CHECKING con $515.50 y sin movimientos",
+      "req": [
+        "REQ-9"
+      ],
+      "technique": "EP",
+      "priority": "High",
+      "given": [
+        "acabo de registrarme con el Username \"hu01_ca02_01_{ts}\""
+      ],
+      "when": [
+        "abro \"Accounts Overview\" y luego la cuenta listada"
+      ],
+      "then": [
+        "veo una única cuenta con Balance $515.50, Available Amount $515.50 y Total $515.50",
+        "en el detalle, Account Type es \"CHECKING\" y la actividad muestra \"No transactions found.\""
+      ],
+      "data": {
+        "ambiente": "réplica y sitio público (@smoke)",
+        "username": "hu01_ca02_01_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "cuentas"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA12-01",
+      "title": "Registro exitoso con un SSN que ya usa otro cliente",
+      "req": [
+        "REQ-10"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "existe un cliente con el Username \"hu01_ca12_01_{ts}_a\", la contraseña \"Previa123\" y el SSN \"000-00-0000\" (creado por API)",
+        "estoy en la página de registro sin sesión iniciada"
+      ],
+      "when": [
+        "me registro con ese mismo SSN, el Username \"hu01_ca12_01_{ts}\" y el resto de datos válidos"
+      ],
+      "then": [
+        "veo el título \"Welcome hu01_ca12_01_{ts}\" y el mensaje \"Your account was created successfully. You are now logged in.\"",
+        "el login por API con \"hu01_ca12_01_{ts}_a\" / \"Previa123\" responde 200: el cliente previo sigue existiendo"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca12_01_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000",
+        "username_previo": "hu01_ca12_01_{ts}_a",
+        "password_previo": "Previa123",
+        "ssn_previo": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA13-01",
+      "title": "Tras registrarme, la página de registro no muestra el formulario (SinSesión → ConSesión)",
+      "req": [
+        "REQ-11"
+      ],
+      "technique": "ST",
+      "priority": "High",
+      "given": [
+        "acabo de registrarme con el Username \"hu01_ca13_01_{ts}\" (sesión iniciada)"
+      ],
+      "when": [
+        "abro la página de registro (`/parabank/register.htm`)"
+      ],
+      "then": [
+        "no se muestra el formulario de registro (lo que se muestra en su lugar no se valida, SE-3)"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca13_01_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA13-02",
+      "title": "Con sesión iniciada por login, la página de registro no muestra el formulario",
+      "req": [
+        "REQ-11"
+      ],
+      "technique": "ST",
+      "priority": "Medium",
+      "given": [
+        "existe el cliente \"hu01_ca13_02_{ts}\" / \"Clave123\" (creado por API) e inicié sesión con él (HU-02)"
+      ],
+      "when": [
+        "abro la página de registro"
+      ],
+      "then": [
+        "no se muestra el formulario de registro"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca13_02_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA13-03",
+      "title": "Después de cerrar sesión, vuelve a mostrarse la opción \"Register\" (ConSesión → SinSesión)",
+      "req": [
+        "REQ-11"
+      ],
+      "technique": "ST",
+      "priority": "Medium",
+      "given": [
+        "existe el cliente \"hu01_ca13_03_{ts}\" / \"Clave123\" (creado por API)",
+        "inicié sesión con él (HU-02)"
+      ],
+      "when": [
+        "cierro sesión con \"Log Out\""
+      ],
+      "then": [
+        "el panel lateral vuelve a mostrar el formulario de login con la opción \"Register\"",
+        "ya no se muestra el menú \"Account Services\""
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca13_03_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA09-01",
+      "title": "Las credenciales del registro permiten ingresar después de cerrar sesión",
+      "req": [
+        "REQ-12"
+      ],
+      "technique": "ST",
+      "priority": "High",
+      "given": [
+        "me registré con \"hu01_ca09_01_{ts}\" / \"Clave123\" y cerré sesión"
+      ],
+      "when": [
+        "inicio sesión (HU-02) con esas credenciales"
+      ],
+      "then": [
+        "ingreso a \"Accounts Overview\" y veo mi cuenta CHECKING"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca09_01_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro",
+        "cuentas"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA17-01",
+      "title": "First Name con inyección HTML se guarda y muestra como texto",
+      "req": [
+        "REQ-13"
+      ],
+      "technique": "EP",
+      "priority": "High",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "me registro con First Name \"<script>alert(1)</script>\" y el resto de datos válidos"
+      ],
+      "then": [
+        "el registro es exitoso",
+        "el panel lateral muestra \"Welcome <script>alert(1)</script> Prueba\" con el texto literal",
+        "no se abre ningún diálogo del navegador"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca17_01_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "<script>alert(1)</script>",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro",
+        "seguridad"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA17-03",
+      "title": "First Name con caracteres especiales se guarda y muestra como texto",
+      "req": [
+        "REQ-13"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "me registro con First Name \"Ñandú Ç-Ü\" y el resto de datos válidos"
+      ],
+      "then": [
+        "el registro es exitoso",
+        "el panel lateral muestra \"Welcome Ñandú Ç-Ü Prueba\" con el texto literal",
+        "no se abre ningún diálogo del navegador"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca17_03_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ñandú Ç-Ü",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro",
+        "seguridad"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA17-04",
+      "title": "Username con inyección HTML se guarda y muestra como texto",
+      "req": [
+        "REQ-13"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "me registro con Username \"<i>hu01_ca17_04_{ts}</i>\" y el resto de datos válidos"
+      ],
+      "then": [
+        "el registro es exitoso",
+        "veo el título \"Welcome <i>hu01_ca17_04_{ts}</i>\" con el texto literal",
+        "no se abre ningún diálogo del navegador"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "<i>hu01_ca17_04_{ts}</i>",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro",
+        "seguridad"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA17-05",
+      "title": "Username con inyección SQL se guarda y muestra como texto",
+      "req": [
+        "REQ-13"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "me registro con Username \"hu01_ca17_05_{ts}'--\" y el resto de datos válidos"
+      ],
+      "then": [
+        "el registro es exitoso",
+        "veo el título \"Welcome hu01_ca17_05_{ts}'--\" con el texto literal",
+        "no se abre ningún diálogo del navegador"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca17_05_{ts}'--",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro",
+        "seguridad"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA17-06",
+      "title": "Username con caracteres especiales se guarda y muestra como texto",
+      "req": [
+        "REQ-13"
+      ],
+      "technique": "EP",
+      "priority": "Low",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "me registro con Username \"hu01_ñandú_ca17_06_{ts}\" y el resto de datos válidos"
+      ],
+      "then": [
+        "el registro es exitoso",
+        "veo el título \"Welcome hu01_ñandú_ca17_06_{ts}\" con el texto literal",
+        "no se abre ningún diálogo del navegador"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ñandú_ca17_06_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro",
+        "seguridad"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA17-07",
+      "title": "Last Name, Address y City con HTML, SQL y Unicode se guardan como texto literal",
+      "req": [
+        "REQ-13"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "me registro con los valores de prueba en Last Name, Address y City y el resto de datos válidos"
+      ],
+      "then": [
+        "el registro es exitoso y no se abre ningún diálogo del navegador",
+        "el panel lateral muestra \"Welcome Ana <b>Prueba</b>\" con el texto literal (sin negrita)",
+        "tomo el id del cliente de la respuesta 200 del login por API con \"hu01_ca17_07_{ts}\" / \"Clave123\"",
+        "`GET /parabank/services/bank/customers/{id}` (endpoint de la réplica, no descrito en `api.yaml`) devuelve esos campos con el texto literal enviado (recortado según RN-02)"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca17_07_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "<b>Prueba</b>",
+        "address": "Calle 1'; DELETE FROM accounts;--",
+        "city": "São Ñuñoa",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "registro",
+        "seguridad"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA17-08",
+      "title": "State, Zip Code, SSN y Phone # con HTML, SQL y Unicode se guardan como texto literal",
+      "req": [
+        "REQ-13"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "me registro con los valores de prueba en State, Zip Code, SSN y Phone # y el resto de datos válidos"
+      ],
+      "then": [
+        "el registro es exitoso y no se abre ningún diálogo del navegador",
+        "tomo el id del cliente de la respuesta 200 del login por API con \"hu01_ca17_08_{ts}\" / \"Clave123\"",
+        "`GET /parabank/services/bank/customers/{id}` (endpoint de la réplica, no descrito en `api.yaml`) devuelve esos campos con el texto literal enviado (recortado según RN-02)"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca17_08_{ts}",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "<img src=x onerror=alert(1)>",
+        "zipCode": "0' OR '1'='1",
+        "phone": "<u>999</u>",
+        "ssn": "000-ÑÇ-0000"
+      },
+      "labels": [
+        "registro",
+        "seguridad"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA17-09",
+      "title": "First Name con inyección SQL se guarda y muestra como texto y no altera la base de datos",
+      "req": [
+        "REQ-13"
+      ],
+      "technique": "EP",
+      "priority": "High",
+      "given": [
+        "estoy en la página de registro (`/parabank/register.htm`) sin sesión iniciada"
+      ],
+      "when": [
+        "me registro con First Name \"Robert'); DROP TABLE users;--\", el Username \"hu01_ca17_09_{ts}_a\" y el resto de datos válidos",
+        "cierro sesión con \"Log Out\"",
+        "registro otro cliente con el Username \"hu01_ca17_09_{ts}_b\" y datos válidos"
+      ],
+      "then": [
+        "tras el primer registro, el panel lateral muestra \"Welcome Robert'); DROP TABLE users;-- Prueba\" con el texto literal y no se abre ningún diálogo del navegador",
+        "tras el segundo registro, veo el título \"Welcome hu01_ca17_09_{ts}_b\" y el mensaje \"Your account was created successfully. You are now logged in.\"",
+        "el login por API con \"hu01_ca17_09_{ts}_a\" / \"Clave123\" responde 200 (el primer cliente sigue existiendo, SE-12)"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca17_09_{ts}_b",
+        "password": "Clave123",
+        "confirm": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000",
+        "username_previo": "hu01_ca17_09_{ts}_a",
+        "password_previo": "Clave123",
+        "firstName_previo": "Robert'); DROP TABLE users;--"
+      },
+      "labels": [
+        "registro",
+        "seguridad"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA14-01",
+      "title": "API: registro exitoso responde 201 sin devolver la contraseña",
+      "req": [
+        "REQ-14"
+      ],
+      "technique": "EP",
+      "priority": "High",
+      "given": [
+        "la API interna de la réplica está disponible"
+      ],
+      "when": [
+        "envío POST /parabank/services/bank/customers con datos válidos y el Username \"hu01_ca14_01_{ts}\" (cuerpo JSON con firstName, lastName, address{street, city, state, zipCode}, phoneNumber, ssn, username y password (SE-5) y cabecera interna (SE-7))"
+      ],
+      "then": [
+        "la respuesta tiene código 201",
+        "la respuesta cumple el esquema Customer de `api.yaml`",
+        "la respuesta no incluye password (ni username, SE-8)",
+        "el login por API con \"hu01_ca14_01_{ts}\" / \"Clave123\" responde 200"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca14_01_{ts}",
+        "password": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "api-clientes",
+        "seguridad"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA15-01",
+      "title": "API: Username existente (igual) responde 409",
+      "req": [
+        "REQ-15"
+      ],
+      "technique": "EP",
+      "priority": "High",
+      "given": [
+        "existe un cliente con el Username \"hu01_ca15_01_{ts}\" y la contraseña \"Previa123\" (creado por API)"
+      ],
+      "when": [
+        "envío POST /parabank/services/bank/customers con el Username \"hu01_ca15_01_{ts}\", la contraseña \"Intento456\" y el resto de datos válidos"
+      ],
+      "then": [
+        "la respuesta tiene código 409",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca15_01_{ts}\" / \"Intento456\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca15_01_{ts}",
+        "password": "Intento456",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000",
+        "username_previo": "hu01_ca15_01_{ts}",
+        "password_previo": "Previa123",
+        "previo_creado_por": "API"
+      },
+      "labels": [
+        "api-clientes"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA15-02",
+      "title": "API: Username existente (solo difiere en mayúsculas) responde 409",
+      "req": [
+        "REQ-15"
+      ],
+      "technique": "EP",
+      "priority": "High",
+      "given": [
+        "existe un cliente con el Username \"hu01_ca15_02_{ts}\" y la contraseña \"Previa123\" (creado por la pantalla de registro, después cerré sesión: cruce pantalla → API, R-2)"
+      ],
+      "when": [
+        "envío POST /parabank/services/bank/customers con el Username \"HU01_CA15_02_{ts}\", la contraseña \"Intento456\" y el resto de datos válidos"
+      ],
+      "then": [
+        "la respuesta tiene código 409",
+        "el login por API (`POST /parabank/services/bank/login`) con \"HU01_CA15_02_{ts}\" / \"Intento456\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "HU01_CA15_02_{ts}",
+        "password": "Intento456",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000",
+        "username_previo": "hu01_ca15_02_{ts}",
+        "password_previo": "Previa123",
+        "previo_creado_por": "pantalla"
+      },
+      "labels": [
+        "api-clientes"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA15-03",
+      "title": "API: Username existente (con espacios al inicio y al final) responde 409",
+      "req": [
+        "REQ-15"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "existe un cliente con el Username \"hu01_ca15_03_{ts}\" y la contraseña \"Previa123\" (creado por la pantalla de registro, después cerré sesión: cruce pantalla → API, R-2)"
+      ],
+      "when": [
+        "envío POST /parabank/services/bank/customers con el Username \"  hu01_ca15_03_{ts}  \", la contraseña \"Intento456\" y el resto de datos válidos"
+      ],
+      "then": [
+        "la respuesta tiene código 409",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca15_03_{ts}\" / \"Intento456\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "  hu01_ca15_03_{ts}  ",
+        "password": "Intento456",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000",
+        "username_previo": "hu01_ca15_03_{ts}",
+        "password_previo": "Previa123",
+        "previo_creado_por": "pantalla"
+      },
+      "labels": [
+        "api-clientes"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA16-01",
+      "title": "API: falta firstName responde 400",
+      "req": [
+        "REQ-16"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "la API interna de la réplica está disponible"
+      ],
+      "when": [
+        "envío POST /parabank/services/bank/customers sin el campo firstName y el resto válido"
+      ],
+      "then": [
+        "la respuesta tiene código 400",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca16_01_{ts}\" / \"Clave123\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca16_01_{ts}",
+        "password": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000",
+        "campo_omitido": "firstName"
+      },
+      "labels": [
+        "api-clientes"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA16-02",
+      "title": "API: falta lastName responde 400",
+      "req": [
+        "REQ-16"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "la API interna de la réplica está disponible"
+      ],
+      "when": [
+        "envío POST /parabank/services/bank/customers sin el campo lastName y el resto válido"
+      ],
+      "then": [
+        "la respuesta tiene código 400",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca16_02_{ts}\" / \"Clave123\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca16_02_{ts}",
+        "password": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000",
+        "campo_omitido": "lastName"
+      },
+      "labels": [
+        "api-clientes"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA16-03",
+      "title": "API: falta address.street responde 400",
+      "req": [
+        "REQ-16"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "la API interna de la réplica está disponible"
+      ],
+      "when": [
+        "envío POST /parabank/services/bank/customers sin el campo address.street y el resto válido"
+      ],
+      "then": [
+        "la respuesta tiene código 400",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca16_03_{ts}\" / \"Clave123\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca16_03_{ts}",
+        "password": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000",
+        "campo_omitido": "address.street"
+      },
+      "labels": [
+        "api-clientes"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA16-04",
+      "title": "API: falta address.city responde 400",
+      "req": [
+        "REQ-16"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "la API interna de la réplica está disponible"
+      ],
+      "when": [
+        "envío POST /parabank/services/bank/customers sin el campo address.city y el resto válido"
+      ],
+      "then": [
+        "la respuesta tiene código 400",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca16_04_{ts}\" / \"Clave123\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca16_04_{ts}",
+        "password": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000",
+        "campo_omitido": "address.city"
+      },
+      "labels": [
+        "api-clientes"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA16-05",
+      "title": "API: falta address.state responde 400",
+      "req": [
+        "REQ-16"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "la API interna de la réplica está disponible"
+      ],
+      "when": [
+        "envío POST /parabank/services/bank/customers sin el campo address.state y el resto válido"
+      ],
+      "then": [
+        "la respuesta tiene código 400",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca16_05_{ts}\" / \"Clave123\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca16_05_{ts}",
+        "password": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000",
+        "campo_omitido": "address.state"
+      },
+      "labels": [
+        "api-clientes"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA16-06",
+      "title": "API: falta address.zipCode responde 400",
+      "req": [
+        "REQ-16"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "la API interna de la réplica está disponible"
+      ],
+      "when": [
+        "envío POST /parabank/services/bank/customers sin el campo address.zipCode y el resto válido"
+      ],
+      "then": [
+        "la respuesta tiene código 400",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca16_06_{ts}\" / \"Clave123\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca16_06_{ts}",
+        "password": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000",
+        "campo_omitido": "address.zipCode"
+      },
+      "labels": [
+        "api-clientes"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA16-07",
+      "title": "API: falta ssn responde 400",
+      "req": [
+        "REQ-16"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "la API interna de la réplica está disponible"
+      ],
+      "when": [
+        "envío POST /parabank/services/bank/customers sin el campo ssn y el resto válido"
+      ],
+      "then": [
+        "la respuesta tiene código 400",
+        "el login por API (`POST /parabank/services/bank/login`) con \"hu01_ca16_07_{ts}\" / \"Clave123\" responde 401: no se creó el cliente"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca16_07_{ts}",
+        "password": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000",
+        "campo_omitido": "ssn"
+      },
+      "labels": [
+        "api-clientes"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA16-08",
+      "title": "API: falta username responde 400",
+      "req": [
+        "REQ-16"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "la API interna de la réplica está disponible"
+      ],
+      "when": [
+        "envío POST /parabank/services/bank/customers sin el campo username y el resto válido"
+      ],
+      "then": [
+        "la respuesta tiene código 400",
+        "no se creó el cliente: el 400 es el resultado observable (SUPUESTO de verificación, §4)"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca16_08_{ts}",
+        "password": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000",
+        "campo_omitido": "username"
+      },
+      "labels": [
+        "api-clientes"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-CA16-09",
+      "title": "API: falta password responde 400",
+      "req": [
+        "REQ-16"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "la API interna de la réplica está disponible"
+      ],
+      "when": [
+        "envío POST /parabank/services/bank/customers sin el campo password y el resto válido"
+      ],
+      "then": [
+        "la respuesta tiene código 400",
+        "no se creó el cliente: el 400 es el resultado observable (SUPUESTO de verificación, §4)"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_ca16_09_{ts}",
+        "password": "Clave123",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000",
+        "campo_omitido": "password"
+      },
+      "labels": [
+        "api-clientes"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    },
+    {
+      "id": "TC-HU01-RN12-01",
+      "title": "API: contraseña de 3 caracteres se acepta porque la API no exige mínimo",
+      "req": [
+        "REQ-20"
+      ],
+      "technique": "EP",
+      "priority": "Medium",
+      "given": [
+        "la API interna de la réplica está disponible"
+      ],
+      "when": [
+        "envío POST /parabank/services/bank/customers con la contraseña \"abc\", el Username \"hu01_rn12_01_{ts}\" y el resto válido"
+      ],
+      "then": [
+        "la respuesta tiene código 201",
+        "el login por API con \"hu01_rn12_01_{ts}\" / \"abc\" responde 200"
+      ],
+      "data": {
+        "ambiente": "réplica",
+        "username": "hu01_rn12_01_{ts}",
+        "password": "abc",
+        "firstName": "Ana",
+        "lastName": "Prueba",
+        "address": "Calle Ficticia 123",
+        "city": "Lima",
+        "state": "LIM",
+        "zipCode": "00000",
+        "phone": "999000111",
+        "ssn": "000-00-0000"
+      },
+      "labels": [
+        "api-clientes"
+      ],
+      "reuse": {
+        "decision": "new",
+        "key": null
+      }
+    }
+  ]
+}

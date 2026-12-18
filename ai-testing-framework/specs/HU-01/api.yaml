@@ -1,0 +1,103 @@
+# Contrato de API (BORRADOR) · HU-01
+# Generado por spec-writer. El contrato definitivo lo valida el equipo de desarrollo.
+# Todo lo que no sale de la HU ni de las respuestas del PO lleva "[SUPUESTO]" en su description.
+# Cada operación referencia sus requisitos en x-req.
+openapi: 3.0.3
+info:
+  title: HU-01 · Registro de cliente (API interna)
+  version: 0.1.0-draft
+  description: >-
+    Borrador derivado de specs/HU-01/requirements.md (REQ-6, REQ-14 a REQ-16, REQ-20; RN-04 y RN-12 de la HU).
+    La API valida solo campos obligatorios (400) y la unicidad del Username según RN-04 completa, sin distinguir
+    mayúsculas ni espacios alrededor (409) (Q20, Q22). No exige el mínimo de 4 caracteres de la contraseña (REQ-20).
+    Recortar o no los espacios de los demás campos es indiferente (Q20).
+servers:
+  - url: http://localhost:3000
+    description: Réplica local (API). [SUPUESTO SE-7] el endpoint es interno.
+paths:
+  /parabank/services/bank/customers:
+    post:
+      summary: Registra un cliente y crea su cuenta CHECKING
+      operationId: registrarCliente
+      x-req: [REQ-6, REQ-14, REQ-15, REQ-16, REQ-20]
+      description: >-
+        Crea el cliente si están todos los campos obligatorios y el Username no existe según RN-04
+        (sin distinguir mayúsculas ni espacios alrededor). Una contraseña de menos de 4 caracteres se acepta (REQ-20).
+        [SUPUESTO SE-9] También crea la cuenta CHECKING con saldo inicial de 515.50 y sin movimientos (RN-05).
+      security:
+        - internalKey: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CustomerRegistration'}
+      responses:
+        '201':
+          description: Cliente creado (REQ-14, REQ-20). La respuesta nunca incluye la contraseña (RN-12, Q21 c).
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Customer'}
+        '400':
+          description: Falta un campo obligatorio (REQ-16). [SUPUESTO SE-6] formato del mensaje.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {message: 'Missing required fields: firstName.'}
+        '401':
+          description: '[SUPUESTO SE-7] Falta o es inválida la cabecera interna X-Internal-Key (no está en la HU).'
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+        '409':
+          description: 'El Username ya existe según RN-04, sin distinguir mayúsculas ni espacios alrededor (REQ-15, Q22). [SUPUESTO SE-6] formato del mensaje.'
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {message: This username already exists.}
+components:
+  securitySchemes:
+    internalKey:
+      type: apiKey
+      in: header
+      name: X-Internal-Key
+      description: '[SUPUESTO SE-7] Clave interna entre el servidor web y la API (observada en la réplica). No se versiona ni se imprime.'
+  schemas:
+    Address:
+      type: object
+      required: [street, city, state, zipCode]
+      properties:
+        street: {type: string, description: 'Address (RN-01). Texto libre, sin longitud máxima (Q3).'}
+        city: {type: string, description: 'City (RN-01).'}
+        state: {type: string, description: 'State (RN-01).'}
+        zipCode: {type: string, description: 'Zip Code (RN-01). Texto libre, sin formato (Q2).'}
+    CustomerRegistration:
+      type: object
+      description: '[SUPUESTO SE-5] Nombres y estructura JSON observados en la réplica; la HU da los campos del formulario.'
+      required: [firstName, lastName, address, ssn, username, password]
+      properties:
+        firstName: {type: string, example: Ana, description: 'First Name (RN-01). Datos sintéticos.'}
+        lastName: {type: string, example: Prueba, description: 'Last Name (RN-01).'}
+        address: {$ref: '#/components/schemas/Address'}
+        phoneNumber: {type: string, description: 'Phone # (opcional, RN-01). Texto libre (Q2).'}
+        ssn: {type: string, example: 000-00-0000, description: 'SSN (RN-01). Texto libre (Q2), no único (RN-09).'}
+        username: {type: string, example: ana_prueba_001, description: 'Username (RN-01). Único según RN-04: sin distinguir mayúsculas ni espacios alrededor (Q22).'}
+        password: {type: string, format: password, description: 'Password (RN-01). La API no exige mínimo (REQ-20). Nunca se devuelve.'}
+    Customer:
+      type: object
+      description: '[SUPUESTO SE-8] Campos de la respuesta observados en la réplica. No incluye username ni password (RN-12).'
+      properties:
+        id: {type: integer, example: 12212}
+        firstName: {type: string}
+        lastName: {type: string}
+        address: {$ref: '#/components/schemas/Address'}
+        phoneNumber: {type: string}
+        ssn: {type: string}
+      not:
+        anyOf:
+          - required: [password]
+    Error:
+      type: object
+      description: '[SUPUESTO SE-6] Formato de error observado en la réplica.'
+      required: [message]
+      properties:
+        message: {type: string}

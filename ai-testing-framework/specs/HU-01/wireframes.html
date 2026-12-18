@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframes HU-01 · Registro de cliente</title>
+<!--
+  Generado por spec-writer desde specs/HU-01/screens.md. Baja fidelidad, autocontenido (sin red).
+  Pantallas P1–P4 con los mismos nombres de screens.md. Mensajes idénticos a requirements.md.
+  Datos ficticios. Lo inferido lleva [SE-n] (supuestos de requirements.md).
+-->
+<style>
+:root{--ink:#1C1C1A;--muted:#55554F;--line:#8A8A84;--bg:#F4F4F2;--card:#FFFFFF;--err:#8A1C12;--errbg:#FDECEA;--errline:#B42318}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+.bar{position:sticky;top:0;background:var(--ink);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;z-index:1}
+.bar a{color:#fff;border:1px solid #fff;border-radius:16px;padding:4px 12px;text-decoration:none;font-size:13px}
+.bar a[aria-current="page"]{background:#fff;color:var(--ink)}
+.screen{display:none}.screen.on{display:block}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px}
+.states{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.chip{min-height:32px;padding:4px 12px;border-radius:16px;border:1px solid var(--line);background:#fff;font:inherit;font-size:12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.box{background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:24px}
+.layout{display:grid;grid-template-columns:240px 1fr;gap:16px}
+.side{background:var(--card);border:2px dashed var(--line);border-radius:8px;padding:16px}
+.side h3{margin:12px 0 6px;font-size:14px}
+.side ul{margin:0;padding-left:18px;font-size:14px}
+.grid{display:grid;grid-template-columns:140px minmax(160px,260px) 1fr;gap:8px 12px;align-items:center}
+.grid label{text-align:right;font-weight:600;font-size:14px}
+.grid input{min-height:40px;width:100%;border:1px solid var(--line);border-radius:4px;padding:0 8px;font:inherit}
+.spacer{grid-column:1/-1;height:8px}
+.msg{color:var(--err);font-size:13px}
+.alert{border:2px solid var(--errline);background:var(--errbg);color:var(--err);border-radius:6px;padding:12px;margin-top:16px}
+.note{border:2px dashed var(--line);border-radius:6px;padding:12px;color:var(--muted);font-size:14px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border-radius:6px;background:var(--ink);color:#fff;border:0;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+.req{font-size:12px;color:var(--muted);margin-top:24px}
+h1{font-size:22px;margin:0 0 8px}
+@media (max-width:720px){.layout{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.grid label{text-align:left}}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Pantallas">
+  <strong>HU-01 · Wireframes</strong>
+  <a href="#p1">P1 · Registro</a>
+  <a href="#p2">P2 · Bienvenida</a>
+  <a href="#p3">P3 · Accounts Overview</a>
+  <a href="#p4">P4 · Detalle de cuenta</a>
+</nav>
+
+<!-- P1 · Registro -->
+<section id="p1" class="screen" aria-label="P1 · Registro">
+  <div class="wrap">
+    <div class="states"><span>Estado:</span>
+      <button class="chip" data-g="p1" data-v="ok">Normal</button>
+      <button class="chip" data-g="p1" data-v="empty">Formulario vacío (CA-05)</button>
+      <button class="chip" data-g="p1" data-v="mismatch">Contraseñas distintas (CA-06)</button>
+      <button class="chip" data-g="p1" data-v="pwdempty">Password vacío + Confirm (CA-04)</button>
+      <button class="chip" data-g="p1" data-v="cfempty">Confirm vacío + Password (CA-04)</button>
+      <button class="chip" data-g="p1" data-v="short">Contraseña corta (CA-10)</button>
+      <button class="chip" data-g="p1" data-v="dup">Username existente (CA-07)</button>
+      <button class="chip" data-g="p1" data-v="dupplus">Username existente + otro error (CA-11)</button>
+      <button class="chip" data-g="p1" data-v="session">Con sesión iniciada (CA-13)</button>
+    </div>
+    <div class="layout">
+      <aside class="side" aria-label="Panel lateral">
+        <div data-hide="p1:session">
+          <h3>Customer Login</h3>
+          <p style="font-size:13px;color:var(--muted)">Formulario de login (HU-02) · <a href="#p1">Register</a></p>
+        </div>
+        <div data-show="p1:session">
+          <p><strong>Welcome Juan Prueba</strong></p>
+          <h3>Account Services</h3>
+          <ul><li><a href="#p3">Accounts Overview</a></li><li>… [SE-10]</li><li>Log Out</li></ul>
+        </div>
+      </aside>
+      <div class="box">
+        <div data-hide="p1:session">
+          <h1>Signing up is easy!</h1>
+          <p style="font-size:14px;color:var(--muted)">If you have an account with us you can sign-up for free instant online access. You will have to provide some personal information. [SE-10]</p>
+          <form onsubmit="location.hash='p2';return false" aria-label="Formulario de registro">
+            <div class="grid">
+              <label for="fn">First Name:</label><input id="fn" data-keep value="Ana"><span class="msg"><span data-show="p1:empty">First name is required.</span></span>
+              <label for="ln">Last Name:</label><input id="ln" data-keep value="Pérez"><span class="msg"><span data-show="p1:empty">Last name is required.</span></span>
+              <label for="ad">Address:</label><input id="ad" data-keep value="Calle Ficticia 123"><span class="msg"><span data-show="p1:empty">Address is required.</span></span>
+              <label for="ci">City:</label><input id="ci" data-keep value="Lima"><span class="msg"><span data-show="p1:empty">City is required.</span></span>
+              <label for="stt">State:</label><input id="stt" data-keep value="LIM"><span class="msg"><span data-show="p1:empty">State is required.</span></span>
+              <label for="zc">Zip Code:</label><input id="zc" data-keep value="00000"><span class="msg"><span data-show="p1:empty">Zip Code is required.</span></span>
+              <label for="ph">Phone #:</label><input id="ph" data-keep value=""><span class="msg" style="color:var(--muted)">(opcional)</span>
+              <label for="ssn">SSN:</label><input id="ssn" data-keep value="000-00-0000"><span class="msg"><span data-show="p1:empty">Social Security Number is required.</span></span>
+              <div class="spacer"></div>
+              <label for="us">Username:</label><input id="us" data-keep value="ana_prueba_001"><span class="msg">
+                <span data-show="p1:empty">Username is required.</span><span data-show="p1:dup">This username already exists.</span></span>
+              <label for="pw">Password:</label><input id="pw" type="password" value=""><span class="msg">
+                <span data-show="p1:empty|pwdempty">Password is required.</span><span data-show="p1:short">Mensaje de contraseña corta: texto del sistema (Q15, se fija tras la primera ejecución)</span></span>
+              <label for="cf">Confirm:</label><input id="cf" type="password" value=""><span class="msg">
+                <span data-show="p1:empty|cfempty">Password confirmation is required. </span><span data-show="p1:mismatch|pwdempty|cfempty|dupplus">Passwords did not match.</span></span>
+            </div>
+            <p class="note" data-show="p1:empty|mismatch|pwdempty|cfempty|short|dup|dupplus">Tras el error: los campos de texto conservan lo ingresado y Password y Confirm aparecen vacíos (CA-08). Con errores de formulario no aparece "This username already exists." aunque el Username exista (CA-11, REQ-7).</p>
+            <p><button class="btn" type="submit">Register</button></p>
+          </form>
+        </div>
+        <div class="note" data-show="p1:session">Con sesión iniciada no se muestra el formulario de registro (CA-13). Lo que se muestra en su lugar no está definido [SE-3].</div>
+      </div>
+    </div>
+    <p class="req">P1 · REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-10, REQ-11, REQ-13, REQ-17, REQ-18, REQ-19 · Datos ficticios</p>
+  </div>
+</section>
+
+<!-- P2 · Bienvenida -->
+<section id="p2" class="screen" aria-label="P2 · Bienvenida">
+  <div class="wrap">
+    <div class="states"><span>Estado:</span>
+      <button class="chip" data-g="p2" data-v="ok">Normal (CA-01)</button>
+      <button class="chip" data-g="p2" data-v="html">First Name con HTML (CA-17)</button>
+    </div>
+    <div class="layout">
+      <aside class="side" aria-label="Panel lateral">
+        <p><strong data-show="p2:ok">Welcome Ana Pérez</strong><strong data-show="p2:html">Welcome &lt;script&gt;alert(1)&lt;/script&gt; Pérez</strong></p>
+        <h3>Account Services</h3>
+        <ul><li><a href="#p3">Accounts Overview</a></li><li>… [SE-10]</li><li><a href="#p1">Log Out</a> → P1: el login (HU-02) está en el panel lateral de esa pantalla (CA-09)</li></ul>
+      </aside>
+      <div class="box">
+        <h1>Welcome ana_prueba_001</h1>
+        <p>Your account was created successfully. You are now logged in.</p>
+        <p class="note" data-show="p2:html">El valor se muestra como texto literal, no se abre ningún diálogo del navegador y otro cliente puede registrarse a continuación (REQ-13).</p>
+      </div>
+    </div>
+    <p class="req">P2 · REQ-1, REQ-3, REQ-12, REQ-13 · Datos ficticios</p>
+  </div>
+</section>
+
+<!-- P3 · Accounts Overview -->
+<section id="p3" class="screen" aria-label="P3 · Accounts Overview">
+  <div class="wrap">
+    <div class="box">
+      <h1>Accounts Overview</h1>
+      <table>
+        <thead><tr><th scope="col">Account</th><th scope="col">Balance*</th><th scope="col">Available Amount</th></tr></thead>
+        <tbody>
+          <tr><td><a href="#p4">13344</a> [SE-11]</td><td>$515.50</td><td>$515.50</td></tr>
+          <tr><td><strong>Total</strong></td><td><strong>$515.50</strong></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="req">P3 · REQ-9, REQ-12 · Datos ficticios · Encabezados [SE-10]</p>
+  </div>
+</section>
+
+<!-- P4 · Detalle de cuenta -->
+<section id="p4" class="screen" aria-label="P4 · Detalle de cuenta">
+  <div class="wrap">
+    <div class="box">
+      <h1>Account Details [SE-10]</h1>
+      <p>Account Number: 13344 [SE-11]<br>Account Type: CHECKING<br>Balance: $515.50 · Available: $515.50 [SE-10]</p>
+      <h1 style="margin-top:16px">Account Activity</h1>
+      <p>No transactions found.</p>
+    </div>
+    <p class="req">P4 · REQ-9 · Datos ficticios</p>
+  </div>
+</section>
+
+<script>
+var st = { p1: 'ok', p2: 'ok' };
+function match(spec) {
+  var p = spec.split(':');
+  return p[1].split('|').indexOf(st[p[0]]) !== -1;
+}
+function render() {
+  document.querySelectorAll('[data-show]').forEach(function (el) { el.hidden = !match(el.getAttribute('data-show')); });
+  document.querySelectorAll('[data-hide]').forEach(function (el) { el.hidden = match(el.getAttribute('data-hide')); });
+  var empty = st.p1 === 'empty';
+  document.querySelectorAll('#p1 input[data-keep]').forEach(function (i) {
+    if (!i.dataset.orig) i.dataset.orig = i.value;
+    i.value = empty ? '' : i.dataset.orig;
+  });
+  document.querySelectorAll('.chip[data-g]').forEach(function (b) {
+    b.setAttribute('aria-pressed', String(st[b.dataset.g] === b.dataset.v));
+  });
+}
+function route() {
+  var id = (location.hash || '#p1').slice(1);
+  if (!document.getElementById(id)) id = 'p1';
+  document.querySelectorAll('.screen').forEach(function (s) { s.classList.toggle('on', s.id === id); });
+  document.querySelectorAll('.bar a').forEach(function (a) {
+    if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('.chip[data-g]'); if (b) { st[b.dataset.g] = b.dataset.v; render(); }
+});
+window.addEventListener('hashchange', route);
+render(); route();
+</script>
+</body>
+</html>

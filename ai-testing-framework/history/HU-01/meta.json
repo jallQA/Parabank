@@ -1,0 +1,289 @@
+{
+  "id": "HU-01",
+  "versions": [
+    {
+      "n": 1,
+      "hash": "dfdb79b8dbe6bc90",
+      "file": "history\\HU-01\\v001.hu.md",
+      "analysis": "history\\HU-01\\v001.analysis.md",
+      "verdict": "READY",
+      "saved_at": "2026-12-17T18:59:08"
+    },
+    {
+      "n": 2,
+      "hash": "ef2ffdd8234b2a8e",
+      "file": "history\\HU-01\\v002.hu.md",
+      "analysis": "history\\HU-01\\v002.analysis.md",
+      "verdict": "READY",
+      "saved_at": "2026-12-17T19:01:34"
+    },
+    {
+      "n": 3,
+      "hash": "b9b3e0e6746db958",
+      "file": "history\\HU-01\\v003.hu.md",
+      "analysis": "history\\HU-01\\v003.analysis.md",
+      "verdict": "READY",
+      "saved_at": "2026-12-17T19:09:31"
+    },
+    {
+      "n": 4,
+      "hash": "73c9700ddf368caf",
+      "file": "history\\HU-01\\v004.hu.md",
+      "analysis": "history\\HU-01\\v004.analysis.md",
+      "verdict": "READY",
+      "saved_at": "2026-12-17T19:11:08"
+    },
+    {
+      "n": 5,
+      "hash": "425fd55de06cc2e7",
+      "file": "history\\HU-01\\v005.hu.md",
+      "analysis": "history\\HU-01\\v005.analysis.md",
+      "verdict": "READY",
+      "saved_at": "2026-12-17T19:34:20"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "text": "(P-01) ¿La contraseña tiene longitud mínima/máxima o reglas de complejidad? Opciones: a) sin reglas, cualquier texto no vacío (actual) · b) mínimo N caracteres · c) mínimo N + mayúscula, número y símbolo",
+      "blocking": true,
+      "status": "answered",
+      "answer": "Opción b: la contraseña tiene un mínimo de 4 caracteres. Sin longitud máxima ni reglas de complejidad.",
+      "asked_at": "2026-12-17T18:39:26",
+      "answered_at": "2026-12-17T18:45:51"
+    },
+    {
+      "id": "Q2",
+      "text": "(P-01) ¿SSN, Zip Code y Phone # tienen un formato obligatorio? Opciones: a) texto libre no vacío (actual) · b) formato fijo (SSN ###-##-####, Zip 5 dígitos, Phone solo dígitos) · c) solo longitud máxima",
+      "blocking": true,
+      "status": "answered",
+      "answer": "Opción a: SSN, Zip Code y Phone # son texto libre no vacío (sin formato obligatorio).",
+      "asked_at": "2026-12-17T18:39:26",
+      "answered_at": "2026-12-17T18:45:51"
+    },
+    {
+      "id": "Q3",
+      "text": "¿Existe una longitud máxima para los campos de texto (First Name, Last Name, Address, City, State, Username)? Opciones: a) no hay límite de negocio · b) sí, el PO indica el máximo por campo",
+      "blocking": false,
+      "status": "answered",
+      "answer": "No hay longitud máxima para los campos de texto.",
+      "asked_at": "2026-12-17T18:39:26",
+      "answered_at": "2026-12-17T18:45:52"
+    },
+    {
+      "id": "Q4",
+      "text": "(P-02) ¿El Username distingue mayúsculas de minúsculas («Juan» frente a «juan»)? Opciones: a) sí, son usuarios distintos · b) no, se rechaza el segundo",
+      "blocking": true,
+      "status": "answered",
+      "answer": "Opción b: el Username NO distingue mayúsculas; si existe 'juan', se rechaza 'Juan'.",
+      "asked_at": "2026-12-17T18:39:26",
+      "answered_at": "2026-12-17T18:45:52"
+    },
+    {
+      "id": "Q5",
+      "text": "¿La unicidad del Username se evalúa sobre el valor sin espacios al inicio y al final (\" juan \" = \"juan\")? Opciones: a) sí, primero se recorta (RN-02) y luego se valida (RN-04) · b) no",
+      "blocking": false,
+      "status": "answered",
+      "answer": "Sí: la unicidad del Username se evalúa sobre el valor sin espacios al inicio y al final (\" juan \" = \"juan\").",
+      "asked_at": "2026-12-17T18:39:26",
+      "answered_at": "2026-12-17T18:52:09"
+    },
+    {
+      "id": "Q6",
+      "text": "Si Password está vacío y Confirm tiene un valor, ¿qué mensajes se muestran? Opciones: a) solo \"Password is required.\" · b) \"Password is required.\" y \"Passwords did not match.\" · c) otro",
+      "blocking": true,
+      "status": "answered",
+      "answer": "Opción b: con Password vacío y Confirm con valor se muestran 'Password is required.' y 'Passwords did not match.'",
+      "asked_at": "2026-12-17T18:39:26",
+      "answered_at": "2026-12-17T18:45:52"
+    },
+    {
+      "id": "Q7",
+      "text": "Si el Username ya existe y además hay otros errores de formulario, ¿se muestran todos los mensajes a la vez? Opciones: a) sí, todos a la vez · b) no, \"This username already exists.\" solo aparece cuando el resto es válido",
+      "blocking": false,
+      "status": "answered",
+      "answer": "Respuesta del PO 'solo mostrar mensaje username', precisada en Q18 (opción b): el mensaje de Username solo aparece cuando el resto del formulario es válido.",
+      "asked_at": "2026-12-17T18:39:26",
+      "answered_at": "2026-12-17T18:58:23"
+    },
+    {
+      "id": "Q8",
+      "text": "(P-03) ¿El saldo inicial de $515.50 es una regla de negocio o un dato de la demo? Opciones: a) regla de negocio (se mantienen RN-05 y CA-02) · b) dato de la demo (CA-02 valida solo cuenta CHECKING sin movimientos)",
+      "blocking": false,
+      "status": "answered",
+      "answer": "Decisión del equipo (17/12/2026), reemplaza la respuesta anterior: el saldo inicial de $515.50 SÍ es regla de negocio; se mantiene RN-05 original (cuenta CHECKING con $515.50, sin movimientos) y CA-02 valida los montos.",
+      "asked_at": "2026-12-17T18:39:26",
+      "answered_at": "2026-12-17T19:09:20"
+    },
+    {
+      "id": "Q9",
+      "text": "(P-04) ¿Se debe impedir que un cliente se registre dos veces con el mismo SSN? Opciones: a) no, solo el Username es único (actual) · b) sí, con un mensaje que defina el PO",
+      "blocking": false,
+      "status": "answered",
+      "answer": "Opción a: no se impide registrar dos clientes con el mismo SSN; solo el Username es único.",
+      "asked_at": "2026-12-17T18:39:26",
+      "answered_at": "2026-12-17T18:52:10"
+    },
+    {
+      "id": "Q10",
+      "text": "(P-05) ¿Confirmamos que términos y condiciones, rol administrador y recuperación de contraseña quedan fuera del alcance de esta HU? Opciones: a) sí · b) no, indicar cuál entra",
+      "blocking": false,
+      "status": "answered",
+      "answer": "Sí: términos y condiciones, rol administrador y recuperación de contraseña quedan fuera del alcance.",
+      "asked_at": "2026-12-17T18:39:26",
+      "answered_at": "2026-12-17T18:52:11"
+    },
+    {
+      "id": "Q11",
+      "text": "¿Qué debe pasar si un cliente con sesión iniciada abre la página de registro? Opciones: a) se muestra el formulario (se documenta el comportamiento actual) · b) redirige a Accounts Overview · c) fuera de alcance",
+      "blocking": false,
+      "status": "answered",
+      "answer": "Un cliente con sesión iniciada no puede realizar un nuevo registro (cómo se impide: Q19).",
+      "asked_at": "2026-12-17T18:39:26",
+      "answered_at": "2026-12-17T18:52:11"
+    },
+    {
+      "id": "Q12",
+      "text": "¿La prioridad es Alta (descripción) o Medium (campo de Jira)? Opciones: a) Alta, se actualiza Jira · b) Medium, se corrige la descripción",
+      "blocking": false,
+      "status": "answered",
+      "answer": "Opción b: prioridad Medium; se corrige la descripción.",
+      "asked_at": "2026-12-17T18:39:26",
+      "answered_at": "2026-12-17T18:52:12"
+    },
+    {
+      "id": "Q13",
+      "text": "¿Las pruebas de la API POST /parabank/services/bank/customers (201/409/400) entran en el alcance de esta HU? Opciones: a) sí, UI + API · b) no, solo UI",
+      "blocking": false,
+      "status": "answered",
+      "answer": "Opción a: la API POST /parabank/services/bank/customers entra en el alcance de la HU (UI + API).",
+      "asked_at": "2026-12-17T18:39:26",
+      "answered_at": "2026-12-17T18:52:12"
+    },
+    {
+      "id": "Q14",
+      "text": "¿Se incluyen en esta HU pruebas básicas de seguridad (caracteres especiales o inyección en campos de texto, contraseña enmascarada)? Opciones: a) sí · b) no, se tratan aparte",
+      "blocking": false,
+      "status": "answered",
+      "answer": "Sí, se incluyen algunas reglas de seguridad (cuáles: Q21).",
+      "asked_at": "2026-12-17T18:39:26",
+      "answered_at": "2026-12-17T18:52:12"
+    },
+    {
+      "id": "Q15",
+      "text": "¿Qué mensaje se muestra si la contraseña tiene menos de 4 caracteres? Opciones: a) el PO define el texto exacto · b) se usa el texto que muestre el sistema una vez implementada la regla",
+      "blocking": false,
+      "status": "answered",
+      "answer": "Opción b: se usa el texto que muestre el sistema una vez implementada la regla.",
+      "asked_at": "2026-12-17T18:46:33",
+      "answered_at": "2026-12-17T18:52:13"
+    },
+    {
+      "id": "Q16",
+      "text": "¿Los espacios cuentan para el mínimo de 4 caracteres de la contraseña (\"ab  \")? Opciones: a) sí, se cuenta tal cual (coherente con RN-02) · b) no, se cuentan sin espacios al inicio y al final",
+      "blocking": false,
+      "status": "answered",
+      "answer": "Opción b: los espacios al inicio y al final no cuentan para el mínimo de 4 caracteres.",
+      "asked_at": "2026-12-17T18:46:33",
+      "answered_at": "2026-12-17T18:52:13"
+    },
+    {
+      "id": "Q17",
+      "text": "Si el Username solo difiere en mayúsculas de uno existente, ¿el mensaje es el mismo \"This username already exists.\"? Opciones: a) sí · b) otro texto",
+      "blocking": false,
+      "status": "answered",
+      "answer": "Opción a: sí, el mismo mensaje 'This username already exists.'.",
+      "asked_at": "2026-12-17T18:46:33",
+      "answered_at": "2026-12-17T18:52:14"
+    },
+    {
+      "id": "Q18",
+      "text": "(Precisión de Q7) Si el Username ya existe y hay otros errores en el formulario, ¿qué se muestra? Opciones: a) solo \"This username already exists.\", se ocultan los demás mensajes · b) primero los mensajes de formulario; el de Username solo cuando el resto es válido",
+      "blocking": false,
+      "status": "answered",
+      "answer": "Opción b: primero se muestran los mensajes del formulario; 'This username already exists.' solo aparece cuando todo lo demás es válido. Así no contradice RN-07.",
+      "asked_at": "2026-12-17T18:53:13",
+      "answered_at": "2026-12-17T18:58:22"
+    },
+    {
+      "id": "Q19",
+      "text": "(Precisión de Q11) ¿Cómo se impide que un cliente con sesión iniciada se registre? Opciones: a) redirige a Accounts Overview · b) no se muestra el formulario de registro · c) se muestra un mensaje (el PO define el texto)",
+      "blocking": false,
+      "status": "answered",
+      "answer": "Opción b: a un cliente con sesión iniciada no se le muestra el formulario de registro.",
+      "asked_at": "2026-12-17T18:53:13",
+      "answered_at": "2026-12-17T18:58:22"
+    },
+    {
+      "id": "Q20",
+      "text": "(Derivada de Q13) ¿La API aplica las mismas reglas que la UI (recorte de espacios, Username sin mayúsculas, mínimo de 4 caracteres en la contraseña)? Opciones: a) sí, mismas reglas (400 o 409 según el caso) · b) no, la API solo valida campos obligatorios y Username exacto",
+      "blocking": false,
+      "status": "answered",
+      "answer": "Opción b: la API solo valida campos obligatorios y la unicidad del Username (sin mayúsculas ni espacios desde Q22) y no exige el mínimo de 4 caracteres de la contraseña. Recortar o no los espacios de los demás campos en la API es indiferente (aclaración del 17/12/2026: el agregado 'no recorta espacios' del registro anterior fue del analista, no del PO).",
+      "asked_at": "2026-12-17T18:53:13",
+      "answered_at": "2026-12-17T19:33:47"
+    },
+    {
+      "id": "Q21",
+      "text": "(Precisión de Q14) ¿Qué reglas de seguridad se incluyen en esta HU? Opciones: a) caracteres especiales e intentos de inyección (SQL/HTML) se guardan sin ejecutarse · b) la contraseña se ve enmascarada · c) la contraseña no viaja ni se devuelve en la respuesta de la API · d) varias (indicar cuáles)",
+      "blocking": false,
+      "status": "answered",
+      "answer": "Opciones a y c: caracteres especiales e intentos de inyección (SQL/HTML) se guardan como texto sin ejecutarse; la contraseña no se devuelve en la respuesta de la API. La contraseña enmascarada (b) no se incluye.",
+      "asked_at": "2026-12-17T18:53:13",
+      "answered_at": "2026-12-17T18:58:23"
+    },
+    {
+      "id": "Q22",
+      "text": "(Derivada de Q20) La API compara el Username exacto y no exige el mínimo de contraseña, así que puede crear \"Juan\" si existe \"juan\". ¿Se acepta esa diferencia con la UI? Opciones: a) sí, RN-04 completo aplica solo en la UI y los casos de API documentan la diferencia · b) no, la API debe aplicar RN-04 completo (sin mayúsculas ni espacios)",
+      "blocking": false,
+      "status": "answered",
+      "answer": "La API aplica RN-04 completa (Username único sin distinguir mayúsculas y sin espacios al inicio y al final). Corresponde a la opción b) del texto registrado de esta pregunta; el humano eligió por contenido, porque se le presentaron las opciones en otro orden. Reemplaza la parte 'Username exacto' de Q20. RN-08 (mínimo de contraseña) sigue sin aplicarse en la API.",
+      "asked_at": "2026-12-17T18:59:09",
+      "answered_at": "2026-12-17T19:41:19"
+    },
+    {
+      "id": "Q23",
+      "text": "(Derivada de la revisión de la spec, H-06) Si Password tiene valor y Confirm está vacío, ¿qué mensajes se muestran? Opciones: a) solo \"Password confirmation is required.\" · b) ese mensaje y además \"Passwords did not match.\"",
+      "blocking": false,
+      "status": "answered",
+      "answer": "Opción b: con Password lleno y Confirm vacío se muestran 'Password confirmation is required.' y 'Passwords did not match.' junto a Confirm.",
+      "asked_at": "2026-12-17T19:33:47",
+      "answered_at": "2026-12-17T19:33:48"
+    },
+    {
+      "id": "Q24",
+      "text": "(Derivada de la revisión del plan de QA, H-01) Si Password está vacío o tiene solo espacios, ¿qué mensajes salen junto a Password? Opciones: a) solo \"Password is required.\" · b) ese mensaje y además el de contraseña corta (RN-08)",
+      "blocking": false,
+      "status": "answered",
+      "answer": "Opción a: con Password vacío o con solo espacios se muestra solo 'Password is required.' junto a Password; el mensaje de contraseña corta (RN-08) no aparece.",
+      "asked_at": "2026-12-17T20:25:03",
+      "answered_at": "2026-12-17T20:25:03"
+    }
+  ],
+  "approvals": {
+    "spec": {
+      "by": "jallQA",
+      "at": "2026-12-17T20:08:51",
+      "note": "",
+      "hu_hash": "425fd55de06cc2e7",
+      "artifact_hash": "1beacc4e965dc160",
+      "review": "APPROVED"
+    },
+    "qa-plan": {
+      "by": "jallQA",
+      "at": "2026-12-17T20:41:37",
+      "note": "",
+      "hu_hash": "425fd55de06cc2e7",
+      "artifact_hash": "87fc012fa52a946a",
+      "review": "APPROVED"
+    },
+    "test-cases": {
+      "by": "jallQA",
+      "at": "2026-12-17T21:25:31",
+      "note": "N4-01 aceptado: tras el logout, CA13-03 solo comprueba la opción Register (decisión del QA, ver refinement.md)",
+      "hu_hash": "425fd55de06cc2e7",
+      "artifact_hash": "2dd46e6ef6b54009",
+      "review": "APPROVED"
+    }
+  }
+}
